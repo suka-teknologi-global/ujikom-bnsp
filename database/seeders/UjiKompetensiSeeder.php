@@ -1,0 +1,32 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class UjiKompetensiSeeder extends Seeder
+{
+    public function run(): void
+    {
+        \App\Models\UjiKompetensi::create([
+            'kode_uji' => 'UJI-001',
+            'program_id' => 1,
+            'waktu_uji' => now('Asia/Jakarta'),
+            'status_uji' => 'dibuka',
+        ]);
+
+        \App\Models\UjiKompetensi::create([
+            'kode_uji' => 'UJI-002',
+            'program_id' => 2,
+            'waktu_uji' => now('Asia/Jakarta'),
+            'status_uji' => 'dibuka',
+        ]);
+
+        \App\Models\UjiKompetensi::create([
+            'kode_uji' => 'UJI-003',
+            'program_id' => 3,
+            'waktu_uji' => now('Asia/Jakarta'),
+            'status_uji' => 'dibuka',
+        ]);
+    }
+}

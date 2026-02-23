@@ -1,0 +1,29 @@
+<?php
+
+use App\Models\Program;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('uji_kompetensis', function (Blueprint $table) {
+            $table->id();
+            $table->foreignIdFor(Program::class)->nullable()->constrained()->onDelete('set null');
+            $table->string('kode_uji')->unique();
+            $table->timestamp('waktu_uji')->nullable();
+            $table->enum('status_uji', ['dibuka', 'berjalan', 'ditutup'])->default('dibuka');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('uji_kompetensis');
+    }
+};

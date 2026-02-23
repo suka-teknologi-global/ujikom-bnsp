@@ -1,4 +1,5 @@
 *.log
+.ai-instructions.md
 .DS_Store
 .env
 .env.backup

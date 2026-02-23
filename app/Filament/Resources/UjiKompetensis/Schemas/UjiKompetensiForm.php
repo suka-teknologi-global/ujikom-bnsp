@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Filament\Resources\UjiKompetensis\Schemas;
+
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\Repeater;
+
+class UjiKompetensiForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                Select::make('programs.nama_program')
+                    ->label('Program')
+                    ->relationship('program', 'nama_program')
+                    ->required(),
+                Hidden::make('kode_uji'),
+                DatePicker::make('waktu_uji')
+                    ->required()
+                    ->displayFormat('d F Y')
+                    ->native(false),
+                Repeater::make('asesors')
+                    ->columnSpanFull()
+                    ->relationship('asesors')
+                    ->schema([
+                        Select::make('user_id')
+                            ->label('Asesor')
+                            ->relationship('user', 'name', fn($query) => $query->whereHas('roles', fn($query) => $query->where('name', 'asesor')))
+                            ->searchDebounce(500)
+                            ->required(),
+                    ])
+                    ->columns(1)
+                    ->createItemButtonLabel('Tambah Asesor'),
+            ]);
+    }
+}

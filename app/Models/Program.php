@@ -12,4 +12,9 @@ class Program extends Model
         'nama_program',
         'code_program',
     ];
+
+    public function ujiKompetensis()
+    {
+        return $this->hasMany(UjiKompetensi::class);
+    }
 }
