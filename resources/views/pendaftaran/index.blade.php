@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Peserta - Manajemen Ujian BNSP</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50 font-[Poppins]">
+    <div class="min-h-screen flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-2xl">
+            <!-- Header Section -->
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-linear-to-br from-blue-500 to-indigo-600 rounded-2xl shadow-lg mb-6">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-4xl font-bold text-gray-900 mb-3">Pendaftaran Peserta</h1>
+                <p class="text-lg text-gray-600">Bergabunglah dengan program pelatihan BNSP kami</p>
+            </div>
+
+            <!-- Form Card -->
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <!-- Error Messages -->
+                @if($errors->any())
+                    <div class="bg-red-50 border-l-4 border-red-500 p-6">
+                        <div class="flex">
+                            <div class="shrink-0">
+                                <svg class="h-5 w-5 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-sm font-medium text-red-800">Terjadi kesalahan</h3>
+                                <ul class="mt-2 list-disc list-inside text-sm text-red-700">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('pendaftaran.store') }}" class="p-8 space-y-6">
+                    @csrf
+
+                    <!-- Section 1: Data Pribadi -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-semibold mr-3">1</span>
+                            Data Pribadi
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Nama Lengkap -->
+                            <div class="md:col-span-2">
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
+                                <input 
+                                    type="text" 
+                                    name="name" 
+                                    id="name" 
+                                    value="{{ old('name') }}"
+                                    placeholder="Masukkan nama lengkap Anda"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                                    required>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="md:col-span-2">
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
+                                <input 
+                                    type="email" 
+                                    name="email" 
+                                    id="email" 
+                                    value="{{ old('email') }}"
+                                    placeholder="Masukkan email Anda"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                                    required>
+                            </div>
+
+                            <!-- Password -->
+                            <div>
+                                <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password <span class="text-red-500">*</span></label>
+                                <input 
+                                    type="password" 
+                                    name="password" 
+                                    id="password" 
+                                    placeholder="Minimal 8 karakter"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                                    required>
+                            </div>
+
+                            <!-- Konfirmasi Password -->
+                            <div>
+                                <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Konfirmasi Password <span class="text-red-500">*</span></label>
+                                <input 
+                                    type="password" 
+                                    name="password_confirmation" 
+                                    id="password_confirmation" 
+                                    placeholder="Ulangi password Anda"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                                    required>
+                            </div>
+
+                            <!-- Jenis Kelamin -->
+                            <div>
+                                <label for="jenis_kelamin" class="block text-sm font-medium text-gray-700 mb-2">Jenis Kelamin</label>
+                                <select 
+                                    name="jenis_kelamin" 
+                                    id="jenis_kelamin"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition bg-white">
+                                    <option value="">Pilih jenis kelamin</option>
+                                    <option value="Laki-laki" {{ old('jenis_kelamin') === 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                                    <option value="Perempuan" {{ old('jenis_kelamin') === 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                                </select>
+                            </div>
+
+                            <!-- Agama -->
+                            <div>
+                                <label for="agama" class="block text-sm font-medium text-gray-700 mb-2">Agama</label>
+                                <select 
+                                    name="agama" 
+                                    id="agama"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition bg-white">
+                                    <option value="">Pilih agama</option>
+                                    <option value="Islam" {{ old('agama') === 'Islam' ? 'selected' : '' }}>Islam</option>
+                                    <option value="Kristen" {{ old('agama') === 'Kristen' ? 'selected' : '' }}>Kristen</option>
+                                    <option value="Katholik" {{ old('agama') === 'Katholik' ? 'selected' : '' }}>Katholik</option>
+                                    <option value="Hindu" {{ old('agama') === 'Hindu' ? 'selected' : '' }}>Hindu</option>
+                                    <option value="Buddha" {{ old('agama') === 'Buddha' ? 'selected' : '' }}>Buddha</option>
+                                    <option value="Konghucu" {{ old('agama') === 'Konghucu' ? 'selected' : '' }}>Konghucu</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="border-t border-gray-200"></div>
+
+                    <!-- Section 2: Data Kelahiran -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 font-semibold mr-3">2</span>
+                            Data Kelahiran
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Tempat Lahir -->
+                            <div>
+                                <label for="tempat_lahir" class="block text-sm font-medium text-gray-700 mb-2">Tempat Lahir</label>
+                                <input 
+                                    type="text" 
+                                    name="tempat_lahir" 
+                                    id="tempat_lahir" 
+                                    value="{{ old('tempat_lahir') }}"
+                                    placeholder="Masukkan tempat lahir"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                            </div>
+
+                            <!-- Tanggal Lahir -->
+                            <div>
+                                <label for="tanggal_lahir" class="block text-sm font-medium text-gray-700 mb-2">Tanggal Lahir</label>
+                                <input 
+                                    type="date" 
+                                    name="tanggal_lahir" 
+                                    id="tanggal_lahir" 
+                                    value="{{ old('tanggal_lahir') }}"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                            </div>
+
+                            <!-- Golongan Darah -->
+                            <div>
+                                <label for="golongan_darah" class="block text-sm font-medium text-gray-700 mb-2">Golongan Darah</label>
+                                <select 
+                                    name="golongan_darah" 
+                                    id="golongan_darah"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition bg-white">
+                                    <option value="">Pilih golongan darah</option>
+                                    <option value="A" {{ old('golongan_darah') === 'A' ? 'selected' : '' }}>A</option>
+                                    <option value="B" {{ old('golongan_darah') === 'B' ? 'selected' : '' }}>B</option>
+                                    <option value="AB" {{ old('golongan_darah') === 'AB' ? 'selected' : '' }}>AB</option>
+                                    <option value="O" {{ old('golongan_darah') === 'O' ? 'selected' : '' }}>O</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="border-t border-gray-200"></div>
+
+                    <!-- Section 3: Data Identitas & Kontak -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-purple-100 text-purple-600 font-semibold mr-3">3</span>
+                            Identitas & Kontak
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- NISN -->
+                            <div>
+                                <label for="nisn" class="block text-sm font-medium text-gray-700 mb-2">NISN</label>
+                                <input 
+                                    type="text" 
+                                    name="nisn" 
+                                    id="nisn" 
+                                    value="{{ old('nisn') }}"
+                                    placeholder="Masukkan NISN Anda"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition">
+                            </div>
+
+                            <!-- No. HP -->
+                            <div>
+                                <label for="no_hp" class="block text-sm font-medium text-gray-700 mb-2">Nomor HP</label>
+                                <input 
+                                    type="text" 
+                                    name="no_hp" 
+                                    id="no_hp" 
+                                    value="{{ old('no_hp') }}"
+                                    placeholder="Masukkan nomor HP Anda"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition">
+                            </div>
+
+                            <!-- Alamat -->
+                            <div class="md:col-span-2">
+                                <label for="alamat" class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap</label>
+                                <textarea 
+                                    name="alamat" 
+                                    id="alamat" 
+                                    rows="3"
+                                    placeholder="Masukkan alamat lengkap Anda"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition resize-none">{{ old('alamat') }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="border-t border-gray-200"></div>
+
+                    <!-- Section 4: Ujikompetensi dan Instansi -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-green-100 text-green-600 font-semibold mr-3">4</span>
+                            Ujikompetensi & Instansi
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Ujikompetensi -->
+                            <div>
+                                <label for="uji_kompetensi_id" class="block text-sm font-medium text-gray-700 mb-2">Pilih Ujikompetensi <span class="text-red-500">*</span></label>
+                                <select 
+                                    name="uji_kompetensi_id" 
+                                    id="uji_kompetensi_id"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition bg-white"
+                                    required>
+                                    <option value="">Pilih ujikompetensi</option>
+                                    @foreach($ujiKompetensis as $uji)
+                                        <option value="{{ $uji->id }}" {{ old('uji_kompetensi_id') == $uji->id ? 'selected' : '' }}>
+                                            {{ $uji->kode_uji }} - {{ $uji->program->nama_program }} ({{ \Carbon\Carbon::parse($uji->tanggal_uji)->format('d M Y') }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <!-- Instansi -->
+                            <div>
+                                <label for="instansi_id" class="block text-sm font-medium text-gray-700 mb-2">Pilih Instansi <span class="text-red-500">*</span></label>
+                                <select 
+                                    name="instansi_id" 
+                                    id="instansi_id"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition bg-white"
+                                    required>
+                                    <option value="">Pilih instansi</option>
+                                    @foreach($instansis as $instansi)
+                                        <option value="{{ $instansi->id }}" {{ old('instansi_id') == $instansi->id ? 'selected' : '' }}>
+                                            {{ $instansi->nama_instansi }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="border-t border-gray-200 my-5"></div>
+                    
+                    <!-- Form Actions -->
+                    <div class="flex gap-4">
+                        <a href="{{ route('welcome') }}" class="flex-1 px-6 py-3 rounded-lg border-2 border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition text-center">
+                            Batal
+                        </a>
+                        <button 
+                            type="submit" 
+                            class="flex-1 px-6 py-3 rounded-lg bg-linear-to-r from-blue-500 to-indigo-600 text-white font-semibold hover:shadow-lg hover:scale-[1.02] transition">
+                            Daftar Sekarang
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="text-center mt-8 text-gray-600">
+                <p>Sudah memiliki akun? <a href="{{ url('peserta/login') }}" class="text-blue-600 font-semibold hover:underline">Login di sini</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

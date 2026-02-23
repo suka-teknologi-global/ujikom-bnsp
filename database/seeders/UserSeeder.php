@@ -10,6 +10,12 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        $assesor = \App\Models\User::create([
+            'name' => 'Asesor',
+            'email' => 'assesor1@gmail.com',
+            'password' => Hash::make('password'),
+        ]);
+
         $admin = \App\Models\User::create([
             'name' => 'Admin',
             'email' => 'admin@stg.com',
@@ -27,7 +33,7 @@ class UserSeeder extends Seeder
             'email' => 'superadmin@stg.com',
             'password' => Hash::make('password'),
         ]);
-
+        $assesor->assignRole(Role::findByName('asesor', 'admin'));
         $admin->assignRole(Role::findByName('admin', 'admin'));
         $peserta->assignRole(Role::findByName('peserta', 'peserta'));
         $superAdmin->assignRole(Role::findByName('super-admin', 'admin'));

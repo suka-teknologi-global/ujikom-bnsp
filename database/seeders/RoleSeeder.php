@@ -23,5 +23,10 @@ class RoleSeeder extends Seeder
             'name' => 'super-admin',
             'guard_name' => 'admin',
         ]);
+
+        Role::firstOrCreate([
+            'name' => 'asesor',
+            'guard_name' => 'admin',
+        ]);
     }
 }
