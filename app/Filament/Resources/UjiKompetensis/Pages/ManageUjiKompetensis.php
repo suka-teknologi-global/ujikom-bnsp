@@ -9,7 +9,6 @@ use Filament\Resources\Pages\ManageRecords;
 class ManageUjiKompetensis extends ManageRecords
 {
     protected static string $resource = UjiKompetensiResource::class;
-
     protected function getHeaderActions(): array
     {
         return [

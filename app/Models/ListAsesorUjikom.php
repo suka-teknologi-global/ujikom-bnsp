@@ -27,4 +27,9 @@ class ListAsesorUjikom extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function siswas()
+    {
+        return $this->hasMany(ListSiswaUjikom::class, 'asesor_id');
+    }
 }

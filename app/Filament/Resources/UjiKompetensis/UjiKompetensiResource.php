@@ -2,11 +2,18 @@
 
 namespace App\Filament\Resources\UjiKompetensis;
 
+use App\Filament\Resources\UjiKompetensis\Pages\ManageNilaiSiswa;
 use App\Filament\Resources\UjiKompetensis\Pages\ManageUjiKompetensis;
+use App\Filament\Resources\UjiKompetensis\Schemas\FormSiswaByKAsesor;
 use App\Filament\Resources\UjiKompetensis\Schemas\ShowUjiKompetensi;
+use App\Filament\Resources\UjiKompetensis\Schemas\TableUjiKompetensi;
 use App\Filament\Resources\UjiKompetensis\Schemas\UjiKompetensiForm;
+use App\Models\ListSiswaHaveAssesor;
+use App\Models\ListSiswaUjikom;
 use App\Models\UjiKompetensi;
 use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -15,7 +22,6 @@ use Filament\Actions\ViewAction;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
 class UjiKompetensiResource extends Resource
@@ -35,33 +41,50 @@ class UjiKompetensiResource extends Resource
     {
         return $table
             ->recordTitleAttribute('Uji Kompetensi')
-            ->columns([
-                TextColumn::make('program.nama_program')
-                    ->label('Nama Program')
-                    ->sortable(),
-                TextColumn::make('kode_uji')
-                    ->searchable(),
-                TextColumn::make('waktu_uji')
-                    ->dateTime('d F Y')
-                    ->sortable(),
-                TextColumn::make('status_uji')
-                    ->searchable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
+            ->columns(TableUjiKompetensi::configure())
             ->filters([
                 //
             ])
             ->recordActions([
-                ViewAction::make()->schema(fn(Schema $schema) => ShowUjiKompetensi::configure($schema)),
-                EditAction::make(),
-                DeleteAction::make(),
+                ActionGroup::make([
+                    ViewAction::make()->schema(fn(Schema $schema) => ShowUjiKompetensi::configure($schema)),
+                    Action::make('nilai-siswa')
+                        ->label('Nilai Siswa')
+                        ->icon(Heroicon::AcademicCap)
+                        ->color('primary')
+                        ->url(fn(UjiKompetensi $record) => ManageNilaiSiswa::getUrl(['record' => $record])),
+                    Action::make('kategorikan-siswa-by-asesor')
+                        ->label('Pilah Siswa')
+                        ->hidden(fn() => !auth()->user()->hasRole(['admin', 'super_admin']))
+                        ->icon(Heroicon::Users)
+                        ->color('success')
+                        ->schema(fn(Schema $schema) => FormSiswaByKAsesor::configure($schema))
+                        ->fillForm(function (UjiKompetensi $record) {
+                            $array =  [
+                                'assignments' => $record->asesors->map(function ($item) {
+                                    return [
+                                        'asesor_id' => $item->user_id,
+                                        'siswa_ids' => $item->siswas->pluck('id')->toArray(),
+                                    ];
+                                })->toArray(),
+                            ];
+                            return $array;
+                        })
+                        ->successNotificationTitle('Data siswa berhasil dipilah berdasarkan asesor.')
+                        ->action(function (UjiKompetensi $record, array $data) {
+                            foreach ($data['assignments'] as $assignment) {
+                                foreach ($assignment['siswa_ids'] as $siswa_id) {
+                                    $siswaInUjikom = ListSiswaUjikom::where('uji_kompetensi_id', $record->id)
+                                        ->where('id', $siswa_id)
+                                        ->first();
+                                    $siswaInUjikom->asesor_id = $assignment['asesor_id'];
+                                    $siswaInUjikom->save();
+                                }
+                            }
+                        }),
+                    EditAction::make(),
+                    DeleteAction::make(),
+                ])
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
@@ -74,6 +97,7 @@ class UjiKompetensiResource extends Resource
     {
         return [
             'index' => ManageUjiKompetensis::route('/'),
+            'nilai-siswa' => Pages\ManageNilaiSiswa::route('/{record}/nilai-siswa'),
         ];
     }
 }

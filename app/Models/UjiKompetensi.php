@@ -31,4 +31,9 @@ class UjiKompetensi extends Model
     {
         return $this->hasMany(ListAsesorUjikom::class);
     }
+
+    public function siswas()
+    {
+        return $this->hasMany(ListSiswaUjikom::class);
+    }
 }

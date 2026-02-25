@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Filament\Resources\UjiKompetensis\Schemas;
+
+use Filament\Tables\Columns\TextColumn;
+
+class TableUjiKompetensi
+{
+    public static function configure(): array
+    {
+        return [
+            TextColumn::make('program.nama_program')
+                ->label('Nama Program')
+                ->sortable(),
+            TextColumn::make('kode_uji')
+                ->searchable(),
+            TextColumn::make('waktu_uji')
+                ->dateTime('d F Y')
+                ->sortable(),
+            TextColumn::make('status_uji')
+                ->searchable(),
+            TextColumn::make('created_at')
+                ->dateTime()
+                ->sortable()
+                ->toggleable(isToggledHiddenByDefault: true),
+            TextColumn::make('updated_at')
+                ->dateTime()
+                ->sortable()
+                ->toggleable(isToggledHiddenByDefault: true),
+        ];
+    }
+}

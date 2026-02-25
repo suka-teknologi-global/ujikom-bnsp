@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Http\Middleware\PesertaMiddleware;
 use Filament\Http\Middleware\Authenticate;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Auth\MultiFactor\Email\EmailAuthentication;
@@ -65,6 +66,7 @@ class PesertaPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                PesertaMiddleware::class,
             ]);
     }
 }

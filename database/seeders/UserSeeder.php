@@ -36,6 +36,6 @@ class UserSeeder extends Seeder
         $assesor->assignRole(Role::findByName('asesor', 'admin'));
         $admin->assignRole(Role::findByName('admin', 'admin'));
         $peserta->assignRole(Role::findByName('peserta', 'peserta'));
-        $superAdmin->assignRole(Role::findByName('super-admin', 'admin'));
+        $superAdmin->assignRole(Role::findByName('super_admin', 'admin'));
     }
 }

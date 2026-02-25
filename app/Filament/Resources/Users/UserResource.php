@@ -3,15 +3,16 @@
 namespace App\Filament\Resources\Users;
 
 use App\Filament\Resources\Users\Pages\ManageUsers;
+use App\Filament\Resources\Users\Schemas\UserTable;
 use App\Models\User;
 use BackedEnum;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Filament\Resources\Users\Schemas\UserTable;
 
 class UserResource extends Resource
 {
@@ -35,6 +36,9 @@ class UserResource extends Resource
                 TextInput::make('password')
                     ->password()
                     ->required(),
+                Select::make('roles')
+                    ->relationship('roles', 'name')
+                    ->preload(),
             ]);
     }
 

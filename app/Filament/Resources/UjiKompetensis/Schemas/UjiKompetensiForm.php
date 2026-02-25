@@ -31,6 +31,7 @@ class UjiKompetensiForm
                             ->label('Asesor')
                             ->relationship('user', 'name', fn($query) => $query->whereHas('roles', fn($query) => $query->where('name', 'asesor')))
                             ->searchDebounce(500)
+                            ->disableOptionsWhenSelectedInSiblingRepeaterItems()
                             ->required(),
                     ])
                     ->columns(1)

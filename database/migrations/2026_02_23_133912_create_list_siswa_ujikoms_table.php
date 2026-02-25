@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\ListAsesorUjikom;
 use App\Models\UjiKompetensi;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
@@ -14,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(UjiKompetensi::class)->nullable()->constrained()->onDelete('set null');
             $table->foreignIdFor(User::class)->nullable()->constrained()->onDelete('set null');
+            $table->foreignIdFor(ListAsesorUjikom::class, 'asesor_id')->nullable()->constrained('list_asesor_ujikoms')->onDelete('set null');
             $table->integer('pengetahuan')->nullable();
             $table->integer('skill')->nullable();
             $table->integer('sikap')->nullable();
