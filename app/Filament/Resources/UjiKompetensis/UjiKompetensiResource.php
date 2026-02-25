@@ -63,7 +63,7 @@ class UjiKompetensiResource extends Resource
                             $array =  [
                                 'assignments' => $record->asesors->map(function ($item) {
                                     return [
-                                        'asesor_id' => $item->user_id,
+                                        'asesor_id' => $item->id,
                                         'siswa_ids' => $item->siswas->pluck('id')->toArray(),
                                     ];
                                 })->toArray(),

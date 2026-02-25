@@ -31,7 +31,7 @@ class FormSiswaByKAsesor
                                 ->where('uji_kompetensi_id', $record->id)
                                 ->with('user')
                                 ->get()
-                                ->mapWithKeys(fn($asesor) => [$asesor->user_id => $asesor->user->name]))
+                                ->mapWithKeys(fn($asesor) => [$asesor->id => $asesor->user->name]))
                             ->searchable()
                             ->optionsLimit(10)
                             ->preload()

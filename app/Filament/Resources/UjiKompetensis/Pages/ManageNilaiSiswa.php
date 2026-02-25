@@ -103,7 +103,7 @@ class ManageNilaiSiswa extends ManageRelatedRecords
     private function hiddenWhereIsLogggedNotAdminOrAsesor(ListSiswaUjikom $record): bool
     {
         $user = auth()->user();
-        if (!$user->hasRole('super_admin') && !$user->hasRole('asesor')) {
+        if (!$user->hasRole('super_admin') && !$user->hasRole('admin')) {
             return true;
         }
         if ($user->hasRole('asesor')) {
