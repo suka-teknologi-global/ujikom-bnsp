@@ -50,14 +50,17 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                 ActionGroup::make([
                     Action::make('edit')
                         ->hidden(fn(ListSiswaUjikom $record) => $this->hiddenWhereIsLogggedNotAdminOrAsesor($record))
-                        ->disabled(fn(ListSiswaUjikom $record) => $record->asesor_id === null)
+                        ->disabled(fn(ListSiswaUjikom $record) => !$this->asesorIsAssigned($record))
                         ->label('Nilai Siswa')
                         ->icon('heroicon-o-pencil')
                         ->color('primary')
                         ->schema(fn($schema) => FormPenilaianSiswaByAsesor::configure($schema))
-                        ->action(fn(ListSiswaUjikom $record, array $data) => [
-                            $this->updateSiswaNilai($record, $data),
-                        ])
+                        ->modalSubmitAction(false)
+                        ->action(
+                            function (ListSiswaUjikom $record, array $data) {
+                                $this->updateSiswaNilai($record, $data);
+                            }
+                        )
                         ->successNotificationTitle('Nilai siswa berhasil disimpan.'),
                     DeleteAction::make(),
                 ])
@@ -68,14 +71,14 @@ class ManageNilaiSiswa extends ManageRelatedRecords
     {
         $finalScore = $this->calculateFinalScore($data);
         $keterangan = $this->determineKeterangan($finalScore);
-
         $record->update([
             'pengetahuan' => $data['pengetahuan'],
-            'skill' => $data['skill'],
-            'sikap' => $data['sikap'],
-            'nilai' => $finalScore,
-            'keterangan' => $keterangan,
+            'skill'       => $data['skill'],
+            'sikap'       => $data['sikap'],
+            'nilai'       => round($finalScore),
+            'keterangan'  => $keterangan,
         ]);
+        $record->refresh();
     }
 
     private function calculateFinalScore(array $data): float
@@ -98,6 +101,11 @@ class ManageNilaiSiswa extends ManageRelatedRecords
         } else {
             return 'Belum Kompeten';
         }
+    }
+
+    private function asesorIsAssigned(ListSiswaUjikom $record): bool
+    {
+        return $record->asesor_id !== null;
     }
 
     private function hiddenWhereIsLogggedNotAdminOrAsesor(ListSiswaUjikom $record): bool

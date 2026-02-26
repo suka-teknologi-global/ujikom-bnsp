@@ -11,22 +11,22 @@ class RoleSeeder extends Seeder
     {
         Role::firstOrCreate([
             'name' => 'admin',
-            'guard_name' => 'admin',
+            'guard_name' => 'web',
         ]);
 
         Role::firstOrCreate([
             'name' => 'peserta',
-            'guard_name' => 'peserta',
+            'guard_name' => 'web',
         ]);
 
         Role::firstOrCreate([
             'name' => 'super_admin',
-            'guard_name' => 'admin',
+            'guard_name' => 'web',
         ]);
 
         Role::firstOrCreate([
             'name' => 'asesor',
-            'guard_name' => 'admin',
+            'guard_name' => 'web',
         ]);
     }
 }

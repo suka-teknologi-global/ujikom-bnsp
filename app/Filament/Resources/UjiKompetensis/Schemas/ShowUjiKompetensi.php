@@ -40,6 +40,7 @@ class ShowUjiKompetensi
                     'lg' => 2,
                 ]),
                 RepeatableEntry::make('siswas')
+                    ->hidden(fn() => auth()->user()->hasRole('peserta'))
                     ->schema([
                         TextEntry::make('user.name')
                             ->label('Nama Siswa'),
