@@ -13,45 +13,65 @@ class ShowUjiKompetensi
     {
         return $schema
             ->components([
-                Section::make()->schema([
-                    TextEntry::make('program.nama_program')
-                        ->label('Nama Program'),
-                    TextEntry::make('kode_uji')
-                        ->label('Kode Uji Kompetensi'),
-                    TextEntry::make('waktu_uji')
-                        ->label('Waktu Uji Kompetensi')
-                        ->dateTime('d F Y'),
-                    TextEntry::make('status_uji')
-                        ->label('Status Uji Kompetensi')
-                        ->formatStateUsing(fn(string $state): string => match ($state) {
-                            'dibuka' => 'Dibuka',
-                            'berjalan' => 'Berjalan',
-                            'ditutup' => 'Ditutup',
-                        })
-                        ->badge()
-                        ->color(fn(string $state): string => match ($state) {
-                            'dibuka' => 'warning',
-                            'berjalan' => 'success',
-                            'ditutup' => 'danger',
-                        }),
-                ])->columns([
-                    'sm' => 1,
-                    'md' => 2,
-                    'lg' => 2,
-                ]),
-                RepeatableEntry::make('siswas')
-                    ->hidden(fn() => auth()->user()->hasRole('peserta'))
-                    ->schema([
-                        TextEntry::make('user.name')
-                            ->label('Nama Siswa'),
-                        TextEntry::make('user.email')
-                            ->label('Email Siswa'),
-                        TextEntry::make('asesor.user.name')
-                            ->label('Asesor Siswa'),
-                    ])->columns([
+                Section::make()
+                    ->columns([
                         'sm' => 1,
                         'md' => 2,
                         'lg' => 2,
+                    ])
+                    ->schema([
+                        TextEntry::make('program.nama_program')
+                            ->label('Nama Program'),
+                        TextEntry::make('kode_uji')
+                            ->label('Kode Uji Kompetensi'),
+                        TextEntry::make('waktu_uji')
+                            ->label('Waktu Uji Kompetensi')
+                            ->dateTime('d F Y'),
+                        TextEntry::make('status_uji')
+                            ->label('Status Uji Kompetensi')
+                            ->formatStateUsing(fn(string $state): string => match ($state) {
+                                'dibuka' => 'Dibuka',
+                                'berjalan' => 'Berjalan',
+                                'ditutup' => 'Ditutup',
+                            })
+                            ->badge()
+                            ->color(fn(string $state): string => match ($state) {
+                                'dibuka' => 'warning',
+                                'berjalan' => 'success',
+                                'ditutup' => 'danger',
+                            }),
+                    ]),
+                Section::make()
+                    ->schema([
+                        RepeatableEntry::make('asesors')
+                            ->contained(false)
+                            ->label('Daftar Asesor Uji Kompetensi')
+                            ->schema([
+                                TextEntry::make('user.name')
+                                    ->label('Nama Asesor'),
+                                TextEntry::make('user.email')
+                                    ->label('Email Asesor'),
+                            ])
+                            ->columns([
+                                'sm' => 1,
+                                'md' => 2,
+                                'lg' => 2,
+                            ]),
+                        RepeatableEntry::make('siswas')
+                            ->visible(fn() => auth()->user()->hasRole(['admin', 'super_admin', 'asesor']))
+                            ->contained(false)
+                            ->label('Daftar Peserta Uji Kompetensi')
+                            ->schema([
+                                TextEntry::make('user.name')
+                                    ->label('Nama Siswa'),
+                                TextEntry::make('user.email')
+                                    ->label('Email Siswa'),
+                            ])
+                            ->columns([
+                                'sm' => 1,
+                                'md' => 2,
+                                'lg' => 2,
+                            ]),
                     ]),
             ]);
     }
