@@ -14,18 +14,24 @@ class UserSeeder extends Seeder
             'name' => 'Asesor',
             'email' => 'assesor1@gmail.com',
             'password' => Hash::make('password'),
+            'has_email_authentication' => true,
+            'email_verified_at' => now(),
         ]);
 
         $admin = \App\Models\User::create([
             'name' => 'Admin',
             'email' => 'admin@stg.com',
             'password' => Hash::make('password'),
+            'has_email_authentication' => true,
+            'email_verified_at' => now(),
         ]);
 
         $peserta  = \App\Models\User::create([
             'name' => 'Peserta',
             'email' => 'peserta@gmail.com',
             'password' => Hash::make('password'),
+            'has_email_authentication' => true,
+            'email_verified_at' => now(),
         ]);
 
         $superAdmin = \App\Models\User::create([

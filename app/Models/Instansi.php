@@ -13,5 +13,6 @@ class Instansi extends Model
         'alamat',
         'email',
         'no_telepon',
+        'profile_instansi',
     ];
 }

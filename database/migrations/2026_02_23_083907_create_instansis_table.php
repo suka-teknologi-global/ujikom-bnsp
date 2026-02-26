@@ -14,6 +14,7 @@ return new class extends Migration
             $table->string('alamat')->nullable();
             $table->string('email')->nullable();
             $table->string('no_telepon')->nullable();
+            $table->string('profile_instansi')->nullable();
             $table->timestamps();
         });
     }
