@@ -66,6 +66,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->breadcrumbs(false)
             ->unsavedChangesAlerts()
+            ->collapsedSidebarWidth('10rem')
             ->authMiddleware([
                 Authenticate::class,
             ]);
