@@ -48,8 +48,15 @@ class UjiKompetensiResource extends Resource
             ->recordActions([
                 ActionGroup::make([
                     ViewAction::make()->schema(fn(Schema $schema) => ShowUjiKompetensi::configure($schema)),
+                    Action::make('Ikut Uji Kompetensi')
+                        ->label('Ikut Ujikom')
+                        ->hidden(fn() => !auth()->user()->hasRole('peserta'))
+                        ->icon(Heroicon::ArrowRightOnRectangle)
+                        ->color('primary')
+                        ->url(fn(UjiKompetensi $record) => UjiKompetensiResource::getUrl('ikuti-uji-kompetensi', ['record' => $record])),
                     Action::make('nilai-siswa')
                         ->label('Nilai Siswa')
+                        ->hidden(fn() => !auth()->user()->hasRole(['admin', 'super_admin', 'asesor']))
                         ->icon(Heroicon::AcademicCap)
                         ->color('primary')
                         ->url(fn(UjiKompetensi $record) => ManageNilaiSiswa::getUrl(['record' => $record])),
@@ -89,15 +96,16 @@ class UjiKompetensiResource extends Resource
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
-                ]),
+                ])->visible(fn() => auth()->user()->hasRole(['admin', 'super_admin'])),
             ]);
     }
 
     public static function getPages(): array
     {
         return [
-            'index' => ManageUjiKompetensis::route('/'),
-            'nilai-siswa' => Pages\ManageNilaiSiswa::route('/{record}/nilai-siswa'),
+            'index'               => ManageUjiKompetensis::route('/'),
+            'ikuti-uji-kompetensi' => Pages\IkutiUjiKompetensi::route('/{record}/ikuti'),
+            'nilai-siswa'         => Pages\ManageNilaiSiswa::route('/{record}/nilai-siswa'),
         ];
     }
 }

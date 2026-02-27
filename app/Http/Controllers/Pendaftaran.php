@@ -33,10 +33,10 @@ class Pendaftaran extends Controller
 
             $this->createDetailUser($user->id, $validated);
             $this->daftarUjikompetensi($user->id, $validated['uji_kompetensi_id']);
-            $user->assignRole(Role::findByName('peserta', 'peserta'));
+            $user->assignRole(Role::findByName('peserta', 'web'));
             DB::commit();
 
-            return redirect('peserta/login')->with('success', 'Pendaftaran berhasil! Silakan login dengan akun Anda.');
+            return redirect('dashboard-ujikom/login')->with('success', 'Pendaftaran berhasil! Silakan login dengan akun Anda.');
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withInput()->with('error', 'Pendaftaran gagal: ' . $e->getMessage());

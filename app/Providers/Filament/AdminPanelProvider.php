@@ -2,7 +2,6 @@
 
 namespace App\Providers\Filament;
 
-use App\Http\Middleware\AdminMiddleware;
 use Filament\Http\Middleware\Authenticate;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -27,10 +26,12 @@ class AdminPanelProvider extends PanelProvider
     {
         return $panel
             ->default()
-            ->id('admin')
-            ->path('admin')
+            ->id('dashboard-ujikom')
+            ->path('dashboard-ujikom')
             ->login()
-            ->authGuard('admin')
+            ->emailVerification()
+            ->passwordReset()
+            ->authGuard('web')
             ->colors([
                 'primary' => Color::Blue,
             ])
@@ -38,6 +39,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
                 Dashboard::class,
+                \App\Filament\Peserta\Pages\LihatNilaiSaya::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
@@ -63,9 +65,10 @@ class AdminPanelProvider extends PanelProvider
                 FilamentShieldPlugin::make(),
             ])
             ->breadcrumbs(false)
+            ->unsavedChangesAlerts()
+            ->collapsedSidebarWidth('10rem')
             ->authMiddleware([
                 Authenticate::class,
-                AdminMiddleware::class,
             ]);
     }
 }

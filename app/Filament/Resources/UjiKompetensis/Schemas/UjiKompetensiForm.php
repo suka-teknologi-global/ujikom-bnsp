@@ -23,6 +23,15 @@ class UjiKompetensiForm
                     ->required()
                     ->displayFormat('d F Y')
                     ->native(false),
+                Select::make('status_uji')
+                    ->label('Status Uji Kompetensi')
+                    ->columnSpanFull()
+                    ->options([
+                        'dibuka' => 'Dibuka',
+                        'berjalan' => 'Berjalan',
+                        'ditutup' => 'Ditutup',
+                    ])
+                    ->required(),
                 Repeater::make('asesors')
                     ->columnSpanFull()
                     ->relationship('asesors')
