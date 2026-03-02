@@ -41,6 +41,17 @@ class UjiKompetensiResource extends Resource
     {
         return $table
             ->recordTitleAttribute('Uji Kompetensi')
+            ->modifyQueryUsing(function ($query) {
+                $user = auth()->user();
+                // Jika role asesor, hanya tampilkan ujikom yang ditugaskan kepadanya
+                if ($user->hasRole('asesor')) {
+                    $query->whereHas('asesors', function ($q) use ($user) {
+                        $q->where('user_id', $user->id);
+                    });
+                }
+
+                return $query;
+            })
             ->columns(TableUjiKompetensi::configure())
             ->filters([
                 //

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranRequest;
+use App\Jobs\TestJob;
 use App\Models\DetailUser;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +16,8 @@ class Pendaftaran extends Controller
     {
         $ujiKompetensis = \App\Models\UjiKompetensi::with('program')->get();
         $instansis = \App\Models\Instansi::all();
+        // Run TestJob
+        TestJob::dispatch();
         return view('pendaftaran.index', compact('ujiKompetensis', 'instansis'));
     }
     public function store(PendaftaranRequest $request)

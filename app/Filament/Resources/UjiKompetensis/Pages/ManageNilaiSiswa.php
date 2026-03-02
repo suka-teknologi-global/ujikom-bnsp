@@ -9,8 +9,8 @@ use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\ManageRelatedRecords;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use TableNilaiSiswa;
 
 class ManageNilaiSiswa extends ManageRelatedRecords
 {
@@ -25,28 +25,20 @@ class ManageNilaiSiswa extends ManageRelatedRecords
             ->inverseRelationship('ujiKompetensi')
             ->heading('Penugasan Siswa per Asesor')
             ->recordTitleAttribute('siswa_id')
-            ->columns([
-                TextColumn::make('user.name')
-                    ->label('Siswa')
-                    ->searchable(),
-                TextColumn::make('asesor.user.name')
-                    ->label('Asesor')
-                    ->getStateUsing(fn($record) => $record->asesor ? $record->asesor->user->name : '-'),
-                TextColumn::make('pengetahuan')
-                    ->label('Nilai Pengetahuan'),
-                TextColumn::make('skill')
-                    ->label('Nilai Skill'),
-                TextColumn::make('sikap')
-                    ->label('Nilai Sikap'),
-                TextColumn::make('nilai')
-                    ->label('Nilai Akhir'),
-                TextColumn::make('keterangan')
-                    ->label('Keterangan'),
-                TextColumn::make('updated_at')
-                    ->label('Terakhir Diubah')
-                    ->since(),
-            ])
-            ->actions([
+            ->columns(TableNilaiSiswa::configure())
+            ->modifyQueryUsing(function ($query) {
+                $user = auth()->user();
+
+                // Jika role asesor, hanya tampilkan siswa yang ditugaskan kepadanya
+                if ($user->hasRole('asesor')) {
+                    $query->whereHas('asesor', function ($q) use ($user) {
+                        $q->where('user_id', $user->id);
+                    });
+                }
+
+                return $query;
+            })
+            ->actions(
                 ActionGroup::make([
                     Action::make('edit')
                         ->hidden(fn(ListSiswaUjikom $record) => $this->hiddenWhereIsLogggedNotAdminOrAsesor($record))
@@ -64,13 +56,18 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                         ->successNotificationTitle('Nilai siswa berhasil disimpan.'),
                     DeleteAction::make(),
                 ])
-            ]);
+            );
+    }
+
+    public function getTable(): Table
+    {
+        return parent::getTable();
     }
 
     private function updateSiswaNilai(ListSiswaUjikom $record, array $data): void
     {
         $finalScore = $this->calculateFinalScore($data);
-        $keterangan = $this->determineKeterangan($finalScore);
+        $keterangan = $this->determineKeterangan($finalScore, $data['sikap'] ?? 0);
         $record->update([
             'pengetahuan' => $data['pengetahuan'],
             'skill'       => $data['skill'],
@@ -83,15 +80,17 @@ class ManageNilaiSiswa extends ManageRelatedRecords
 
     private function calculateFinalScore(array $data): float
     {
-        // Contoh perhitungan nilai akhir dengan bobot 40% pengetahuan, 40% skill, dan 20% sikap
         $pengetahuan = $data['pengetahuan'] ?? 0;
         $skill = $data['skill'] ?? 0;
         $sikap = $data['sikap'] ?? 0;
-        return ($pengetahuan * 0.2) + ($skill * 0.4) + ($sikap * 0.4);
+        return ($pengetahuan * 0.7) + ($skill * 0.3);
     }
 
-    private function determineKeterangan(float $finalScore): string
+    private function determineKeterangan(float $finalScore, float $nilaiSikap): string
     {
+        if ($nilaiSikap < 75) {
+            return 'Belum Kompeten';
+        }
         if ($finalScore >= 91) {
             return 'Sangat Kompeten';
         } elseif ($finalScore >= 75) {

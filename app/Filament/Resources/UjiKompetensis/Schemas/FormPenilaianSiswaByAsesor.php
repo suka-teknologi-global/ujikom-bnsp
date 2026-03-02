@@ -36,8 +36,7 @@ class FormPenilaianSiswaByAsesor
                                 ->label('Nilai Sikap')
                                 ->numeric()
                                 ->minValue(0)
-                                ->maxValue(100)
-                                ->required(),
+                                ->maxValue(100),
                         ])
                         ->columns(3),
 

@@ -18,7 +18,14 @@ class TableUjiKompetensi
                 ->dateTime('d F Y')
                 ->sortable(),
             TextColumn::make('status_uji')
-                ->searchable(),
+                ->searchable()
+                ->badge()
+                ->color(fn($state) => match ($state) {
+                    'berjalan' => 'primary',
+                    'dibuka' => 'success',
+                    'ditutup' => 'danger',
+                    default => 'secondary',
+                }),
             TextColumn::make('created_at')
                 ->dateTime()
                 ->sortable()
