@@ -54,6 +54,11 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                             }
                         )
                         ->successNotificationTitle('Nilai siswa berhasil disimpan.'),
+                    Action::make('cetak_sertifikat')
+                        ->label('Cetak Sertifikat')
+                        ->icon('heroicon-o-document-text')
+                        ->url(fn(ListSiswaUjikom $record) => route('cetak.sertifikat', ['record' => $record->id]))
+                        ->openUrlInNewTab(),
                     DeleteAction::make(),
                 ])
             );
@@ -83,7 +88,7 @@ class ManageNilaiSiswa extends ManageRelatedRecords
         $pengetahuan = $data['pengetahuan'] ?? 0;
         $skill = $data['skill'] ?? 0;
         $sikap = $data['sikap'] ?? 0;
-        return ($pengetahuan * 0.7) + ($skill * 0.3);
+        return ($pengetahuan * 0.3) + ($skill * 0.7);
     }
 
     private function determineKeterangan(float $finalScore, float $nilaiSikap): string
