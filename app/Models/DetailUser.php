@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Instansi;
 
 class DetailUser extends Model
 {
@@ -37,5 +38,10 @@ class DetailUser extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function instansi()
+    {
+        return $this->belongsTo(Instansi::class);
     }
 }

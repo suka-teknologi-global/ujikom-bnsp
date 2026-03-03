@@ -12,6 +12,9 @@ class TableUjiKompetensi
             TextColumn::make('program.nama_program')
                 ->label('Nama Program')
                 ->sortable(),
+            TextColumn::make('skema')
+                ->searchable()
+                ->sortable(),
             TextColumn::make('kode_uji')
                 ->searchable(),
             TextColumn::make('waktu_uji')

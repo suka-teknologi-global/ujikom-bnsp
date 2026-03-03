@@ -11,6 +11,7 @@ class Instansi extends Model
     protected $fillable = [
         'nama_instansi',
         'alamat',
+        'pimpinan',
         'email',
         'no_telepon',
         'profile_instansi',

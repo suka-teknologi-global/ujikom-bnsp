@@ -23,9 +23,11 @@ class TableNilaiSiswa
                 ->label('Nilai Akhir'),
             TextColumn::make('keterangan')
                 ->label('Keterangan'),
-            TextColumn::make('updated_at')
-                ->label('Terakhir Diubah')
-                ->since(),
+            TextColumn::make('link_sertifikat')
+                ->label('Link Sertifikat')
+                ->formatStateUsing(fn($state) => $state ? 'Tersedia' : 'Belum Tersedia')
+                ->url(fn($record) => $record->link_sertifikat ? asset('storage/' . $record->link_sertifikat) : null)
+                ->openUrlInNewTab(),
         ];
     }
 }

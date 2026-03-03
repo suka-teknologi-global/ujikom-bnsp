@@ -57,8 +57,7 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                     Action::make('cetak_sertifikat')
                         ->label('Cetak Sertifikat')
                         ->icon('heroicon-o-document-text')
-                        ->url(fn(ListSiswaUjikom $record) => route('cetak.sertifikat', ['record' => $record->id]))
-                        ->openUrlInNewTab(),
+                        ->url(fn(ListSiswaUjikom $record) => route('cetak.sertifikat', ['record' => $record->id]))      ,
                     DeleteAction::make(),
                 ])
             );

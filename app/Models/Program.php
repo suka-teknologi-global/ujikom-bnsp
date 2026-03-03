@@ -10,6 +10,7 @@ class Program extends Model
 
     protected $fillable = [
         'nama_program',
+        'nama_program_in_en',
         'code_program',
     ];
 

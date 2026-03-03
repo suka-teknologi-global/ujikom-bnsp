@@ -1,45 +1,330 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Sertifikat Kompetensi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DejaVu Sans', sans-serif;
+            font-size: 20px;
+            color: #000000;
+            width: 210mm;
+            height: 297mm;
+        }
+
+        .page-wrapper {
+            position: relative;
+            width: 210mm;
+            height: 297mm;
+            overflow: hidden;
+        }
+
+        .border-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 210mm;
+            height: 297mm;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            padding: 16mm 22mm;
+            text-align: center;
+        }
+
+        .logo {
+            display: block;
+            margin: 0 auto 4mm auto;
+            height: 32mm;
+        }
+
+        .title-main {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3399CC;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .title-sub {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3399CC;
+            letter-spacing: 1px;
+            margin-bottom: 6mm;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1.5px solid #9B1C1C;
+            margin: 3mm auto;
+            width: 80%;
+        }
+
+        .nomor-sertifikat {
+            font-size: 20px;
+            color: #000000;
+            margin-bottom: 6mm;
+        }
+
+        .intro-text {
+            font-size: 20px;
+            color: #000000;
+            margin-bottom: 1px;
+        }
+
+        .intro-text-i {
+            font-size: 20px;
+            color: #000000;
+            font-style: italic;
+            margin-bottom: 5mm;
+        }
+
+        .peserta-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 2px;
+        }
+
+        .peserta-nisn {
+            font-size: 20px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 5mm;
+        }
+
+        .section-label {
+            font-size: 16px;
+            color: #000000;
+            margin-bottom: 1px;
+        }
+
+        .section-label-i {
+            font-size: 16px;
+            color: #000000;
+            font-style: italic;
+            margin-bottom: 3mm;
+        }
+
+        .section-value {
+            font-size: 16px;
+            color: #000000;
+            margin-bottom: 1px;
+        }
+
+        .predikat-label {
+            font-size: 16px;
+            color: #000000;
+            margin-bottom: 1px;
+        }
+
+        .predikat-label-i {
+            font-size: 16px;
+            color: #000000;
+            font-style: italic;
+            margin-bottom: 3mm;
+        }
+
+        .predikat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 5mm;
+        }
+
+        .validity-text {
+            font-size: 16px;
+            color: #000000;
+            margin-bottom: 1px;
+        }
+
+        .validity-text-i {
+            font-size: 16px;
+            color: #000000;
+            font-style: italic;
+            margin-bottom: 4mm;
+        }
+
+        .tanggal-text {
+            font-size: 16px;
+            color: #000000;
+            margin-bottom: 5mm;
+        }
+
+        .ttd-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2mm;
+        }
+
+        .ttd-table td {
+            width: 50%;
+            vertical-align: top;
+            text-align: center;
+            padding: 0 4mm;
+        }
+
+        .ttd-label {
+            font-size: 16px;
+            color: #000000;
+            margin-bottom: 1px;
+        }
+
+        .ttd-label-i {
+            font-size: 16px;
+            color: #000000;
+            font-style: italic;
+            margin-bottom: 12mm;
+        }
+
+        .ttd-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #000000;
+            padding-top: 2mm;
+            margin-bottom: 1px;
+        }
+
+        .ttd-role {
+            font-size: 16px;
+            color: #000000;
+            margin-bottom: 1px;
+        }
+
+        .ttd-role-i {
+            font-size: 16px;
+            color: #000000;
+            font-style: italic;
+        }
+
+        .qr-code {
+            display: block;
+            margin: 0 auto 2mm auto;
+            width: 22mm;
+            height: 22mm;
+        }
+    </style>
 </head>
 <body>
-    <main>
-        <h1 style="text-align: center;">Sertifikat Kompetensi</h1>
-        <p style="text-align: center;">Diberikan kepada:</p>
-        <h2 style="text-align: center;">{{ $record->user->name }}</h2>
-        <p style="text-align: center;">Atas keberhasilannya dalam Uji Kompetensi dengan hasil:</p>
-        <table>
-            <tr>
-                <td>
-                    <strong>Pengetahuan:</strong> {{ $record->pengetahuan }}
-                </td>
-                <td>
-                    <strong>Skill:</strong> {{ $record->skill }}
-                </td>
-            </tr>
-        </table>
-        <h3 style="text-align: center;">{{ $record->keterangan }}</h3>
-        <p style="text-align: center;">Tanggal Uji Kompetensi: {{ $record->created_at->format('d M Y') }}</p>
+    <div class="page-wrapper">
+        {{-- Border / Bingkai latar --}}
+        <img
+            src="{{ public_path('bingkai-sertificate/certificate-border.png') }}"
+            class="border-bg"
+            alt=""
+        >
 
-        <table>
-            <tr width="100%">
-                <td></td>
+        <div class="content">
 
-                {{-- bagian Penguji --}}
-                <td>
-                    <p style="text-align: center;">PT Suka Teknologi Global</p>
-                    <img src="data:image/png;base64,{{ base64_encode($qrCode) }}" alt="QR Code" style="width: 100px; height: 100px; display: block; margin: 0 auto;">
-                    <br><br><br>
-                    <p style="text-align: center; font:bold">{{$record->asesor->user->name}}</p>
-                    <p>Penguji Ekternal</p>
-                    <p><i>External Assessor</i></p>
-                </td>
-            </tr>
-        </table>
-    </main>
+            {{-- Logo --}}
+            <img
+                src="{{ public_path('assets/logo-stg.png') }}"
+                class="logo"
+                alt="Logo STG"
+            >
+
+            {{-- Judul --}}
+            <p class="title-main">SERTIFIKAT UJI KOMPETENSI</p>
+            <p class="title-sub">CERTIFICATE OF COMPETENCY ASSESSMENT</p>
+
+            {{-- Nomor Sertifikat --}}
+            <p class="nomor-sertifikat">
+                Nomor: {{ $record->nomor_sertifikat ?? '-' }}
+            </p>
+
+            {{-- Intro --}}
+            <p class="intro-text">Dengan ini menyatakan bahwa</p>
+            <p class="intro-text-i">This is to certify that</p>
+
+            {{-- Nama Peserta --}}
+            <p class="peserta-name">{{ $record->user->name }}</p>
+            <p class="peserta-nisn">NISN : {{ $record->user->detailUser->nisn ?? '-' }}</p>
+
+            {{-- Telah mengikuti --}}
+            <p class="section-label">Telah mengikuti Uji Kompetensi Keahlian</p>
+            <p class="section-label-i">Has taken the competency test</p>
+
+            {{-- Pada Kompetensi Keahlian --}}
+            <p class="section-label">Pada kompetensi keahlian</p>
+            <p class="section-label-i">in Competency of</p>
+
+            <p class="section-value">{{ $record->ujiKompetensi->program->nama_program ?? '-' }}</p>
+            <p class="section-value" style="margin-bottom: 5mm;">
+                <em>{{ $record->ujiKompetensi->program->nama_program_in_en ?? '-' }}</em>
+            </p>
+
+            {{-- Judul Penugasan --}}
+            <p class="section-label">Pada Judul Penugasan</p>
+            <p class="section-label-i">On Assignment</p>
+
+            <p class="section-value">{{ $record->ujiKompetensi->skema ?? '-' }}</p>
+            <p class="section-value" style="margin-bottom: 5mm;">
+                <em>{{ $record->ujiKompetensi->skema_in_en ?? '-' }}</em>
+            </p>
+
+            {{-- Predikat --}}
+            <p class="predikat-label">Dengan Predikat</p>
+            <p class="predikat-label-i">with achievement level</p>
+            <p class="predikat-value">{{ $record->keterangan ?? '-' }}</p>
+
+            {{-- Masa berlaku --}}
+            <p class="validity-text">Sertifikat ini berlaku untuk : 3 (tiga) Tahun</p>
+            <p class="validity-text-i">This certificate is valid for : 3 (three) years</p>
+
+            {{-- Tanggal --}}
+            @php
+                \Carbon\Carbon::setLocale('id');
+                $tanggalUji = $record->ujiKompetensi->waktu_uji ?? $record->created_at;
+                $tanggalFormatted = $tanggalUji
+                    ? $tanggalUji->translatedFormat('d F Y')
+                    : $record->created_at->translatedFormat('d F Y');
+            @endphp
+            <p class="tanggal-text">
+                Sukabumi, {{ $tanggalFormatted }}
+            </p>
+
+            {{-- Tanda Tangan --}}
+            <table class="ttd-table">
+                <tr>
+                    {{-- Kolom Kiri: Instansi --}}
+                    <td>
+                        <p class="ttd-label">Atas nama {{ $record->user->detailUser->instansi->nama_instansi ?? '-' }}</p>
+                        <p class="ttd-label-i">On behalf of {{ $record->user->detailUser->instansi->nama_instansi ?? '-' }}</p>
+                        {{-- Ruang tanda tangan --}}
+                        <p class="ttd-name">{{ $record->user->detailUser->instansi->pimpinan ?? '-' }}</p>
+                        <p class="ttd-role">Kepala Sekolah / Pimpinan Instansi</p>
+                        <p class="ttd-role-i">Head of School / Institution Leader</p>
+                    </td>
+
+                    {{-- Kolom Kanan: PT STG --}}
+                    <td>
+                        <p class="ttd-label">PT Suka Teknologi Global</p>
+                        <p class="ttd-label-i" style="margin-bottom: 2mm;">&nbsp;</p>
+                        {{-- QR Code --}}
+                        <img
+                            src="data:image/png;base64,{{ base64_encode($qrCode) }}"
+                            class="qr-code"
+                            alt="QR Code Verifikasi"
+                        >
+                        <p class="ttd-name">{{ $record->asesor->user->name }}</p>
+                        <p class="ttd-role">Penguji Eksternal</p>
+                        <p class="ttd-role-i">External Assessor</p>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
 </body>
 </html>

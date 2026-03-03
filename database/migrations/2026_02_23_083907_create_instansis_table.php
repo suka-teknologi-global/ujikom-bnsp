@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('instansis', function (Blueprint $table) {
             $table->id();
             $table->string('nama_instansi');
+            $table->string('pimpinan')->nullable();
             $table->string('alamat')->nullable();
             $table->string('email')->nullable();
             $table->string('no_telepon')->nullable();

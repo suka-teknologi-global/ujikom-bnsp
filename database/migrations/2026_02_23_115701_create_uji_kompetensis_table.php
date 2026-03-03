@@ -12,6 +12,8 @@ return new class extends Migration
         Schema::create('uji_kompetensis', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Program::class)->nullable()->constrained()->onDelete('set null');
+            $table->string('skema')->nullable();
+            $table->string('skema_in_en')->nullable();
             $table->string('kode_uji')->unique();
             $table->timestamp('waktu_uji')->nullable();
             $table->enum('status_uji', ['dibuka', 'berjalan', 'ditutup'])->default('dibuka');

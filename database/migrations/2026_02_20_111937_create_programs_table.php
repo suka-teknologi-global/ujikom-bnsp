@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('programs', function (Blueprint $table) {
             $table->id();
             $table->string('nama_program');
+            $table->string('nama_program_in_en')->nullable();
             $table->string('code_program')->unique();
             $table->timestamps();
         });

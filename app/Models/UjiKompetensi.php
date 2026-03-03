@@ -10,6 +10,8 @@ class UjiKompetensi extends Model
 
     protected $fillable = [
         'program_id',
+        'skema',
+        'skema_in_en',
         'kode_uji',
         'waktu_uji',
         'status_uji',
@@ -17,6 +19,7 @@ class UjiKompetensi extends Model
 
     protected $casts = [
         'program_id' => 'integer',
+        'skema' => 'string',
         'kode_uji' => 'string',
         'waktu_uji' => 'datetime',
         'status_uji' => 'string',

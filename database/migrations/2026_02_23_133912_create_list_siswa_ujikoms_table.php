@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('list_siswa_ujikoms', function (Blueprint $table) {
             $table->id();
+            $table->string('nomor_sertifikat')->nullable();
             $table->foreignIdFor(UjiKompetensi::class)->nullable()->constrained()->onDelete('set null');
             $table->foreignIdFor(User::class)->nullable()->constrained()->onDelete('set null');
             $table->foreignIdFor(ListAsesorUjikom::class, 'asesor_id')->nullable()->constrained('list_asesor_ujikoms')->onDelete('set null');
@@ -22,6 +23,7 @@ return new class extends Migration
             $table->integer('nilai')->nullable();
             $table->string('keterangan')->nullable();
             $table->string('link_sertifikat')->nullable();
+            $table->unique('nomor_sertifikat');
             $table->timestamps();
         });
     }
