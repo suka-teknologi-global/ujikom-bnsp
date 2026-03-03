@@ -38,6 +38,7 @@ class CetaSertifikat extends Controller
         }
         $record->load(['asesor.user', 'ujiKompetensi.program', 'user.detailUser.instansi']);
         $this->queryUpdateNomorSertifikat($record);
+
         $namaUjikom = $record->ujiKompetensi ? $record->ujiKompetensi->kode_uji : 'ujikom';
         $fileName = 'sertifikat_' . $record->user->name . '_' . time() . '.pdf';
         $qrCode = $this->generateQrCode($record);
@@ -47,7 +48,7 @@ class CetaSertifikat extends Controller
             'isHtml5ParserEnabled' => true,
             'isRemoteEnabled' => true,
             'isFontSubsettingEnabled' => true,
-            'defaultFont' => 'sans-serif',
+            'defaultFont' => 'times new roman',
             'dpi' => 150,
         ]);
         $pdfPath = storage_path('app/public/sertifikat/' . $namaUjikom);

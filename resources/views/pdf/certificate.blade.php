@@ -38,7 +38,7 @@
         .content {
             position: relative;
             z-index: 1;
-            padding: 16mm 22mm;
+            padding: 18mm 12mm;
             text-align: center;
         }
 
@@ -220,7 +220,7 @@
     <div class="page-wrapper">
         {{-- Border / Bingkai latar --}}
         <img
-            src="{{ public_path('bingkai-sertificate/certificate-border.png') }}"
+            src="{{ public_path('bingkai-sertificate/cover-sertif-2-removebg-preview.png') }}"
             class="border-bg"
             alt=""
         >
@@ -276,7 +276,7 @@
             {{-- Predikat --}}
             <p class="predikat-label">Dengan Predikat</p>
             <p class="predikat-label-i">with achievement level</p>
-            <p class="predikat-value">{{ $record->keterangan ?? '-' }}</p>
+            <p class="predikat-value">{{ Str::upper($record->keterangan) ?? '-' }}</p>
 
             {{-- Masa berlaku --}}
             <p class="validity-text">Sertifikat ini berlaku untuk : 3 (tiga) Tahun</p>

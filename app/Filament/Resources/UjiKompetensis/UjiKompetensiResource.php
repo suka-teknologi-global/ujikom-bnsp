@@ -28,7 +28,7 @@ class UjiKompetensiResource extends Resource
 {
     protected static ?string $model = UjiKompetensi::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::ClipboardDocumentList;
 
     protected static ?string $recordTitleAttribute = 'Uji Kompetensi';
 
