@@ -1,0 +1,168 @@
+<?php
+
+namespace App\Jobs;
+
+use App\Models\ListSiswaUjikom;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Endroid\QrCode\Builder\Builder;
+use Endroid\QrCode\Encoding\Encoding;
+use Endroid\QrCode\ErrorCorrectionLevel;
+use Endroid\QrCode\RoundBlockSizeMode;
+use Endroid\QrCode\Writer\PngWriter;
+use Filament\Notifications\Notification;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
+class GenerateCertificateJob implements ShouldQueue
+{
+    use Queueable;
+
+    protected int $recordId;
+    protected $user;
+    /**
+     * Create a new job instance.
+     */
+    public function __construct(int $recordId, $user)
+    {
+        $this->recordId = $recordId;
+        $this->user = $user;
+    }
+
+    /**
+     * Execute the job.
+     */
+    public function handle(): void
+    {
+        try {
+            $record = ListSiswaUjikom::find($this->recordId);
+
+            if (!$record) {
+                Notification::make()
+                    ->title('Gagal menghasilkan sertifikat')
+                    ->body('Data siswa tidak ditemukan.')
+                    ->danger()
+                    ->sendToDatabase($this->user, true);
+                return;
+            }
+
+            if ($record->nilai === null) {
+                Notification::make()
+                    ->title('Gagal menghasilkan sertifikat')
+                    ->body('Nilai siswa belum diinput. Pastikan nilai pengetahuan, skill, dan sikap sudah diisi.')
+                    ->danger()
+                    ->sendToDatabase($this->user, true);
+                return;
+            }
+
+            $record->load(['asesor.user', 'ujiKompetensi.program', 'user.detailUser.instansi']);
+
+            $this->updateNomorSertifikat($record);
+
+            $namaUjikom = $record->ujiKompetensi ? $record->ujiKompetensi->kode_uji : 'ujikom';
+            $fileName = 'sertifikat_' . $record->user->name . '_' . time() . '.pdf';
+            $qrCode = $this->generateQrCode($record);
+
+            $pdf = Pdf::loadView('pdf.certificate', ['record' => $record, 'qrCode' => $qrCode]);
+            $pdf->setPaper('A4', 'portrait');
+            $pdf->setOption([
+                'isHtml5ParserEnabled' => true,
+                'isRemoteEnabled' => true,
+                'isFontSubsettingEnabled' => true,
+                'defaultFont' => 'times new roman',
+                'dpi' => 150,
+            ]);
+
+            $pdfPath = storage_path('app/public/sertifikat/' . $namaUjikom);
+            if (!file_exists($pdfPath)) {
+                mkdir($pdfPath, 0755, true);
+            }
+
+            $this->updateLinkSertifikat($record, 'sertifikat/' . $namaUjikom . '/' . $fileName);
+            $pdf->save($pdfPath . '/' . $fileName);
+
+            Notification::make()
+                ->title('Sertifikat berhasil dihasilkan')
+                ->body('Sertifikat untuk ' . $record->user->name . ' berhasil dibuat. Nomor: ' . $record->nomor_sertifikat)
+                ->success()
+                ->sendToDatabase($this->user, true);
+
+            Log::info('Certificate generated successfully for student: ' . $record->user->name);
+        } catch (\Exception $e) {
+            Notification::make()
+                ->title('Gagal menghasilkan sertifikat')
+                ->body('Terjadi kesalahan: ' . $e->getMessage())
+                ->danger()
+                ->sendToDatabase($this->user, true);
+
+            Log::error('Error generating certificate: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Generate QR Code for certificate verification
+     */
+    private function generateQrCode(ListSiswaUjikom $record): string
+    {
+        $url = route('cetak.sertifikat', ['record' => $record->id]);
+
+        $builder = new Builder(
+            writer: new PngWriter(),
+            writerOptions: [],
+            validateResult: false,
+            data: $url,
+            encoding: new Encoding('UTF-8'),
+            errorCorrectionLevel: ErrorCorrectionLevel::High,
+            size: 300,
+            margin: 10,
+            roundBlockSizeMode: RoundBlockSizeMode::Margin,
+            logoPath: public_path('assets/logo-stg-white-bg.png'),
+            logoResizeToWidth: 100,
+            logoPunchoutBackground: true,
+            foregroundColor: new \Endroid\QrCode\Color\Color(0, 0, 0),
+            backgroundColor: new \Endroid\QrCode\Color\Color(255, 255, 255)
+        );
+        $result = $builder->build();
+
+        return $result->getString();
+    }
+
+    /**
+     * Update nomor sertifikat if not already set
+     */
+    private function updateNomorSertifikat(ListSiswaUjikom $record): void
+    {
+        try {
+            if ($record->nomor_sertifikat) {
+                return;
+            }
+
+            DB::beginTransaction();
+            $record->nomor_sertifikat = $record->generateNomorSertifikat();
+            $record->save();
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error updating nomor sertifikat: ' . $e->getMessage());
+            throw $e;
+        }
+    }
+
+    /**
+     * Update link sertifikat in database
+     */
+    private function updateLinkSertifikat(ListSiswaUjikom $record, string $link): void
+    {
+        try {
+            DB::beginTransaction();
+            $record->link_sertifikat = $link;
+            $record->save();
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error updating link sertifikat: ' . $e->getMessage());
+            throw $e;
+        }
+    }
+}
