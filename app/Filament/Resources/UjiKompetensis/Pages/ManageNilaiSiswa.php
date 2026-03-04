@@ -21,6 +21,14 @@ class ManageNilaiSiswa extends ManageRelatedRecords
     protected static string $relationship = 'siswas';
     protected static ?string $title = 'Manajemen Nilai Siswa';
     protected static ?string $relatedResource = UjiKompetensiResource::class;
+    protected $listeners = [
+        'echo-private:admin-channel,SiswaMendaftarUjikom' => 'refreshTable',
+    ];
+
+    public function refreshTable()
+    {
+        $this->dispatch('refreshTable');
+    }
 
     public function table(Table $table): Table
     {

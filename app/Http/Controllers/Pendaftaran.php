@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\SiswaMendaftarUjikom;
 use App\Http\Requests\PendaftaranRequest;
 use App\Jobs\TestJob;
 use App\Models\DetailUser;
@@ -69,10 +70,11 @@ class Pendaftaran extends Controller
     private function daftarUjikompetensi($userId, $ujiKompetensiId)
     {
         try {
-            \App\Models\ListSiswaUjikom::create([
+            $data = \App\Models\ListSiswaUjikom::create([
                 'user_id' => $userId,
                 'uji_kompetensi_id' => $ujiKompetensiId,
             ]);
+            event(new SiswaMendaftarUjikom($data->toArray()));
         } catch (\Exception $e) {
             throw new \Exception('Gagal mendaftarkan ujikompetensi: ' . $e->getMessage());
         }
