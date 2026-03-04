@@ -82,12 +82,6 @@ class LihatNilaiSaya extends Page implements HasTable
                     ->numeric()
                     ->alignCenter(),
 
-                TextColumn::make('sikap')
-                    ->label('Sikap')
-                    ->placeholder('-')
-                    ->numeric()
-                    ->alignCenter(),
-
                 TextColumn::make('nilai')
                     ->label('Nilai Akhir')
                     ->placeholder('Belum dinilai')
@@ -107,6 +101,13 @@ class LihatNilaiSaya extends Page implements HasTable
                         'Belum Kompeten'  => 'danger',
                         default           => 'gray',
                     }),
+
+                TextColumn::make('link_sertifikat')
+                    ->label('Sertifikat')
+                    ->formatStateUsing(fn(?string $state) => $state ? 'Unduh' : '-')
+                    ->url(fn($record) => $record->link_sertifikat ? asset('storage/' . $record->link_sertifikat) : null)
+                    ->openUrlInNewTab()
+                    ->alignCenter(),
             ])
             ->defaultSort('created_at', 'desc');
     }

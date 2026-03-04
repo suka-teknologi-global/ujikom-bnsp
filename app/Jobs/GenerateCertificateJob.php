@@ -21,13 +21,15 @@ class GenerateCertificateJob implements ShouldQueue
 
     protected int $recordId;
     protected $user;
+    protected $siswa;
     /**
      * Create a new job instance.
      */
-    public function __construct(int $recordId, $user)
+    public function __construct(int $recordId, $user, $siswa)
     {
         $this->recordId = $recordId;
         $this->user = $user;
+        $this->siswa = $siswa;
     }
 
     /**
@@ -88,7 +90,12 @@ class GenerateCertificateJob implements ShouldQueue
                 ->success()
                 ->sendToDatabase($this->user, true);
 
-            Log::info('Certificate generated successfully for student: ' . $record->user->name);
+            // Notifikasi ke siswa
+            Notification::make()
+                ->title('Sertifikat Anda sudah siap')
+                ->body('Sertifikat untuk ujikom ' . $record->ujiKompetensi->kode_uji . ' sudah bisa diunduh. Nomor: ' . $record->nomor_sertifikat)
+                ->success()
+                ->sendToDatabase($this->siswa, true);
         } catch (\Exception $e) {
             Notification::make()
                 ->title('Gagal menghasilkan sertifikat')

@@ -19,6 +19,9 @@ class TableInstansi
             ->columns([
                 TextColumn::make('nama_instansi')
                     ->searchable(),
+                TextColumn::make('pimpinan')
+                    ->label('Nama Pimpinan')
+                    ->searchable(),
                 TextColumn::make('alamat')
                     ->searchable(),
                 TextColumn::make('email')
@@ -43,6 +46,7 @@ class TableInstansi
                 //
             ])
             ->recordActions([
+                ViewAction::make(),
                 EditAction::make(),
                 DeleteAction::make(),
             ])

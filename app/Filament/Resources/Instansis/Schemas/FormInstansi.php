@@ -25,6 +25,8 @@ class FormInstansi
                     ->email(),
                 TextInput::make('no_telepon')
                     ->tel(),
+                TextInput::make('pimpinan')
+                    ->label('Nama Pimpinan'),
                 FileUpload::make('profile_instansi')
                     ->label('Profile Instansi')
                     ->disk('public')
@@ -35,8 +37,7 @@ class FormInstansi
                     ->automaticallyResizeImagesToHeight(400)
                     ->directory('profile-instansi')
                     ->maxSize(1024)
-                    ->acceptedFileTypes(['image/*'])
-                    ->columnSpanFull(),
+                    ->acceptedFileTypes(['image/*']),
             ]);
     }
 }

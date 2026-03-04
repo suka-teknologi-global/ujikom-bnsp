@@ -23,14 +23,14 @@ class CetaSertifikat extends Controller
     public function generateSertifikat(ListSiswaUjikom $record)
     {
         $receipent = auth()->user();
+        $siswa = $record->user;
         // Send notification
         Notification::make()
             ->title('Proses pembuatan sertifikat dimulai')
             ->body('Sertifikat untuk ' . $record->user->name . ' sedang diproses. Harap tunggu...')
             ->info()
             ->sendToDatabase($receipent, true);
-        GenerateCertificateJob::dispatch($record->id, $receipent);
-
+        GenerateCertificateJob::dispatch($record->id, $receipent, $siswa);
 
         return redirect()->back();
     }
