@@ -7,10 +7,13 @@ use App\Filament\Resources\UjiKompetensis\UjiKompetensiResource;
 use App\Models\ListSiswaUjikom;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
+use Filament\Actions\DeleteBulkAction;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Table;
 use TableNilaiSiswa;
+use Filament\Actions\BulkAction;
 
 class ManageNilaiSiswa extends ManageRelatedRecords
 {
@@ -38,6 +41,22 @@ class ManageNilaiSiswa extends ManageRelatedRecords
 
                 return $query;
             })
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    BulkAction::make('cetak_sertifikat_bulk')
+                        ->label('Cetak Sertifikat')
+                        ->icon('heroicon-o-document-text')
+                        ->color('primary')
+                        ->requiresConfirmation()
+                        ->modalHeading('Cetak Sertifikat')
+                        ->modalDescription('Anda akan membuat sertifikat untuk  siswa yang dipilih. Lanjutkan?')
+                        ->modalSubmitActionLabel('Ya, Buat Sertifikat')
+                        ->action(function ($records) {
+                            $this->bulkGenerateCertifikat($records);
+                        }),
+                    DeleteBulkAction::make(),
+                ]),
+            ])
             ->actions(
                 ActionGroup::make([
                     Action::make('edit')
@@ -57,7 +76,7 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                     Action::make('cetak_sertifikat')
                         ->label('Cetak Sertifikat')
                         ->icon('heroicon-o-document-text')
-                        ->url(fn(ListSiswaUjikom $record) => route('cetak.sertifikat', ['record' => $record->id]))      ,
+                        ->url(fn(ListSiswaUjikom $record) => route('cetak.sertifikat', ['record' => $record->id])),
                     DeleteAction::make(),
                 ])
             );
@@ -127,5 +146,12 @@ class ManageNilaiSiswa extends ManageRelatedRecords
     {
         $user = auth()->user();
         return $record->asesor->user_id !== $user->id;
+    }
+
+    private function bulkGenerateCertifikat($records): void
+    {
+        $recordIds = $records->pluck('id')->toArray();
+        $url = route('cetak.sertifikat.bulk.get') . '?ids=' . implode(',', $recordIds);
+        redirect()->to($url);
     }
 }
