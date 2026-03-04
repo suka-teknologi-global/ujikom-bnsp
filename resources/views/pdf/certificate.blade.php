@@ -317,7 +317,7 @@
                             class="qr-code"
                             alt="QR Code Verifikasi"
                         >
-                        <p class="ttd-name">{{ $record->asesor->user->name }}</p>
+                        <p class="ttd-name">{{ $record->asesors->user->name }}</p>
                         <p class="ttd-role">Penguji Eksternal</p>
                         <p class="ttd-role-i">External Assessor</p>
                     </td>

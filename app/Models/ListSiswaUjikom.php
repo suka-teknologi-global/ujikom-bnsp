@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 /** @property-read \App\Models\UjiKompetensi $ujiKompetensi */
 class ListSiswaUjikom extends Model
@@ -52,12 +53,21 @@ class ListSiswaUjikom extends Model
 
     public static function generateNomorSertifikat(): string
     {
-        $lastRecord = self::count() > 0 ? self::latest()->first() : null;
-        $lastNumber = $lastRecord ? (int) substr($lastRecord->nomor_sertifikat, 0, 3) : 0;
-        $newNumber = str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
         $month = date('n');
         $year = date('Y');
+
+        $lastRecord = self::whereNotNull('nomor_sertifikat')
+            ->whereYear('created_at', $year)
+            ->latest()
+            ->first();
+        $lastNumber = $lastRecord
+            ? (int) substr($lastRecord->nomor_sertifikat, 0, 3)
+            : 0;
+
+        $newNumber = str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
+
         $monthInRoman = (new self())->monthInRoman[$month] ?? 'XX';
+
         return "{$newNumber}/B-1/PT.STG/{$monthInRoman}/{$year}";
     }
 
@@ -66,7 +76,7 @@ class ListSiswaUjikom extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function asesor()
+    public function asesors()
     {
         return $this->belongsTo(ListAsesorUjikom::class, 'asesor_id');
     }

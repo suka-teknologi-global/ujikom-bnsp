@@ -10,9 +10,9 @@ class TableNilaiSiswa
             TextColumn::make('user.name')
                 ->label('Siswa')
                 ->searchable(),
-            TextColumn::make('asesor.user.name')
+            TextColumn::make('asesors.user.name')
                 ->label('Asesor')
-                ->getStateUsing(fn($record) => $record->asesor ? $record->asesor->user->name : '-'),
+                ->getStateUsing(fn($record) => $record->asesors ? $record->asesors->user->name : '-'),
             TextColumn::make('pengetahuan')
                 ->label('Nilai Pengetahuan'),
             TextColumn::make('skill')

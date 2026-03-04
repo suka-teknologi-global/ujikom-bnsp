@@ -42,7 +42,7 @@ class ManageNilaiSiswa extends ManageRelatedRecords
 
                 // Jika role asesor, hanya tampilkan siswa yang ditugaskan kepadanya
                 if ($user->hasRole('asesor')) {
-                    $query->whereHas('asesor', function ($q) use ($user) {
+                    $query->whereHas('asesors', function ($q) use ($user) {
                         $q->where('user_id', $user->id);
                     });
                 }
@@ -153,7 +153,7 @@ class ManageNilaiSiswa extends ManageRelatedRecords
     private function isLoggedAsesorAsigment(ListSiswaUjikom $record): bool
     {
         $user = auth()->user();
-        return $record->asesor->user_id !== $user->id;
+        return $record->asesors->user_id !== $user->id;
     }
 
     private function bulkGenerateCertifikat($records): void

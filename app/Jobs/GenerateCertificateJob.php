@@ -58,7 +58,7 @@ class GenerateCertificateJob implements ShouldQueue
                 return;
             }
 
-            $record->load(['asesor.user', 'ujiKompetensi.program', 'user.detailUser.instansi']);
+            $record->load(['asesors.user', 'ujiKompetensi.program', 'user.detailUser.instansi']);
 
             $this->updateNomorSertifikat($record);
 
@@ -107,9 +107,6 @@ class GenerateCertificateJob implements ShouldQueue
         }
     }
 
-    /**
-     * Generate QR Code for certificate verification
-     */
     private function generateQrCode(ListSiswaUjikom $record): string
     {
         $url = route('cetak.sertifikat', ['record' => $record->id]);
@@ -135,9 +132,6 @@ class GenerateCertificateJob implements ShouldQueue
         return $result->getString();
     }
 
-    /**
-     * Update nomor sertifikat if not already set
-     */
     private function updateNomorSertifikat(ListSiswaUjikom $record): void
     {
         try {
@@ -146,7 +140,7 @@ class GenerateCertificateJob implements ShouldQueue
             }
 
             DB::beginTransaction();
-            $record->nomor_sertifikat = $record->generateNomorSertifikat();
+            $record->nomor_sertifikat = ListSiswaUjikom::generateNomorSertifikat();
             $record->save();
             DB::commit();
         } catch (\Exception $e) {
@@ -156,9 +150,6 @@ class GenerateCertificateJob implements ShouldQueue
         }
     }
 
-    /**
-     * Update link sertifikat in database
-     */
     private function updateLinkSertifikat(ListSiswaUjikom $record, string $link): void
     {
         try {
