@@ -302,12 +302,13 @@
                         </button>
                     </div>
                 </form>
+                 <!-- Footer Info -->
+                <div class="text-center mt-8 text-gray-600">
+                    <p>Sudah memiliki akun? <a href="{{ url('dashboard-ujikom/login') }}" class="text-blue-600 font-semibold hover:underline">Login di sini</a></p>
+                </div>
             </div>
 
-            <!-- Footer Info -->
-            <div class="text-center mt-8 text-gray-600">
-                <p>Sudah memiliki akun? <a href="{{ url('peserta/login') }}" class="text-blue-600 font-semibold hover:underline">Login di sini</a></p>
-            </div>
+           
         </div>
     </div>
 <script>
