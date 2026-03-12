@@ -2,6 +2,9 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\EditProfile;
+use App\Filament\Widgets\PesertaJoinedChart;
+use App\Livewire\StatsOverview;
 use Filament\Http\Middleware\Authenticate;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -12,7 +15,6 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -43,10 +45,10 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
                 \App\Filament\Peserta\Pages\LihatNilaiSaya::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
+                PesertaJoinedChart::class,
+                StatsOverview::class,
             ])
             ->unsavedChangesAlerts()
             ->favicon('/assets/favicon.png')
@@ -67,6 +69,7 @@ class AdminPanelProvider extends PanelProvider
                 FilamentShieldPlugin::make(),
             ])
             ->breadcrumbs(false)
+            ->profile(EditProfile::class, true)
             ->unsavedChangesAlerts()
             ->collapsedSidebarWidth('10rem')
             ->authMiddleware([
