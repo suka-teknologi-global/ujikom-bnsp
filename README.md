@@ -71,3 +71,13 @@ Detail lengkap dapat dilihat pada [composer.json](composer.json) dan [package.js
 ## Pengujian
 
 - `composer run test`
+
+## Shield run
+
+Is required to run the following command to generate permissions and roles, and give superadmin role to user.
+
+1. Generate permissions dan roles
+    - `php artisan shield:generate --all`
+
+2. Give superadmin role to user
+    - `php artisan shield:superadmin --user={iduser}`
