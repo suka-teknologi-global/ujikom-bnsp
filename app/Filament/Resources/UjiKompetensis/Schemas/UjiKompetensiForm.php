@@ -2,11 +2,12 @@
 
 namespace App\Filament\Resources\UjiKompetensis\Schemas;
 
-use Filament\Schemas\Schema;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Schema;
 
 class UjiKompetensiForm
 {
@@ -17,6 +18,12 @@ class UjiKompetensiForm
                 Select::make('programs.nama_program')
                     ->label('Program')
                     ->relationship('program', 'nama_program')
+                    ->required(),
+                TextInput::make('skema')
+                    ->label('Skema Uji Kompetensi')
+                    ->required(),
+                TextInput::make('skema_in_en')
+                    ->label('Skema Uji Kompetensi (English)')
                     ->required(),
                 Hidden::make('kode_uji'),
                 DatePicker::make('waktu_uji')
