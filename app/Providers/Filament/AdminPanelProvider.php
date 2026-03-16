@@ -72,8 +72,10 @@ class AdminPanelProvider extends PanelProvider
             ->profile(EditProfile::class, true)
             ->unsavedChangesAlerts()
             ->collapsedSidebarWidth('10rem')
+            ->globalSearch(false)
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->viteTheme('resources\css\filament\dashboard-ujikom\theme.css');
     }
 }

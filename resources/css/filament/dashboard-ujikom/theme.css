@@ -1,0 +1,12 @@
+@import "../../../../vendor/filament/filament/resources/css/theme.css";
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+@layer components {
+    .fi-modal > .fi-modal-window-ctn {
+        @media (width >= 40rem) {
+            grid-template-rows: 1fr auto 1fr;
+        }
+    }
+}

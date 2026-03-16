@@ -38,7 +38,7 @@
 
              @auth
                  <div class="hidden md:flex items-center gap-2">
-                    <a href="{{ route('pendaftaran.index') }}"
+                    <a href="{{ url('dashboard-ujikom') }}"
                     class="inline-flex items-center px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-full shadow transition-colors gap-2">
                         {{-- Dashboard SVG --}}
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

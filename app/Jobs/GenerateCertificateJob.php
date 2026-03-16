@@ -48,6 +48,14 @@ class GenerateCertificateJob implements ShouldQueue
                     ->sendToDatabase($this->user, true);
                 return;
             }
+            if ($record->nilai < 61) {
+                Notification::make()
+                    ->title('Gagal menghasilkan sertifikat')
+                    ->body('Nilai siswa tidak memenuhi syarat untuk mendapatkan sertifikat.')
+                    ->danger()
+                    ->sendToDatabase($this->user, true);
+                return;
+            }
 
             if ($record->nilai === null) {
                 Notification::make()

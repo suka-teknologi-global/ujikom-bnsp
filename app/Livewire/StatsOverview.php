@@ -19,17 +19,21 @@ class StatsOverview extends StatsOverviewWidget
                 ->description('Jumlah instansi yang terdaftar')
                 ->hidden(!auth()->user()->hasRole(['admin', 'super_admin']))
                 ->descriptionIcon('heroicon-s-building-office-2', IconPosition::Before)
+                ->columnSpanFull()
                 ->color('primary'),
             Stat::make(
                 'Total Program',
+                
                 $this->getProgramCount()
             )
                 ->description('Jumlah program yang tersedia')
                 ->descriptionIcon('heroicon-s-beaker', IconPosition::Before)
+                ->columnSpanFull()
                 ->color('success'),
             Stat::make('Total Uji Kompetensi', $this->getUjiKompetensiCount())
                 ->description('Jumlah uji kompetensi yang tersedia')
                 ->descriptionIcon('heroicon-s-clipboard-document-list', IconPosition::Before)
+                ->columnSpanFull()
                 ->color('warning'),
         ];
     }
