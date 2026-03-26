@@ -84,7 +84,8 @@ return [
         'failover' => [
             'driver' => 'failover',
             'connections' => [
-                'database',
+                'sync',
+                'background',
                 'deferred',
             ],
         ],

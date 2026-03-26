@@ -9,6 +9,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Filament\Schemas\Schema;
 
 class TableInstansi
 {
@@ -29,10 +30,6 @@ class TableInstansi
                     ->searchable(),
                 TextColumn::make('no_telepon')
                     ->searchable(),
-                TextColumn::make('profile_instansi')
-                    ->label('Profile Instansi')
-                    ->formatStateUsing(fn($state) => $state ? '<a href="' . asset('storage/' . $state) . '" target="_blank">Lihat Profile</a>' : '-')
-                    ->html(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -46,8 +43,8 @@ class TableInstansi
                 //
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ViewAction::make()->schema(fn(Schema $schema) => InstansiInfolist::configure($schema)),
+                EditAction::make()->schema(fn(Schema $schema) => FormEditInstansi::configure($schema)),
                 DeleteAction::make(),
             ])
             ->toolbarActions([

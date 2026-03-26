@@ -82,6 +82,7 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                         )
                         ->successNotificationTitle('Nilai siswa berhasil disimpan.'),
                     Action::make('cetak_sertifikat')
+                        ->hidden(fn(ListSiswaUjikom $record) => $this->getNotKompoetenSiswaIds($record))
                         ->label('Cetak Sertifikat')
                         ->icon('heroicon-o-document-text')
                         ->url(fn(ListSiswaUjikom $record) => route('cetak.sertifikat', ['record' => $record->id])),
@@ -93,6 +94,11 @@ class ManageNilaiSiswa extends ManageRelatedRecords
     public function getTable(): Table
     {
         return parent::getTable();
+    }
+
+    private function getNotKompoetenSiswaIds(ListSiswaUjikom $record)
+    {
+        return $record->keterangan == "Belum Kompeten";
     }
 
     private function updateSiswaNilai(ListSiswaUjikom $record, array $data): void
