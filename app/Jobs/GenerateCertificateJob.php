@@ -72,7 +72,8 @@ class GenerateCertificateJob implements ShouldQueue
 
             $namaUjikom = $record->ujiKompetensi ? $record->ujiKompetensi->kode_uji : 'ujikom';
             $fileName = 'sertifikat_' . $record->user->name . '_' . time() . '.pdf';
-            $qrCode = $this->generateQrCode($record);
+            $pdfPath = url('storage/sertifikat/' . $namaUjikom . '/' . $fileName);
+            $qrCode = $this->generateQrCode($record , $pdfPath);
 
             $pdf = Pdf::loadView('pdf.certificate', ['record' => $record, 'qrCode' => $qrCode]);
             $pdf->setPaper('A4', 'portrait');
@@ -115,10 +116,10 @@ class GenerateCertificateJob implements ShouldQueue
         }
     }
 
-    private function generateQrCode(ListSiswaUjikom $record): string
+    private function generateQrCode(ListSiswaUjikom $record , string $pdfPath): string
     {
-        $url = route('cetak.sertifikat', ['record' => $record->id]);
-
+        $url = $pdfPath;
+        // log::info('Generating QR code for URL: ' . $url);
         $builder = new Builder(
             writer: new PngWriter(),
             writerOptions: [],
