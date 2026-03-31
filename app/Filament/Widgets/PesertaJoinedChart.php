@@ -22,16 +22,25 @@ class PesertaJoinedChart extends ChartWidget
     protected function getFilters(): ?array
     {
         return [
-            'week' => 'Last week',
-            'month' => 'Last month',
-            'year' => 'This year',
+            'month' => 'Bulan ini',
+            'three_months' => '3 Bulan terakhir',
+            'six_months' => '6 Bulan terakhir',
+            'nine_months' => '9 Bulan terakhir',
+            'year' => 'Tahun ini',
         ];
     }
     protected function getData(): array
     {
         $data = Trend::query(User::getPeserta())
             ->between(
-                $this->filter === 'week' ? now()->subWeek() : ($this->filter === 'month' ? now()->subMonth() : now()->startOfYear()),
+                match ($this->filter) {
+                    'month' => now()->subMonth(),
+                    'three_months' => now()->subMonths(3),
+                    'six_months' => now()->subMonths(6),
+                    'nine_months' => now()->subMonths(9),
+                    'year' => now()->startOfYear(),
+                    default => now()->subMonth(),
+                },
                 now()
             )
             ->perMonth()
