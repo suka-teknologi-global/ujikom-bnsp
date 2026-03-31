@@ -66,7 +66,7 @@ class LihatNilaiSaya extends Page implements HasTable
                 TextColumn::make('asesor.user.name')
                     ->label('Asesor')
                     ->getStateUsing(
-                        fn(ListSiswaUjikom $record) => $record->asesor?->user?->name ?? 'Belum ditentukan'
+                        fn(ListSiswaUjikom $record) => $record->asesors?->user?->name ?? 'Belum ditentukan'
                     )
                     ->placeholder('Belum ditentukan'),
 

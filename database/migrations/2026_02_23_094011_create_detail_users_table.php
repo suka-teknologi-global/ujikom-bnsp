@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('no_hp')->nullable();
             $table->string('jenis_kelamin')->nullable();
             $table->string('golongan_darah')->nullable();
+            $table->string('file_tanda_tangan')->nullable();
             $table->timestamps();
         });
     }

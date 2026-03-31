@@ -73,9 +73,11 @@ class GenerateCertificateJob implements ShouldQueue
             $namaUjikom = $record->ujiKompetensi ? $record->ujiKompetensi->kode_uji : 'ujikom';
             $fileName = 'sertifikat_' . $record->user->name . '_' . time() . '.pdf';
             $pdfPath = url('storage/sertifikat/' . $namaUjikom . '/' . $fileName);
-            $qrCode = $this->generateQrCode($record , $pdfPath);
-
-            $pdf = Pdf::loadView('pdf.certificate', ['record' => $record, 'qrCode' => $qrCode]);
+            $qrCode = $this->generateQrCode($record, $pdfPath);
+            $tandaTanganAssesor = $this->prepareAssesorSignatureDataUri(
+                $record->asesors->user->detailUser->file_tanda_tangan ?? null
+            );
+            $pdf = Pdf::loadView('pdf.certificate', ['record' => $record, 'qrCode' => $qrCode, 'tandaTanganAssesor' => $tandaTanganAssesor]);
             $pdf->setPaper('A4', 'portrait');
             $pdf->setOption([
                 'isHtml5ParserEnabled' => true,
@@ -116,7 +118,7 @@ class GenerateCertificateJob implements ShouldQueue
         }
     }
 
-    private function generateQrCode(ListSiswaUjikom $record , string $pdfPath): string
+    private function generateQrCode(ListSiswaUjikom $record, string $pdfPath): string
     {
         $url = $pdfPath;
         // log::info('Generating QR code for URL: ' . $url);
@@ -171,5 +173,33 @@ class GenerateCertificateJob implements ShouldQueue
             Log::error('Error updating link sertifikat: ' . $e->getMessage());
             throw $e;
         }
+    }
+
+    private function prepareAssesorSignatureDataUri(?string $signature): ?string
+    {
+        if (!$signature) {
+            return null;
+        }
+
+        if (str_starts_with($signature, 'data:image')) {
+            return $signature;
+        }
+
+        $cleanPath = ltrim($signature, '/');
+        $storagePath = storage_path('app/public/' . $cleanPath);
+        $publicPath = public_path($cleanPath);
+
+        $signatureBinary = null;
+        if (file_exists($storagePath)) {
+            $signatureBinary = file_get_contents($storagePath);
+        } elseif (file_exists($publicPath)) {
+            $signatureBinary = file_get_contents($publicPath);
+        }
+
+        if ($signatureBinary !== null) {
+            return 'data:image/png;base64,' . base64_encode($signatureBinary);
+        }
+
+        return null;
     }
 }

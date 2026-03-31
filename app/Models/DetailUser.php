@@ -20,6 +20,7 @@ class DetailUser extends Model
         'no_hp',
         'jenis_kelamin',
         'golongan_darah',
+        'file_tanda_tangan',
     ];
 
     protected $casts = [
@@ -33,6 +34,7 @@ class DetailUser extends Model
         'no_hp' => 'string',
         'jenis_kelamin' => 'string',
         'golongan_darah' => 'string',
+        'file_tanda_tangan' => 'string',
     ];
 
     public function user()

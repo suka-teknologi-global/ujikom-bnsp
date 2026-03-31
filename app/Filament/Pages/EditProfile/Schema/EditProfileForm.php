@@ -3,7 +3,9 @@
 namespace App\Filament\Pages\EditProfile\Schema;
 
 use App\Models\Instansi;
+use App\Models\User;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
@@ -122,6 +124,15 @@ class EditProfileForm
                 TextInput::make('alamat')
                     ->label('Alamat Lengkap')
                     ->maxLength(500)
+                    ->columnSpanFull(),
+                FileUpload::make('file_tanda_tangan')
+                    ->label('File Tanda Tangan')
+                    ->disk('public')
+                    ->directory('tanda-tangan')
+                    ->maxSize(1024) // 1MB
+                    ->acceptedFileTypes(['image/*'])
+                    ->image()
+                    ->hidden(fn(User $user) => $user->hasRole(['peserta']))
                     ->columnSpanFull(),
             ]);
     }

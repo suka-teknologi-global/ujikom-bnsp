@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\DetailUser;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
@@ -16,6 +17,19 @@ class UserSeeder extends Seeder
             'password' => Hash::make('password'),
             'has_email_authentication' => true,
             'email_verified_at' => now(),
+        ]);
+
+        DetailUser::create([
+            'user_id' => $assesor->id,
+            'instansi_id' => 1,
+            'nisn' => '1234567890',
+            'tempat_lahir' => 'Jakarta',
+            'tanggal_lahir' => '1990-01-01',
+            'agama' => 'Islam',
+            'alamat' => 'Jl. Contoh No. 123, Jakarta',
+            'no_hp' => '081234567890',
+            'jenis_kelamin' => 'Laki-laki',
+            'golongan_darah' => 'O',
         ]);
 
         $admin = \App\Models\User::create([

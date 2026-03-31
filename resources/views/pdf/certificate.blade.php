@@ -175,6 +175,11 @@
             padding: 0 4mm;
         }
 
+        .ttd-right-col {
+            text-align: right;
+            padding-right: 8mm;
+        }
+
         .ttd-label {
             font-size: 16px;
             color: #000000;
@@ -213,6 +218,24 @@
             margin: 0 auto 2mm auto;
             width: 22mm;
             height: 22mm;
+        }
+
+        .signature-image {
+            display: block;
+            margin: 0 0 2mm auto;
+            width: 38mm;
+            height: 14mm;
+            object-fit: contain;
+        }
+
+        .signature-space {
+            height: 14mm;
+            margin: 0 0 2mm auto;
+        }
+
+        .qr-center-cell {
+            text-align: center;
+            padding-top: 2mm;
         }
     </style>
 </head>
@@ -278,10 +301,6 @@
             <p class="predikat-label-i">with achievement level</p>
             <p class="predikat-value">{{ Str::upper($record->keterangan) ?? '-' }}</p>
 
-            {{-- Masa berlaku --}}
-            <p class="validity-text">Sertifikat ini berlaku untuk : 3 (tiga) Tahun</p>
-            <p class="validity-text-i">This certificate is valid for : 3 (three) years</p>
-
             {{-- Tanggal --}}
             @php
                 \Carbon\Carbon::setLocale('id');
@@ -308,18 +327,32 @@
                     </td>
 
                     {{-- Kolom Kanan: PT STG --}}
-                    <td>
+                    <td class="ttd-right-col">
                         <p class="ttd-label">PT Suka Teknologi Global</p>
                         <p class="ttd-label-i" style="margin-bottom: 2mm;">&nbsp;</p>
+                        {{-- Tanda tangan digital assesor --}}
+                        @if($tandaTanganAssesor)
+                            <img
+                                src="{{ $tandaTanganAssesor }}"
+                                class="signature-image"
+                                alt="Tanda Tangan Assesor"
+                            >
+                        @else
+                            <div class="signature-space"></div>
+                        @endif
+                        <p class="ttd-name">{{ $record->asesors->user->name }}</p>
+                        <p class="ttd-role">Penguji Eksternal</p>
+                        <p class="ttd-role-i">External Assessor</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="qr-center-cell">
                         {{-- QR Code --}}
                         <img
                             src="data:image/png;base64,{{ base64_encode($qrCode) }}"
                             class="qr-code"
-                            alt="QR Code Verifikasi"
+                            alt="QR Sertifikat"
                         >
-                        <p class="ttd-name">{{ $record->asesors->user->name }}</p>
-                        <p class="ttd-role">Penguji Eksternal</p>
-                        <p class="ttd-role-i">External Assessor</p>
                     </td>
                 </tr>
             </table>
