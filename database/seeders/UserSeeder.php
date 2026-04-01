@@ -21,7 +21,6 @@ class UserSeeder extends Seeder
 
         DetailUser::create([
             'user_id' => $assesor->id,
-            'instansi_id' => 1,
             'nisn' => '1234567890',
             'tempat_lahir' => 'Jakarta',
             'tanggal_lahir' => '1990-01-01',

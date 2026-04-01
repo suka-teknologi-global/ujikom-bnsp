@@ -12,6 +12,9 @@ class TableUjiKompetensi
             TextColumn::make('program.nama_program')
                 ->label('Nama Program')
                 ->sortable(),
+            TextColumn::make('instansi.nama_instansi')
+                ->label('Instansi Peserta')
+                ->sortable(),
             TextColumn::make('skema')
                 ->searchable()
                 ->sortable(),

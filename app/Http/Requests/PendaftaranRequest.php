@@ -33,7 +33,6 @@ class PendaftaranRequest extends FormRequest
             'no_hp' => ['required', 'string', 'max:255'],
             'jenis_kelamin' => ['required', 'string', 'max:255'],
             'golongan_darah' => ['required', 'string', 'max:255'],
-            'instansi_id' => ['required', 'exists:instansis,id'],
             'uji_kompetensi_id' => ['required', 'exists:uji_kompetensis,id'],
         ];
     }
@@ -63,8 +62,6 @@ class PendaftaranRequest extends FormRequest
             'jenis_kelamin.string' => 'Jenis kelamin harus berupa string.',
             'golongan_darah.required' => 'Golongan darah harus diisi.',
             'golongan_darah.string' => 'Golongan darah harus berupa string.',
-            'instansi_id.required' => 'Instansi harus dipilih.',
-            'instansi_id.exists' => 'Instansi tidak valid.',
             'uji_kompetensi_id.required' => 'Uji kompetensi harus dipilih.',
             'uji_kompetensi_id.exists' => 'Uji kompetensi tidak valid.',
 

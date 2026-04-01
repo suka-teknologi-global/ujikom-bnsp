@@ -32,12 +32,16 @@ class UjiKompetensiForm
                     ->native(false),
                 Select::make('status_uji')
                     ->label('Status Uji Kompetensi')
-                    ->columnSpanFull()
                     ->options([
                         'dibuka' => 'Dibuka',
                         'berjalan' => 'Berjalan',
                         'ditutup' => 'Ditutup',
                     ])
+                    ->required(),
+                Select::make('instansi_id')
+                    ->label('Instansi Peserta')
+                    ->relationship('instansi', 'nama_instansi')
+                    ->searchDebounce(500)
                     ->required(),
                 Repeater::make('asesors')
                     ->columnSpanFull()

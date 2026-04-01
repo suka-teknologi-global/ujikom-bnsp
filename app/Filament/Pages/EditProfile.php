@@ -34,7 +34,6 @@ class EditProfile extends BaseEditProfile
             'no_hp'          => $detail?->no_hp,
             'jenis_kelamin'  => $detail?->jenis_kelamin,
             'golongan_darah' => $detail?->golongan_darah,
-            'instansi_id'    => $detail?->instansi_id,
             'file_tanda_tangan'   => $detail?->file_tanda_tangan,
         ]);
     }
@@ -83,14 +82,11 @@ class EditProfile extends BaseEditProfile
             'no_hp'          => $data['no_hp'] ?? null,
             'jenis_kelamin'  => $data['jenis_kelamin'] ?? null,
             'golongan_darah' => $data['golongan_darah'] ?? null,
-            'instansi_id'    => $data['instansi_id'] ?? null,
             'file_tanda_tangan'   => $data['file_tanda_tangan'] ?? null,
         ];
 
         if ($user->detailUser()->exists()) {
             $user->detailUser()->update($detailPayload);
-        } elseif (!empty($detailPayload['instansi_id'])) {
-            $user->detailUser()->create($detailPayload);
         }
     }
 }

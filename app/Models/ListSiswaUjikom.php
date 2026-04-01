@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Database\Eloquent\Builder;
 
 /** @property-read \App\Models\UjiKompetensi $ujiKompetensi */
 class ListSiswaUjikom extends Model
@@ -84,5 +84,19 @@ class ListSiswaUjikom extends Model
     public function ujiKompetensi()
     {
         return $this->belongsTo(UjiKompetensi::class, 'uji_kompetensi_id');
+    }
+
+    public function scopeSiswaKompeten(Builder $query): Builder
+    {
+        return $query->whereIn('keterangan', [
+            'Cukup Kompeten',
+            'Kompeten',
+            'Sangat Kompeten',
+        ]);
+    }
+
+    public function scopeSiswaBelumKompeten(Builder $query): Builder
+    {
+        return $query->where('keterangan', 'Belum Kompeten');
     }
 }

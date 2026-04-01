@@ -2,7 +2,6 @@
 
 namespace App\Filament\Pages\EditProfile\Schema;
 
-use App\Models\Instansi;
 use App\Models\User;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
@@ -117,10 +116,6 @@ class EditProfileForm
                 Select::make('golongan_darah')
                     ->label('Golongan Darah')
                     ->options(['A' => 'A', 'B' => 'B', 'AB' => 'AB', 'O' => 'O']),
-                Select::make('instansi_id')
-                    ->label('Instansi / Sekolah')
-                    ->options(fn() => Instansi::pluck('nama_instansi', 'id')->toArray())
-                    ->searchable(),
                 TextInput::make('alamat')
                     ->label('Alamat Lengkap')
                     ->maxLength(500)

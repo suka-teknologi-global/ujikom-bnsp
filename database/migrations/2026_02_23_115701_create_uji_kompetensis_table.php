@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Instansi;
 use App\Models\Program;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -12,9 +13,11 @@ return new class extends Migration
         Schema::create('uji_kompetensis', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Program::class)->nullable()->constrained()->onDelete('set null');
+            $table->foreignIdFor(Instansi::class)->nullable()->constrained()->onDelete('set null');
             $table->string('skema')->nullable();
             $table->string('skema_in_en')->nullable();
             $table->string('kode_uji')->unique();
+            $table->string('file_berita_acara')->nullable();
             $table->timestamp('waktu_uji')->nullable();
             $table->enum('status_uji', ['dibuka', 'berjalan', 'ditutup'])->default('dibuka');
             $table->timestamps();

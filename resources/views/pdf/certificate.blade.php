@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -239,14 +240,14 @@
         }
     </style>
 </head>
+
 <body>
     <div class="page-wrapper">
         {{-- Border / Bingkai latar --}}
         <img
             src="{{ public_path('bingkai-sertificate/cover-sertif-2-removebg-preview.png') }}"
             class="border-bg"
-            alt=""
-        >
+            alt="">
 
         <div class="content">
 
@@ -254,8 +255,7 @@
             <img
                 src="{{ public_path('assets/logo-stg.png') }}"
                 class="logo"
-                alt="Logo STG"
-            >
+                alt="Logo STG">
 
             {{-- Judul --}}
             <p class="title-main">SERTIFIKAT UJI KOMPETENSI</p>
@@ -303,42 +303,36 @@
 
             {{-- Tanggal --}}
             @php
-                \Carbon\Carbon::setLocale('id');
-                $tanggalUji = $record->ujiKompetensi->waktu_uji ?? $record->created_at;
-                $tanggalFormatted = $tanggalUji
-                    ? $tanggalUji->translatedFormat('d F Y')
-                    : $record->created_at->translatedFormat('d F Y');
+            \Carbon\Carbon::setLocale('id');
+            $tanggalUji = $record->ujiKompetensi->waktu_uji ?? $record->created_at;
+            $tanggalFormatted = $tanggalUji
+            ? $tanggalUji->translatedFormat('d F Y')
+            : $record->created_at->translatedFormat('d F Y');
             @endphp
             <p class="tanggal-text">
                 Sukabumi, {{ $tanggalFormatted }}
             </p>
 
-            {{-- Tanda Tangan --}}
             <table class="ttd-table">
                 <tr>
-                    {{-- Kolom Kiri: Instansi --}}
                     <td>
-                        <p class="ttd-label">Atas nama {{ $record->user->detailUser->instansi->nama_instansi ?? '-' }}</p>
-                        <p class="ttd-label-i">On behalf of {{ $record->user->detailUser->instansi->nama_instansi ?? '-' }}</p>
-                        {{-- Ruang tanda tangan --}}
-                        <p class="ttd-name">{{ $record->user->detailUser->instansi->pimpinan ?? '-' }}</p>
+                        <p class="ttd-label">Atas nama {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
+                        <p class="ttd-label-i">On behalf of {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
+                        <p class="ttd-name">{{ $record->ujiKompetensi->instansi->pimpinan ?? '-' }}</p>
                         <p class="ttd-role">Kepala Sekolah / Pimpinan Instansi</p>
                         <p class="ttd-role-i">Head of School / Institution Leader</p>
                     </td>
 
-                    {{-- Kolom Kanan: PT STG --}}
                     <td class="ttd-right-col">
                         <p class="ttd-label">PT Suka Teknologi Global</p>
                         <p class="ttd-label-i" style="margin-bottom: 2mm;">&nbsp;</p>
-                        {{-- Tanda tangan digital assesor --}}
                         @if($tandaTanganAssesor)
-                            <img
-                                src="{{ $tandaTanganAssesor }}"
-                                class="signature-image"
-                                alt="Tanda Tangan Assesor"
-                            >
+                        <img
+                            src="{{ $tandaTanganAssesor }}"
+                            class="signature-image"
+                            alt="Tanda Tangan Assesor">
                         @else
-                            <div class="signature-space"></div>
+                        <div class="signature-space"></div>
                         @endif
                         <p class="ttd-name">{{ $record->asesors->user->name }}</p>
                         <p class="ttd-role">Penguji Eksternal</p>
@@ -347,12 +341,10 @@
                 </tr>
                 <tr>
                     <td colspan="2" class="qr-center-cell">
-                        {{-- QR Code --}}
                         <img
                             src="data:image/png;base64,{{ base64_encode($qrCode) }}"
                             class="qr-code"
-                            alt="QR Sertifikat"
-                        >
+                            alt="QR Sertifikat">
                     </td>
                 </tr>
             </table>
@@ -360,4 +352,5 @@
         </div>
     </div>
 </body>
+
 </html>

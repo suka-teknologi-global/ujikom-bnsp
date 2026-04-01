@@ -40,6 +40,15 @@ class ShowUjiKompetensi
                                 'berjalan' => 'success',
                                 'ditutup' => 'danger',
                             }),
+                        TextEntry::make('instansi.nama_instansi')
+                            ->label('Nama Instansi'),
+                        TextEntry::make('skema')
+                            ->label('Skema Uji Kompetensi'),
+                        TextEntry::make('file_berita_acara')
+                            ->label('File Berita Acara')
+                            ->formatStateUsing(fn(?string $state) => $state ? url($state) : 'Belum tersedia')
+                            ->openUrlInNewTab()
+                            ->url(fn(?string $state) => $state ? url($state) : null),
                     ]),
                 Section::make()
                     ->schema([

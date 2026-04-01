@@ -73,6 +73,11 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                         ->label('Nilai Siswa')
                         ->icon('heroicon-o-pencil')
                         ->color('primary')
+                        ->fillForm(fn(ListSiswaUjikom $record): array => [
+                            'pengetahuan' => $record->pengetahuan,
+                            'skill' => $record->skill,
+                            'sikap' => $record->sikap,
+                        ])
                         ->schema(fn($schema) => FormPenilaianSiswaByAsesor::configure($schema))
                         ->modalSubmitAction(false)
                         ->action(

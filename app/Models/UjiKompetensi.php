@@ -13,8 +13,10 @@ class UjiKompetensi extends Model
         'skema',
         'skema_in_en',
         'kode_uji',
+        'file_berita_acara',
         'waktu_uji',
         'status_uji',
+        'instansi_id',
     ];
 
     protected $casts = [
@@ -23,6 +25,7 @@ class UjiKompetensi extends Model
         'kode_uji' => 'string',
         'waktu_uji' => 'datetime',
         'status_uji' => 'string',
+        'instansi_id' => 'integer',
     ];
 
     public function program()
@@ -38,5 +41,10 @@ class UjiKompetensi extends Model
     public function siswas()
     {
         return $this->hasMany(ListSiswaUjikom::class);
+    }
+
+    public function instansi()
+    {
+        return $this->belongsTo(Instansi::class);
     }
 }

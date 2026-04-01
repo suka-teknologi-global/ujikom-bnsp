@@ -8,7 +8,6 @@ use App\Filament\Resources\UjiKompetensis\Schemas\FormSiswaByKAsesor;
 use App\Filament\Resources\UjiKompetensis\Schemas\ShowUjiKompetensi;
 use App\Filament\Resources\UjiKompetensis\Schemas\TableUjiKompetensi;
 use App\Filament\Resources\UjiKompetensis\Schemas\UjiKompetensiForm;
-use App\Models\ListSiswaHaveAssesor;
 use App\Models\ListSiswaUjikom;
 use App\Models\UjiKompetensi;
 use BackedEnum;
@@ -71,6 +70,11 @@ class UjiKompetensiResource extends Resource
                         ->icon(Heroicon::AcademicCap)
                         ->color('primary')
                         ->url(fn(UjiKompetensi $record) => ManageNilaiSiswa::getUrl(['record' => $record])),
+                    Action::make('cetak-berita-acara')
+                        ->label('Cetak Berita Acara')
+                        ->icon(Heroicon::DocumentText)
+                        ->color('success')
+                        ->url(fn(UjiKompetensi $record) => route('ujikom.cetak-berita-acara', ['record' => $record])),
                     Action::make('kategorikan-siswa-by-asesor')
                         ->label('Pilah Siswa')
                         ->hidden(fn() => !auth()->user()->hasRole(['admin', 'super_admin']))

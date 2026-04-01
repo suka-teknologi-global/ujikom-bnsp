@@ -11,7 +11,6 @@ class DetailUser extends Model
 
     protected $fillable = [
         'user_id',
-        'instansi_id',
         'nisn',
         'tempat_lahir',
         'tanggal_lahir',
@@ -25,7 +24,6 @@ class DetailUser extends Model
 
     protected $casts = [
         'user_id' => 'integer',
-        'instansi_id' => 'integer',
         'nisn' => 'string',
         'tempat_lahir' => 'string',
         'tanggal_lahir' => 'date',

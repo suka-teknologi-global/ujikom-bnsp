@@ -60,7 +60,6 @@ class Pendaftaran extends Controller
                 'no_hp' => $validated['no_hp'] ?? null,
                 'jenis_kelamin' => $validated['jenis_kelamin'] ?? null,
                 'golongan_darah' => $validated['golongan_darah'] ?? null,
-                'instansi_id' => $validated['instansi_id'] ?? null,
             ]);
         } catch (\Exception $e) {
             throw new \Exception('Gagal membuat detail user: ' . $e->getMessage());

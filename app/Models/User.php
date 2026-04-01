@@ -48,8 +48,9 @@ class User extends Authenticatable implements FilamentUser, HasEmailAuthenticati
         ];
     }
 
-    public static function getPeserta(){
-        return self::whereHas('roles', function($query){
+    public static function getPeserta()
+    {
+        return self::whereHas('roles', function ($query) {
             $query->where('name', 'peserta');
         });
     }
@@ -57,11 +58,6 @@ class User extends Authenticatable implements FilamentUser, HasEmailAuthenticati
     public function detailUser()
     {
         return $this->hasOne(DetailUser::class);
-    }
-
-    public function instansi()
-    {
-        return $this->belongsTo(Instansi::class, 'instansi_id');
     }
 
     public function listAsesorUjikoms()
