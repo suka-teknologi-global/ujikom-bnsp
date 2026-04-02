@@ -47,22 +47,27 @@ class ShowUjiKompetensi
                             ->label('Skema Uji Kompetensi'),
                         TextEntry::make('file_berita_acara')
                             ->label('File Berita Acara')
+                            ->hidden(fn() => auth()->user()->hasRole('peserta'))
                             ->placeholder('Belum ada file berita acara')
                             ->url(fn(?string $state) => $state ? url($state) : "Belum ada file berita acara"),
                         TextEntry::make('file_laporan_ujikom')
                             ->label('File Laporan Ujikom')
+                            ->hidden(fn() => auth()->user()->hasRole('peserta'))
                             ->placeholder('Belum ada file laporan ujikom')
                             ->url(fn(?string $state) => $state ? url($state) : "Belum ada file laporan ujikom"),
                         TextEntry::make('link_post_test')
                             ->label('Link Post Test')
+                            ->hidden(fn() => auth()->user()->hasRole('peserta'))
                             ->placeholder('Belum ada link post test')
                             ->url(fn(?string $state) => $state ? $state : null),
                         TextEntry::make('link_jawaban_post_test')
                             ->label('Link Jawaban Post Test')
+                            ->hidden(fn() => auth()->user()->hasRole('peserta'))
                             ->placeholder('Belum ada link jawaban post test')
                             ->url(fn(?string $state) => $state ? $state : null),
                         TextEntry::make('file_soal_uji')
                             ->label('File Soal Uji Kompetensi')
+                            ->hidden(fn() => auth()->user()->hasRole('peserta'))
                             ->placeholder('Belum ada file soal uji kompetensi')
                             ->url(fn(?string $state) => $state ? url($state) : "Belum ada file soal uji kompetensi"),
                     ])->columnSpanFull(),
