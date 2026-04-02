@@ -29,12 +29,6 @@ class CetakBeritaAcara extends Controller
                 ->send();
             return redirect()->back();
         } else {
-            // dispatch job untuk generate berita acara
-            Notification::make()
-                ->title('Proses pembuatan berita acara dimulai')
-                ->body('Berita acara untuk ' . $record->kode_uji . ' sedang diproses. Harap tunggu...')
-                ->info()
-                ->sendToDatabase(Auth::user(), true);
             GenerateBeritaAcara::dispatch($record->id, Auth::user());
 
             return redirect()->back();

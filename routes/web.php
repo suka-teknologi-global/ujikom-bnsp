@@ -12,4 +12,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/cetak-sertifikat-bulk', \App\Http\Controllers\BulkCetakSertifikat::class)->name('cetak.sertifikat.bulk');
     Route::get('/cetak-sertifikat-bulk', [\App\Http\Controllers\BulkCetakSertifikat::class, 'handleBulk'])->name('cetak.sertifikat.bulk.get');
     Route::get('/cetak-berita-acara/{record}', \App\Http\Controllers\CetakBeritaAcara::class)->name('ujikom.cetak-berita-acara');
+    Route::get('/cetak-laporan-ujikom/{record}', \App\Http\Controllers\CetakLaporanUjikom::class)->name('ujikom.cetak-laporan-ujikom');
 });

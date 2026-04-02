@@ -33,6 +33,7 @@ class Pendaftaran extends Controller
                 'name' => $validated['name'],
                 'email' => $validated['email'],
                 'password' => Hash::make($validated['password']),
+                'has_email_authentication' => 1,
             ]);
 
             $this->createDetailUser($user->id, $validated);

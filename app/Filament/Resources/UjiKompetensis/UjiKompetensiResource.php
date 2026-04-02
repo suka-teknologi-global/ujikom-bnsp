@@ -13,6 +13,7 @@ use App\Models\UjiKompetensi;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -75,6 +76,11 @@ class UjiKompetensiResource extends Resource
                         ->icon(Heroicon::DocumentText)
                         ->color('success')
                         ->url(fn(UjiKompetensi $record) => route('ujikom.cetak-berita-acara', ['record' => $record])),
+                    Action::make('cetak-laporan-ujikom')
+                        ->label('Cetak Laporan Ujikom')
+                        ->icon(Heroicon::Printer)
+                        ->color('success')
+                        ->url(fn(UjiKompetensi $record) => route('ujikom.cetak-laporan-ujikom', ['record' => $record])),
                     Action::make('kategorikan-siswa-by-asesor')
                         ->label('Pilah Siswa')
                         ->hidden(fn() => !auth()->user()->hasRole(['admin', 'super_admin']))

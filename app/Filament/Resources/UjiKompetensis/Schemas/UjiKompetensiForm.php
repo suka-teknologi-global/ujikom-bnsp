@@ -43,6 +43,14 @@ class UjiKompetensiForm
                     ->relationship('instansi', 'nama_instansi')
                     ->searchDebounce(500)
                     ->required(),
+                TextInput::make('link_post_test')
+                    ->label('Link Post Test')
+                    ->url()
+                    ->required(),
+                TextInput::make('link_jawaban_post_test')
+                    ->label('Link Jawaban Post Test')
+                    ->url()
+                    ->required(),
                 Repeater::make('asesors')
                     ->columnSpanFull()
                     ->relationship('asesors')

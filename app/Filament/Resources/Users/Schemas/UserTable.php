@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use App\Models\User;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Actions\BulkActionGroup;
@@ -44,7 +45,12 @@ class UserTable
                     ->multiple(),
             ])
             ->recordActions([
-                EditAction::make(),
+                EditAction::make()->mutateDataUsing(function (User $record, array $data) {
+                    $record->has_email_authentication = !is_null($data['password']);
+                    $record->save();
+                    dd($record);
+                    return $data;
+                }),
                 DeleteAction::make(),
             ])
             ->toolbarActions([

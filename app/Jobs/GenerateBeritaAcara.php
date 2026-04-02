@@ -9,6 +9,7 @@ use Filament\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 class GenerateBeritaAcara implements ShouldQueue
@@ -56,6 +57,11 @@ class GenerateBeritaAcara implements ShouldQueue
                     ->sendToDatabase($this->user, true);
                 return;
             }
+            Notification::make()
+                ->title('Proses pembuatan berita acara dimulai')
+                ->body('Berita acara untuk ' . $record->kode_uji . ' sedang diproses. Harap tunggu...')
+                ->info()
+                ->sendToDatabase(Auth::user(), true);
 
             $jumlahSiswaKompeten     = ListSiswaUjikom::where('uji_kompetensi_id', $record->id)->siswaKompeten()->count();
             $jumlahSiswaBelumKompeten = ListSiswaUjikom::where('uji_kompetensi_id', $record->id)->siswaBelumKompeten()->count();

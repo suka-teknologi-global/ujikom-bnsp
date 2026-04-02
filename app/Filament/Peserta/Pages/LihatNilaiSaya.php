@@ -108,6 +108,12 @@ class LihatNilaiSaya extends Page implements HasTable
                     ->url(fn($record) => $record->link_sertifikat ? asset('storage/' . $record->link_sertifikat) : null)
                     ->openUrlInNewTab()
                     ->alignCenter(),
+                TextColumn::make('ujiKompetensi.link_post_test')
+                    ->label('Link Post Test')
+                    ->formatStateUsing(fn(?string $state) => $state ? 'Lihat' : '-')
+                    ->url(fn($record) => $record->ujiKompetensi->link_post_test ?? null)
+                    ->openUrlInNewTab()
+                    ->alignCenter(),
             ])
             ->defaultSort('created_at', 'desc');
     }

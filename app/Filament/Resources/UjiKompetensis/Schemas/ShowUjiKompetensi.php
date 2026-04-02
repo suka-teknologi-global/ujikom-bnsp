@@ -41,14 +41,26 @@ class ShowUjiKompetensi
                                 'ditutup' => 'danger',
                             }),
                         TextEntry::make('instansi.nama_instansi')
-                            ->label('Nama Instansi'),
+                            ->label('Nama Instansi')
+                            ->placeholder('Tidak ada instansi terkait'),
                         TextEntry::make('skema')
                             ->label('Skema Uji Kompetensi'),
                         TextEntry::make('file_berita_acara')
                             ->label('File Berita Acara')
-                            ->formatStateUsing(fn(?string $state) => $state ? url($state) : 'Belum tersedia')
-                            ->openUrlInNewTab()
-                            ->url(fn(?string $state) => $state ? url($state) : null),
+                            ->placeholder('Belum ada file berita acara')
+                            ->url(fn(?string $state) => $state ? url($state) : "Belum ada file berita acara"),
+                        TextEntry::make('file_laporan_ujikom')
+                            ->label('File Laporan Ujikom')
+                            ->placeholder('Belum ada file laporan ujikom')
+                            ->url(fn(?string $state) => $state ? url($state) : "Belum ada file laporan ujikom"),
+                        TextEntry::make('link_post_test')
+                            ->label('Link Post Test')
+                            ->placeholder('Belum ada link post test')
+                            ->url(fn(?string $state) => $state ? $state : null),
+                        TextEntry::make('link_jawaban_post_test')
+                            ->label('Link Jawaban Post Test')
+                            ->placeholder('Belum ada link jawaban post test')
+                            ->url(fn(?string $state) => $state ? $state : null)
                     ]),
                 Section::make()
                     ->schema([

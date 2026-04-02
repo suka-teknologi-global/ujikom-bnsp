@@ -23,6 +23,8 @@ class User extends Authenticatable implements FilamentUser, HasEmailAuthenticati
         'name',
         'email',
         'password',
+        'email_verified_at',
+        'has_email_authentication',
     ];
 
     /**
@@ -44,6 +46,7 @@ class User extends Authenticatable implements FilamentUser, HasEmailAuthenticati
     {
         return [
             'email_verified_at' => 'datetime',
+            'has_email_authentication' => 'boolean',
             'password' => 'hashed',
         ];
     }
