@@ -18,9 +18,9 @@ class PostTestSoalUjikom extends Page implements HasTable
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-presentation-chart-bar';
 
-    protected static ?string $navigationLabel = 'Post Test dan Soal Ujikom';
+    protected static ?string $navigationLabel = 'Uji Kompetensi';
 
-    protected static ?string $title = 'Post Test dan Soal Ujikom';
+    protected static ?string $title = 'Uji Kompetensi';
 
     protected static ?int $navigationSort = 10;
 
@@ -44,10 +44,10 @@ class PostTestSoalUjikom extends Page implements HasTable
                     ->where('user_id', Auth::id())
                     ->with(['ujiKompetensi.program'])
             )
-            ->heading('Daftar Post Test dan Soal Ujikom')
-            ->description('Berikut adalah daftar ujikom yang Anda ikuti beserta link post test dan file soal ujikom.')
-            ->emptyStateHeading('Belum ada ujikom')
-            ->emptyStateDescription('Anda belum terdaftar pada ujikom manapun.')
+            ->heading('Daftar Post Test dan Soal Uji Kompetensi')
+            ->description('Berikut adalah daftar Uji Kompetensi yang Anda ikuti beserta link post test dan file soal Uji Kompetensi.')
+            ->emptyStateHeading('Belum ada Uji Kompetensi')
+            ->emptyStateDescription('Anda belum terdaftar pada Uji Kompetensi manapun.')
             ->emptyStateIcon('heroicon-o-clipboard-document-list')
             ->columns([
                 TextColumn::make('ujiKompetensi.program.nama_program')
@@ -73,7 +73,7 @@ class PostTestSoalUjikom extends Page implements HasTable
                     ->alignCenter(),
 
                 TextColumn::make('ujiKompetensi.file_soal_uji')
-                    ->label('Soal Ujikom')
+                    ->label('Soal Uji Kompetensi')
                     ->formatStateUsing(fn(?string $state) => $state ? 'Unduh' : '-')
                     ->url(fn(?string $state) => $state ? asset('storage/' . ltrim($state, '/')) : null)
                     ->openUrlInNewTab()
@@ -86,6 +86,6 @@ class PostTestSoalUjikom extends Page implements HasTable
     {
         $total = ListSiswaUjikom::where('user_id', Auth::id())->count();
 
-        return "Total: {$total} ujikom";
+        return "Total: {$total} Uji Kompetensi";
     }
 }

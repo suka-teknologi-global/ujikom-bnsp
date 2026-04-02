@@ -51,9 +51,9 @@ class ShowUjiKompetensi
                             ->placeholder('Belum ada file berita acara')
                             ->url(fn(?string $state) => $state ? url($state) : "Belum ada file berita acara"),
                         TextEntry::make('file_laporan_ujikom')
-                            ->label('File Laporan Ujikom')
+                            ->label('File Laporan Uji Kompetensi')
                             ->hidden(fn() => auth()->user()->hasRole('peserta'))
-                            ->placeholder('Belum ada file laporan ujikom')
+                            ->placeholder('Belum ada file laporan Uji Kompetensi')
                             ->url(fn(?string $state) => $state ? url($state) : "Belum ada file laporan ujikom"),
                         TextEntry::make('link_post_test')
                             ->label('Link Post Test')

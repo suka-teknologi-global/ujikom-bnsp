@@ -19,7 +19,7 @@ class CetakLaporanUjikom extends Controller
     {
         if ($record->siswas->isEmpty()) {
             Notification::make()
-                ->title('Gagal Cetak Laporan Ujikom')
+                ->title('Gagal Cetak Laporan Uji Kompetensi')
                 ->body('Tidak ada siswa yang terdaftar untuk ujikom ini.')
                 ->danger()
                 ->send();

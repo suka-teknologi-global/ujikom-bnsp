@@ -30,7 +30,7 @@ class UjiKompetensiResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ClipboardDocumentList;
 
-    protected static ?string $recordTitleAttribute = 'Jadwal Uji Kompetensi';
+    protected static ?string $navigationLabel = 'Jadwal Uji Kompetensi';
 
     public static function form(Schema $schema): Schema
     {
@@ -60,7 +60,7 @@ class UjiKompetensiResource extends Resource
                 ActionGroup::make([
                     ViewAction::make()->schema(fn(Schema $schema) => ShowUjiKompetensi::configure($schema)),
                     Action::make('Ikut Uji Kompetensi')
-                        ->label('Ikut Ujikom')
+                        ->label('Ikut Uji Kompetensi')
                         ->hidden(fn() => !auth()->user()->hasRole('peserta'))
                         ->icon(Heroicon::ArrowRightOnRectangle)
                         ->color('primary')
@@ -78,7 +78,7 @@ class UjiKompetensiResource extends Resource
                         ->hidden(fn() => !auth()->user()->hasRole(['admin', 'super_admin']))
                         ->url(fn(UjiKompetensi $record) => route('ujikom.cetak-berita-acara', ['record' => $record])),
                     Action::make('cetak-laporan-ujikom')
-                        ->label('Cetak Laporan Ujikom')
+                        ->label('Cetak Laporan Uji Kompetensi')
                         ->icon(Heroicon::Printer)
                         ->color('success')
                         ->hidden(fn() => !auth()->user()->hasRole(['admin', 'super_admin']))
