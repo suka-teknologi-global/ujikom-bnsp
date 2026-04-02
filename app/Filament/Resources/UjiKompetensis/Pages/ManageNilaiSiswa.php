@@ -12,7 +12,6 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Table;
-use TableNilaiSiswa;
 use Filament\Actions\BulkAction;
 
 class ManageNilaiSiswa extends ManageRelatedRecords

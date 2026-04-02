@@ -75,11 +75,13 @@ class UjiKompetensiResource extends Resource
                         ->label('Cetak Berita Acara')
                         ->icon(Heroicon::DocumentText)
                         ->color('success')
+                        ->hidden(fn() => !auth()->user()->hasRole(['admin', 'super_admin']))
                         ->url(fn(UjiKompetensi $record) => route('ujikom.cetak-berita-acara', ['record' => $record])),
                     Action::make('cetak-laporan-ujikom')
                         ->label('Cetak Laporan Ujikom')
                         ->icon(Heroicon::Printer)
                         ->color('success')
+                        ->hidden(fn() => !auth()->user()->hasRole(['admin', 'super_admin']))
                         ->url(fn(UjiKompetensi $record) => route('ujikom.cetak-laporan-ujikom', ['record' => $record])),
                     Action::make('kategorikan-siswa-by-asesor')
                         ->label('Pilah Siswa')
