@@ -57,7 +57,7 @@ class UjiKompetensiForm
                     ->label('File Soal Uji Kompetensi')
                     ->disk('public')
                     ->preserveFilenames()
-                    ->directory('soal-ujikom')
+                    ->directory('storage/soal-ujikom')
                     ->acceptedFileTypes(['application/pdf'])
                     ->maxSize(10240) // 10 MB
                     ->columnSpanFull()
