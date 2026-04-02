@@ -22,7 +22,7 @@ class LihatNilaiSaya extends Page implements HasTable
 
     protected static ?string $title = 'Hasil Uji Kompetensi Saya';
 
-    protected static ?int $navigationSort = 10;
+    protected static ?int $navigationSort = 11;
     protected static ?string $slug = 'nilai-saya';
     protected string $view = 'filament.peserta.pages.lihat-nilai-saya';
 
@@ -70,18 +70,6 @@ class LihatNilaiSaya extends Page implements HasTable
                     )
                     ->placeholder('Belum ditentukan'),
 
-                TextColumn::make('pengetahuan')
-                    ->label('Pengetahuan')
-                    ->placeholder('-')
-                    ->numeric()
-                    ->alignCenter(),
-
-                TextColumn::make('skill')
-                    ->label('Skill')
-                    ->placeholder('-')
-                    ->numeric()
-                    ->alignCenter(),
-
                 TextColumn::make('nilai')
                     ->label('Nilai Akhir')
                     ->placeholder('Belum dinilai')
@@ -101,17 +89,10 @@ class LihatNilaiSaya extends Page implements HasTable
                         'Belum Kompeten'  => 'danger',
                         default           => 'gray',
                     }),
-
                 TextColumn::make('link_sertifikat')
                     ->label('Sertifikat')
                     ->formatStateUsing(fn(?string $state) => $state ? 'Unduh' : '-')
                     ->url(fn($record) => $record->link_sertifikat ? asset('storage/' . $record->link_sertifikat) : null)
-                    ->openUrlInNewTab()
-                    ->alignCenter(),
-                TextColumn::make('ujiKompetensi.link_post_test')
-                    ->label('Link Post Test')
-                    ->formatStateUsing(fn(?string $state) => $state ? 'Lihat' : '-')
-                    ->url(fn($record) => $record->ujiKompetensi->link_post_test ?? null)
                     ->openUrlInNewTab()
                     ->alignCenter(),
             ])

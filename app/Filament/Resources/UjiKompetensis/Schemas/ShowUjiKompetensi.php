@@ -60,8 +60,12 @@ class ShowUjiKompetensi
                         TextEntry::make('link_jawaban_post_test')
                             ->label('Link Jawaban Post Test')
                             ->placeholder('Belum ada link jawaban post test')
-                            ->url(fn(?string $state) => $state ? $state : null)
-                    ]),
+                            ->url(fn(?string $state) => $state ? $state : null),
+                        TextEntry::make('file_soal_uji')
+                            ->label('File Soal Uji Kompetensi')
+                            ->placeholder('Belum ada file soal uji kompetensi')
+                            ->url(fn(?string $state) => $state ? url($state) : "Belum ada file soal uji kompetensi"),
+                    ])->columnSpanFull(),
                 Section::make()
                     ->schema([
                         RepeatableEntry::make('asesors')

@@ -48,7 +48,6 @@ class UserTable
                 EditAction::make()->mutateDataUsing(function (User $record, array $data) {
                     $record->has_email_authentication = !is_null($data['password']);
                     $record->save();
-                    dd($record);
                     return $data;
                 }),
                 DeleteAction::make(),

@@ -30,7 +30,7 @@ class UjiKompetensiResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ClipboardDocumentList;
 
-    protected static ?string $recordTitleAttribute = 'Uji Kompetensi';
+    protected static ?string $recordTitleAttribute = 'Jadwal Uji Kompetensi';
 
     public static function form(Schema $schema): Schema
     {

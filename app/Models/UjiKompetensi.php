@@ -17,6 +17,7 @@ class UjiKompetensi extends Model
         'file_laporan_ujikom',
         'link_post_test',
         'link_jawaban_post_test',
+        'file_soal_uji',
         'waktu_uji',
         'status_uji',
         'instansi_id',

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignIdFor(Instansi::class)->nullable()->constrained()->onDelete('set null');
             $table->string('link_post_test')->nullable();
             $table->string('link_jawaban_post_test')->nullable();
+            $table->string('file_soal_uji')->nullable();
             $table->string('skema')->nullable();
             $table->string('skema_in_en')->nullable();
             $table->string('kode_uji')->unique();

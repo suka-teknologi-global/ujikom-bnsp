@@ -44,6 +44,7 @@ class AdminPanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
                 \App\Filament\Peserta\Pages\LihatNilaiSaya::class,
+                \App\Filament\Peserta\Pages\PostTestSoalUjikom::class,
             ])
             ->widgets([
                 AccountWidget::class,
@@ -53,7 +54,7 @@ class AdminPanelProvider extends PanelProvider
             ->unsavedChangesAlerts()
             ->favicon('/assets/favicon.png')
             ->brandName('Manajemen Ujikom BNSP')
-            ->brandLogo('/assets/logo2.png')
+            ->brandLogo('/assets/logo-stg.png')
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

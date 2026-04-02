@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\UjiKompetensis\Schemas;
 
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -26,7 +28,7 @@ class UjiKompetensiForm
                     ->label('Skema Uji Kompetensi (English)')
                     ->required(),
                 Hidden::make('kode_uji'),
-                DatePicker::make('waktu_uji')
+                DateTimePicker::make('waktu_uji')
                     ->required()
                     ->displayFormat('d F Y')
                     ->native(false),
@@ -50,6 +52,15 @@ class UjiKompetensiForm
                 TextInput::make('link_jawaban_post_test')
                     ->label('Link Jawaban Post Test')
                     ->url()
+                    ->required(),
+                FileUpload::make('file_soal_uji')
+                    ->label('File Soal Uji Kompetensi')
+                    ->disk('public')
+                    ->preserveFilenames()
+                    ->directory('soal-ujikom')
+                    ->acceptedFileTypes(['application/pdf'])
+                    ->maxSize(10240) // 10 MB
+                    ->columnSpanFull()
                     ->required(),
                 Repeater::make('asesors')
                     ->columnSpanFull()
