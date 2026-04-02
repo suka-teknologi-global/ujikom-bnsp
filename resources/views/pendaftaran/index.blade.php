@@ -260,7 +260,7 @@
                                     <option value="">Pilih ujikompetensi</option>
                                     @foreach($ujiKompetensis as $uji)
                                     <option value="{{ $uji->id }}" {{ old('uji_kompetensi_id') == $uji->id ? 'selected' : '' }}>
-                                        {{ $uji->kode_uji }} - {{ $uji->program->nama_program }} ({{ \Carbon\Carbon::parse($uji->tanggal_uji)->format('d M Y') }})
+                                        {{ $uji->skema }} - {{ $uji->instansi->nama_instansi }} ({{ \Carbon\Carbon::parse($uji->tanggal_uji)->format('d M Y') }})
                                     </option>
                                     @endforeach
                                 </select>

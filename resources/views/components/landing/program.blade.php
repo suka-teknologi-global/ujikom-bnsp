@@ -8,7 +8,7 @@
             <span class="inline-block text-blue-600 text-xs font-bold uppercase tracking-widest mb-3">Program Kami</span>
             <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900 mb-4">Program Uji Kompetensi</h2>
             <p class="text-gray-500 max-w-2xl mx-auto text-base">
-                Dapatkan pengakuan kompetensi profesional Anda melalui program uji kompetensi bersertifikat BNSP yang kami selenggarakan.
+                Dapatkan pengakuan kompetensi profesional Anda melalui program uji kompetensi keahlian yang kami selenggarakan.
             </p>
         </div>
 

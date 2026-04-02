@@ -54,7 +54,8 @@ class AdminPanelProvider extends PanelProvider
             ->unsavedChangesAlerts()
             ->favicon('/assets/favicon.png')
             ->brandName('Manajemen Ujikom BNSP')
-            ->brandLogo('/assets/logo-stg.png')
+            ->brandLogo(fn() => view('components.brand'))
+            ->brandLogoHeight('auto')
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -77,6 +78,6 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
-            ->viteTheme('resources\css\filament\dashboard-ujikom\theme.css');
+            ->viteTheme('resources/css/filament/dashboard-ujikom/theme.css');
     }
 }
