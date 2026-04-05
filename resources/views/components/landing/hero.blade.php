@@ -50,7 +50,7 @@
                 </div>
 
                 <p class="text-gray-500 text-base lg:text-lg mt-6 leading-relaxed max-w-lg">
-                    PT Suka Teknologi Global menghadirkan program Uji Kompetensi bersertifikasi BNSP untuk mempersiapkan SDM unggul di era transformasi digital.
+                    PT Suka Teknologi Global menghadirkan program Uji Kompetensi Keahlian untuk mempersiapkan SDM unggul di era transformasi digital.
                 </p>
 
                 <div class="flex flex-wrap gap-4 mt-8">
