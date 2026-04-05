@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-zcRqeAtI.css",
+    "file": "assets/app-B4GKjxo1.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -9,7 +9,7 @@
     ]
   },
   "resources/css/filament/dashboard-ujikom/theme.css": {
-    "file": "assets/theme-CbqdGZeU.css",
+    "file": "assets/theme-C6ejnJid.css",
     "src": "resources/css/filament/dashboard-ujikom/theme.css",
     "isEntry": true,
     "name": "theme",
