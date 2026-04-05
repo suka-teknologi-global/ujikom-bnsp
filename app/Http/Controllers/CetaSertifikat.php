@@ -29,7 +29,7 @@ class CetaSertifikat extends Controller
             ->title('Proses pembuatan sertifikat dimulai')
             ->body('Sertifikat untuk ' . $record->user->name . ' sedang diproses. Harap tunggu...')
             ->info()
-            ->sendToDatabase($receipent, true);
+            ->send();
         GenerateCertificateJob::dispatch($record->id, $receipent, $siswa);
 
         return redirect()->back();

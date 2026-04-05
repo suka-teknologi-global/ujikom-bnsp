@@ -48,6 +48,7 @@ class EditProfile extends BaseEditProfile
         $data = $this->form->getState();
         $user = Auth::user();
 
+        $this->insertUserIdWhenUserNothingInDetailUser($user);
         $this->updateUserAccount($user, $data);
         $this->updateDetailUser($user, $data);
 
@@ -87,6 +88,15 @@ class EditProfile extends BaseEditProfile
 
         if ($user->detailUser()->exists()) {
             $user->detailUser()->update($detailPayload);
+        }
+    }
+
+    private function insertUserIdWhenUserNothingInDetailUser(User $user): void
+    {
+        if (!$user->detailUser()->exists()) {
+            $user->detailUser()->create([
+                'user_id'        => $user->id,
+            ]);
         }
     }
 }

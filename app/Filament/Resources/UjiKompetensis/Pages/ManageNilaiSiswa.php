@@ -4,16 +4,18 @@ namespace App\Filament\Resources\UjiKompetensis\Pages;
 
 use App\Filament\Resources\UjiKompetensis\Schemas\FormPenilaianSiswaByAsesor;
 use App\Filament\Resources\UjiKompetensis\UjiKompetensiResource;
+use App\Jobs\UnduhSekumpulanSertifikatSiswa;
 use App\Models\ListSiswaUjikom;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Table;
 use TableNilaiSiswa;
-use Filament\Actions\BulkAction;
 
 class ManageNilaiSiswa extends ManageRelatedRecords
 {
@@ -62,6 +64,20 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                         ->action(function ($records) {
                             $this->bulkGenerateCertifikat($records);
                         }),
+                    BulkAction::make('unduh_sertifikat_bulk')
+                        ->label('Unduh Sertifikat (.ZIP)')
+                        ->icon('heroicon-o-arrow-down-tray')
+                        ->color('success')
+                        ->action(function ($records) {
+                            $recordIds = $records->pluck('id')->toArray();
+                            UnduhSekumpulanSertifikatSiswa::dispatch($recordIds, auth()->id());
+
+                            Notification::make()
+                                ->title('Proses unduh dimulai')
+                                ->body('Arsip sertifikat sedang diproses. Notifikasi akan dikirim saat siap.')
+                                ->success()
+                                ->send();
+                        }),
                     DeleteBulkAction::make(),
                 ]),
             ])
@@ -77,6 +93,8 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                             'pengetahuan' => $record->pengetahuan,
                             'skill' => $record->skill,
                             'sikap' => $record->sikap,
+                            'nilai_akhir' => $record->nilai,
+                            'keterangan' => $record->keterangan,
                         ])
                         ->schema(fn($schema) => FormPenilaianSiswaByAsesor::configure($schema))
                         ->modalSubmitAction(false)
@@ -91,7 +109,7 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                         ->label('Cetak Sertifikat')
                         ->icon('heroicon-o-document-text')
                         ->url(fn(ListSiswaUjikom $record) => route('cetak.sertifikat', ['record' => $record->id])),
-                    DeleteAction::make(),
+                    DeleteAction::make()->hidden(fn(ListSiswaUjikom $record) => $this->hiddenWhereIsLoggedIsAssesor($record)),
                 ])
             );
     }
@@ -157,6 +175,15 @@ class ManageNilaiSiswa extends ManageRelatedRecords
         }
         if ($user->hasRole('asesor')) {
             return $this->isLoggedAsesorAsigment($record);
+        }
+        return false;
+    }
+
+    private function hiddenWhereIsLoggedIsAssesor(ListSiswaUjikom $record): bool
+    {
+        $user = auth()->user();
+        if ($user->hasRole('asesor')) {
+            return true;
         }
         return false;
     }

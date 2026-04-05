@@ -4,17 +4,18 @@ namespace App\Jobs;
 
 use App\Models\ListSiswaUjikom;
 use App\Models\UjiKompetensi;
+use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Filament\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 class GenerateBeritaAcara implements ShouldQueue
 {
-    use Queueable;
+    use Queueable, SerializesModels;
 
     protected int $recordId;
     protected $user;
@@ -22,7 +23,7 @@ class GenerateBeritaAcara implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(int $recordId, $user)
+    public function __construct(int $recordId, User $user)
     {
         $this->recordId = $recordId;
         $this->user = $user;
@@ -57,11 +58,6 @@ class GenerateBeritaAcara implements ShouldQueue
                     ->sendToDatabase($this->user, true);
                 return;
             }
-            Notification::make()
-                ->title('Proses pembuatan berita acara dimulai')
-                ->body('Berita acara untuk ' . $record->kode_uji . ' sedang diproses. Harap tunggu...')
-                ->info()
-                ->sendToDatabase(Auth::user(), true);
 
             $jumlahSiswaKompeten     = ListSiswaUjikom::where('uji_kompetensi_id', $record->id)->siswaKompeten()->count();
             $jumlahSiswaBelumKompeten = ListSiswaUjikom::where('uji_kompetensi_id', $record->id)->siswaBelumKompeten()->count();

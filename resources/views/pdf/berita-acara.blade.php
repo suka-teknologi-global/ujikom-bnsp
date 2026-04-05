@@ -48,7 +48,7 @@
         }
 
         .content {
-            padding: 0 28px 120px;
+            padding: 0 3cm 120px;
         }
 
         h1 {
@@ -66,14 +66,14 @@
 
         .intro {
             margin-top: 24px;
-            margin-left: 60px;
-            margin-right: 60px;
+            margin-left: 0;
+            margin-right: 0;
             font-size: 18px;
         }
 
         .stats {
-            margin-left: 84px;
-            margin-right: 84px;
+            margin-left: 0;
+            margin-right: 0;
         }
 
         .strong {
@@ -84,7 +84,7 @@
         table {
             width: calc(100% - 36px);
             border-collapse: collapse;
-            margin: 18px 60px;
+            margin: 18px 0;
             font-size: 18px;
         }
 
@@ -210,7 +210,7 @@
             </tbody>
         </table>
 
-        <p>Keterangan: *) Diisi dengan (Cukup Kompeten), (Kompeten) dan (Sangat Kompeten).</p>
+        <p>Keterangan: *) Diisi dengan (Belum Kompeten), (Cukup Kompeten), (Kompeten) dan (Sangat Kompeten).</p>
 
         <p>
             Demikian Berita Acara ini dibuat dengan sebenarnya, untuk digunakan sebagaimana mestinya.

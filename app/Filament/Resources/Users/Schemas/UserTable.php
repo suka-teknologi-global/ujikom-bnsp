@@ -3,13 +3,15 @@
 namespace App\Filament\Resources\Users\Schemas;
 
 use App\Models\User;
-use Filament\Tables\Table;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Illuminate\Support\Facades\Hash;
 
 class UserTable
 {
@@ -45,11 +47,19 @@ class UserTable
                     ->multiple(),
             ])
             ->recordActions([
-                EditAction::make()->mutateDataUsing(function (User $record, array $data) {
-                    $record->has_email_authentication = !is_null($data['password']);
-                    $record->save();
-                    return $data;
-                }),
+                EditAction::make()
+                    ->schema(fn(Schema $schema) => UserEditForm::configure($schema))
+                    ->mutateDataUsing(function (User $record, array $data) {
+                        $record->has_email_authentication = true;
+                        // set password dengan password sebelumnya jika password tidak diubah
+                        if (empty($data['password'])) {
+                            $data['password'] = $record->password;
+                        } else {
+                            $data['password'] = Hash::make($data['password']);
+                        }
+                        $record->save();
+                        return $data;
+                    }),
                 DeleteAction::make(),
             ])
             ->toolbarActions([

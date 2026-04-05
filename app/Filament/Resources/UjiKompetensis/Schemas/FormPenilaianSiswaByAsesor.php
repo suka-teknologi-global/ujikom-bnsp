@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\UjiKompetensis\Schemas;
 
 
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Components\Wizard\Step;
@@ -21,6 +22,16 @@ class FormPenilaianSiswaByAsesor
                         ->label('Input Nilai')
                         ->icon('heroicon-o-pencil-square')
                         ->schema([
+                            Placeholder::make('rentang_nilai')
+                                ->label('Ketentuan Nilai')
+                                ->content(new HtmlString('<ul class="list-disc pl-5 text-sm text-gray-600">
+                                    <li>Nilai sikap <b>Kurang dari</b>  75 otomatis Belum Kompeten.</li>
+                                    <li>Nilai akhir <b>Lebih dari sama dengan</b> 91: Sangat Kompeten.</li>
+                                    <li>Nilai akhir <b>Lebih dari sama dengan</b> 75: Kompeten.</li>
+                                    <li>Nilai akhir <b>Lebih dari sama dengan</b> 61: Cukup Kompeten.</li>
+                                    <li>Nilai akhir <b>Kurang dari</b> 61: Belum Kompeten.</li>
+                                </ul>'))
+                                ->columnSpanFull(),
                             TextInput::make('pengetahuan')
                                 ->label('Nilai Pengetahuan')
                                 ->numeric()
@@ -59,6 +70,7 @@ class FormPenilaianSiswaByAsesor
                                 ->numeric(),
                         ]),
                 ])
+                    ->startOnStep(1)
                     ->columnSpanFull()
                     ->submitAction(new HtmlString('
                         <button type="submit" class="inline-flex items-center px-4 py-2 bg-primary-600 border border-transparent rounded-md font-semibold text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors duration-200">

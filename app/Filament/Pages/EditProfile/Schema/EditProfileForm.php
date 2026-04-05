@@ -85,24 +85,29 @@ class EditProfileForm
             ->schema([
                 TextInput::make('nisn')
                     ->label('NISN')
-                    ->maxLength(20),
+                    ->maxLength(20)
+                    ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 TextInput::make('no_hp')
                     ->label('No. HP / WhatsApp')
                     ->tel()
-                    ->maxLength(20),
+                    ->maxLength(20)
+                    ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 TextInput::make('tempat_lahir')
                     ->label('Tempat Lahir')
-                    ->maxLength(100),
+                    ->maxLength(100)
+                    ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 DatePicker::make('tanggal_lahir')
                     ->label('Tanggal Lahir')
                     ->native(false)
-                    ->displayFormat('d F Y'),
+                    ->displayFormat('d F Y')
+                    ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 Select::make('jenis_kelamin')
                     ->label('Jenis Kelamin')
                     ->options([
                         'laki-laki' => 'Laki-laki',
                         'perempuan' => 'Perempuan',
-                    ]),
+                    ])
+                    ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 Select::make('agama')
                     ->label('Agama')
                     ->options([
@@ -112,16 +117,20 @@ class EditProfileForm
                         'Hindu'     => 'Hindu',
                         'Budha'     => 'Budha',
                         'Konghucu'  => 'Konghucu',
-                    ]),
+                    ])
+                    ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 Select::make('golongan_darah')
                     ->label('Golongan Darah')
-                    ->options(['A' => 'A', 'B' => 'B', 'AB' => 'AB', 'O' => 'O']),
+                    ->options(['A' => 'A', 'B' => 'B', 'AB' => 'AB', 'O' => 'O'])
+                    ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 TextInput::make('alamat')
                     ->label('Alamat Lengkap')
                     ->maxLength(500)
-                    ->columnSpanFull(),
+                    ->columnSpanFull()
+                    ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 FileUpload::make('file_tanda_tangan')
                     ->label('File Tanda Tangan')
+                    ->preserveFilenames()
                     ->disk('public')
                     ->directory('tanda-tangan')
                     ->maxSize(1024) // 1MB

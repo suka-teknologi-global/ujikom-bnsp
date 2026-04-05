@@ -6,6 +6,7 @@ use App\Jobs\GenerateBeritaAcara;
 use App\Models\UjiKompetensi;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class CetakBeritaAcara extends Controller
 {
@@ -29,6 +30,11 @@ class CetakBeritaAcara extends Controller
                 ->send();
             return redirect()->back();
         } else {
+            Notification::make()
+                ->title('Proses pembuatan berita acara dimulai')
+                ->body('Berita acara untuk ' . $record->kode_uji . ' sedang diproses. Harap tunggu...')
+                ->info()
+                ->send();
             GenerateBeritaAcara::dispatch($record->id, Auth::user());
 
             return redirect()->back();

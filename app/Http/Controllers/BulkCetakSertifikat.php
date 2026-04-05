@@ -57,7 +57,7 @@ class BulkCetakSertifikat extends Controller
             ->title('Proses pembuatan sertifikat dimulai')
             ->body('Sertifikat untuk ' . count($recordIds) . ' siswa sedang diproses. Harap tunggu...')
             ->info()
-            ->sendToDatabase($user, true);
+            ->send();
 
         // Dispatch bulk job
         BulkGenerateCertificateJob::dispatch($recordIds, $user);

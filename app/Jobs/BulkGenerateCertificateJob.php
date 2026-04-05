@@ -70,12 +70,6 @@ class BulkGenerateCertificateJob implements ShouldQueue
                     $message .= ')';
                 }
             }
-
-            Notification::make()
-                ->title('Proses pembuatan sertifikat selesai')
-                ->body($message)
-                ->success()
-                ->sendToDatabase($this->user, true);
         } catch (\Exception $e) {
             Notification::make()
                 ->title('Gagal memproses sertifikat')
