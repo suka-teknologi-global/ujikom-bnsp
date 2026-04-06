@@ -43,6 +43,13 @@ class FormSiswaByKAsesor
                             ->preload()
                             ->disableOptionsWhenSelectedInSiblingRepeaterItems()
                             ->required(),
+                        Placeholder::make('jumlah_siswa_asesor')
+                            ->label('Jumlah Siswa yang Dinilai')
+                            ->content(function ($get): string {
+                                $siswaIds = (array) $get('siswa_ids');
+
+                                return (string) count($siswaIds);
+                            }),
                         CheckboxList::make('siswa_ids')
                             ->label('Pilih Siswa yang Akan Dinilai Asesor Ini')
                             ->options(fn(UjiKompetensi $record) => ListSiswaUjikom::query()
@@ -50,6 +57,7 @@ class FormSiswaByKAsesor
                                 ->with('user')
                                 ->get()
                                 ->mapWithKeys(fn($siswa) => [$siswa->id => $siswa->user->name]))
+                            ->live()
                             ->disableOptionsWhenSelectedInSiblingRepeaterItems()
                             ->columns([
                                 'sm' => 1,
