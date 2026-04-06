@@ -86,25 +86,61 @@
                             <!-- Password -->
                             <div>
                                 <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password <span class="text-red-500">*</span></label>
-                                <input
-                                    type="password"
-                                    name="password"
-                                    id="password"
-                                    placeholder="Minimal 8 karakter"
-                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-                                    required>
+                                <div class="relative">
+                                    <input
+                                        type="password"
+                                        name="password"
+                                        id="password"
+                                        placeholder="Minimal 8 karakter"
+                                        class="w-full px-4 py-3 pr-12 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                                        required>
+                                    <button
+                                        type="button"
+                                        data-toggle-password
+                                        data-target="password"
+                                        aria-label="Tampilkan password"
+                                        aria-pressed="false"
+                                        class="absolute inset-y-0 right-0 px-3 text-gray-500 hover:text-gray-700 focus:outline-none">
+                                        <svg data-icon="show" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.269 2.943 9.542 7-1.273 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                        </svg>
+                                        <svg data-icon="hide" class="hidden h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.956 9.956 0 012.493-4.205M6.223 6.223A9.953 9.953 0 0112 5c4.478 0 8.269 2.943 9.542 7a9.964 9.964 0 01-4.132 5.411M15 12a3 3 0 00-4.03-2.823M9.88 9.88A3 3 0 0014.12 14.12M3 3l18 18"></path>
+                                        </svg>
+                                        <span data-label class="sr-only">Tampilkan</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- Konfirmasi Password -->
                             <div>
                                 <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Konfirmasi Password <span class="text-red-500">*</span></label>
-                                <input
-                                    type="password"
-                                    name="password_confirmation"
-                                    id="password_confirmation"
-                                    placeholder="Ulangi password Anda"
-                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-                                    required>
+                                <div class="relative">
+                                    <input
+                                        type="password"
+                                        name="password_confirmation"
+                                        id="password_confirmation"
+                                        placeholder="Ulangi password Anda"
+                                        class="w-full px-4 py-3 pr-12 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                                        required>
+                                    <button
+                                        type="button"
+                                        data-toggle-password
+                                        data-target="password_confirmation"
+                                        aria-label="Tampilkan konfirmasi password"
+                                        aria-pressed="false"
+                                        class="absolute inset-y-0 right-0 px-3 text-gray-500 hover:text-gray-700 focus:outline-none">
+                                        <svg data-icon="show" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.269 2.943 9.542 7-1.273 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                        </svg>
+                                        <svg data-icon="hide" class="hidden h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.956 9.956 0 012.493-4.205M6.223 6.223A9.953 9.953 0 0112 5c4.478 0 8.269 2.943 9.542 7a9.964 9.964 0 01-4.132 5.411M15 12a3 3 0 00-4.03-2.823M9.88 9.88A3 3 0 0014.12 14.12M3 3l18 18"></path>
+                                        </svg>
+                                        <span data-label class="sr-only">Tampilkan</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- Jenis Kelamin -->
@@ -260,7 +296,7 @@
                                     <option value="">Pilih ujikompetensi</option>
                                     @foreach($ujiKompetensis as $uji)
                                     <option value="{{ $uji->id }}" {{ old('uji_kompetensi_id') == $uji->id ? 'selected' : '' }}>
-                                        {{ $uji->skema }} - {{ $uji->instansi->nama_instansi }} ({{ \Carbon\Carbon::parse($uji->tanggal_uji)->format('d M Y') }})
+                                        {{ $uji->skema }} - {{ $uji->instansi->nama_instansi }} ({{ \Carbon\Carbon::parse($uji->waktu_uji)->format('d M Y') }})
                                     </option>
                                     @endforeach
                                 </select>
@@ -297,6 +333,35 @@
         </div>
     </div>
     <script>
+        document.querySelectorAll('[data-toggle-password]').forEach(function(button) {
+            button.addEventListener('click', function() {
+                const targetId = button.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+
+                if (!input) {
+                    return;
+                }
+
+                const isPasswordType = input.type === 'password';
+                input.type = isPasswordType ? 'text' : 'password';
+
+                button.setAttribute('aria-pressed', String(isPasswordType));
+
+                const showIcon = button.querySelector('[data-icon="show"]');
+                const hideIcon = button.querySelector('[data-icon="hide"]');
+                const label = button.querySelector('[data-label]');
+
+                if (showIcon && hideIcon) {
+                    showIcon.classList.toggle('hidden', isPasswordType);
+                    hideIcon.classList.toggle('hidden', !isPasswordType);
+                }
+
+                if (label) {
+                    label.textContent = isPasswordType ? 'Sembunyikan' : 'Tampilkan';
+                }
+            });
+        });
+
         document.querySelector('form').addEventListener('submit', function() {
             const btn = document.getElementById('submitBtn');
             const spinner = document.getElementById('loadingSpinner');

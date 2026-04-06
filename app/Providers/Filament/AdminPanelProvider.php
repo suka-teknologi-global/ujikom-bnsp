@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\EditProfile;
+use App\Filament\Pages\Auth\CustomLogin;
 use App\Filament\Widgets\PesertaJoinedChart;
 use App\Livewire\StatsOverview;
 use Filament\Http\Middleware\Authenticate;
@@ -31,7 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('dashboard-ujikom')
             ->path('dashboard-ujikom')
-            ->login()
+            ->login(CustomLogin::class)
             ->databaseNotifications(position: DatabaseNotificationsPosition::Topbar)
             ->emailVerification()
             ->passwordReset()
