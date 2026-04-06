@@ -6,6 +6,7 @@ use App\Models\ListAsesorUjikom;
 use App\Models\ListSiswaUjikom;
 use App\Models\UjiKompetensi;
 use Filament\Forms\Components\CheckboxList;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
@@ -16,6 +17,11 @@ class FormSiswaByKAsesor
     {
         return $schema
             ->components([
+                Placeholder::make('total_siswa_ujikom')
+                    ->label('Total Siswa di Uji Kompetensi')
+                    ->content(fn(UjiKompetensi $record): string => (string) ListSiswaUjikom::query()
+                        ->where('uji_kompetensi_id', $record->id)
+                        ->count()),
                 Repeater::make('assignments')
                     ->reorderable(false)
                     ->label('Penugasan Asesor ke Siswa')
