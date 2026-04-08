@@ -39,7 +39,6 @@ class FormSiswaByKAsesor
                                 ->get()
                                 ->mapWithKeys(fn($asesor) => [$asesor->id => $asesor->user->name]))
                             ->searchable()
-                            ->optionsLimit(10)
                             ->preload()
                             ->disableOptionsWhenSelectedInSiblingRepeaterItems()
                             ->required(),
@@ -52,18 +51,15 @@ class FormSiswaByKAsesor
                             }),
                         CheckboxList::make('siswa_ids')
                             ->label('Pilih Siswa yang Akan Dinilai Asesor Ini')
+                            ->view('filament.components.checkbox-list-keep-selected')
+                            ->searchable()
+                            ->bulkToggleable()
                             ->options(fn(UjiKompetensi $record) => ListSiswaUjikom::query()
                                 ->where('uji_kompetensi_id', $record->id)
                                 ->with('user')
                                 ->get()
                                 ->mapWithKeys(fn($siswa) => [$siswa->id => $siswa->user->name]))
-                            ->live()
                             ->disableOptionsWhenSelectedInSiblingRepeaterItems()
-                            ->columns([
-                                'sm' => 1,
-                                'md' => 2,
-                                'lg' => 3,
-                            ])
                             ->required(),
                     ]),
             ]);

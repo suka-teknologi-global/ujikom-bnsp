@@ -4,9 +4,21 @@
 @source '../../../../resources/views/filament/**/*';
 
 @layer components {
-    .fi-modal > .fi-modal-window-ctn {
-        @media (width >= 40rem) {
+    .fi-modal>.fi-modal-window-ctn {
+        @media (width >=40rem) {
             grid-template-rows: 1fr auto 1fr;
         }
+    }
+
+    input[type='checkbox'].fi-checkbox-input:disabled {
+        background-color: var(--gray-400);
+        color: var(--color-primary-500);
+        opacity: 0.5;
+    }
+
+    input[type='checkbox'].fi-checkbox-input:disabled:checked {
+        background-color: var(--gray-500);
+        color: var(--color-primary-500);
+        opacity: 0.5;
     }
 }

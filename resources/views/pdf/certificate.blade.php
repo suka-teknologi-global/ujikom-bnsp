@@ -271,7 +271,7 @@
             <p class="intro-text-i">This is to certify that</p>
 
             {{-- Nama Peserta --}}
-            <p class="peserta-name">{{ $record->user->name }}</p>
+            <p class="peserta-name">{{ strtoupper($record->user->name)  }}</p>
             <p class="peserta-nisn">NISN : {{ $record->user->detailUser->nisn ?? '-' }}</p>
 
             {{-- Telah mengikuti --}}
