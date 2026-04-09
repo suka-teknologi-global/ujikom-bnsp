@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('detail_users', function (Blueprint $table) {
-            $table->string('nisn')->unique()->change();
+            // tambahkan required dan unique pada kolom nisn
+            $table->string('nisn')->required()->unique()->change();
         });
     }
 
@@ -22,6 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('detail_users', function (Blueprint $table) {
+            $table->dropUnique(['nisn']);
             $table->string('nisn')->nullable()->change();
         });
     }

@@ -145,7 +145,7 @@
 
                             <!-- Jenis Kelamin -->
                             <div>
-                                <label for="jenis_kelamin" class="block text-sm font-medium text-gray-700 mb-2">Jenis Kelamin</label>
+                                <label for="jenis_kelamin" class="block text-sm font-medium text-gray-700 mb-2">Jenis Kelamin <span class="text-red-500">*</span></label>
                                 <select
                                     name="jenis_kelamin"
                                     id="jenis_kelamin"
@@ -158,7 +158,7 @@
 
                             <!-- Agama -->
                             <div>
-                                <label for="agama" class="block text-sm font-medium text-gray-700 mb-2">Agama</label>
+                                <label for="agama" class="block text-sm font-medium text-gray-700 mb-2">Agama <span class="text-red-500">*</span></label>
                                 <select
                                     name="agama"
                                     id="agama"
@@ -188,7 +188,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <!-- Tempat Lahir -->
                             <div>
-                                <label for="tempat_lahir" class="block text-sm font-medium text-gray-700 mb-2">Tempat Lahir</label>
+                                <label for="tempat_lahir" class="block text-sm font-medium text-gray-700 mb-2">Tempat Lahir <span class="text-red-500">*</span></label>
                                 <input
                                     type="text"
                                     name="tempat_lahir"
@@ -200,7 +200,7 @@
 
                             <!-- Tanggal Lahir -->
                             <div>
-                                <label for="tanggal_lahir" class="block text-sm font-medium text-gray-700 mb-2">Tanggal Lahir</label>
+                                <label for="tanggal_lahir" class="block text-sm font-medium text-gray-700 mb-2">Tanggal Lahir <span class="text-red-500">*</span></label>
                                 <input
                                     type="date"
                                     name="tanggal_lahir"
@@ -239,7 +239,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <!-- NISN -->
                             <div>
-                                <label for="nisn" class="block text-sm font-medium text-gray-700 mb-2">NISN</label>
+                                <label for="nisn" class="block text-sm font-medium text-gray-700 mb-2">NISN <span class="text-red-500">*</span></label>
                                 <input
                                     type="text"
                                     name="nisn"
@@ -251,7 +251,7 @@
 
                             <!-- No. HP -->
                             <div>
-                                <label for="no_hp" class="block text-sm font-medium text-gray-700 mb-2">Nomor HP</label>
+                                <label for="no_hp" class="block text-sm font-medium text-gray-700 mb-2">Nomor HP <span class="text-red-500">*</span></label>
                                 <input
                                     type="text"
                                     name="no_hp"
@@ -263,7 +263,7 @@
 
                             <!-- Alamat -->
                             <div class="md:col-span-2">
-                                <label for="alamat" class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap</label>
+                                <label for="alamat" class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap <span class="text-red-500">*</span></label>
                                 <textarea
                                     name="alamat"
                                     id="alamat"
