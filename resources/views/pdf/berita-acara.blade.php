@@ -7,7 +7,7 @@
     <title>Berita Acara Uji Kompetensi</title>
     <style>
         @page {
-            margin: 0;
+            margin: 140px 0 120px 0;
         }
 
         * {
@@ -18,14 +18,17 @@
             font-family: "Times New Roman", serif;
             font-size: 18px;
             color: #111;
-            margin: 0;
+            margin: 140px 0 120px 0;
             padding: 0;
             line-height: 1.45;
         }
 
         .header {
+            position: fixed;
+            top: -140px;
+            left: 0;
+            right: 0;
             width: 100%;
-            margin: 0;
         }
 
         .header img {
@@ -36,8 +39,9 @@
 
         .footer {
             position: fixed;
-            bottom: 0;
+            bottom: -120px;
             left: 0;
+            right: 0;
             width: 100%;
         }
 
@@ -48,7 +52,7 @@
         }
 
         .content {
-            padding: 0 3cm 120px;
+            padding: 0 3cm;
         }
 
         h1 {
@@ -157,19 +161,14 @@
         }
     </style>
 </head>
+<div class="header">
+    @if ($headerBa)
+    <img src="{{ $headerBa }}" alt="Header Berita Acara">
+    @endif
+</div>
 
 <body>
-    <div class="header">
-        @if ($headerBa)
-        <img src="{{ $headerBa }}" alt="Header Berita Acara">
-        @endif
-    </div>
 
-    <div class="footer">
-        @if ($footerBa)
-        <img src="{{ $footerBa }}" alt="Footer Berita Acara">
-        @endif
-    </div>
 
     <div class="content">
         <h1>BERITA ACARA</h1>
@@ -192,7 +191,7 @@
                 <tr>
                     <th style="width: 6%;">No</th>
                     <th style="width: 34%;">Nama Lengkap</th>
-                    <th style="width: 20%;">NIS</th>
+                    <th style="width: 20%;">NISN</th>
                     <th style="width: 20%;">Nilai Akhir</th>
                     <th style="width: 20%;">Keterangan</th>
                 </tr>
@@ -233,6 +232,12 @@
             </div>
         </div>
     </div>
+
 </body>
+<div class="footer">
+    @if ($footerBa)
+    <img src="{{ $footerBa }}" alt="Footer Berita Acara">
+    @endif
+</div>
 
 </html>

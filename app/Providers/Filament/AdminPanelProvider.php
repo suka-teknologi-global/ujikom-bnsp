@@ -53,7 +53,7 @@ class AdminPanelProvider extends PanelProvider
                 StatsOverview::class,
             ])
             ->unsavedChangesAlerts()
-            ->favicon('/assets/favicon.png')
+            ->favicon('/assets/favicon-stg.png')
             ->brandName('Manajemen Uji Kompetensi BNSP')
             ->brandLogo(fn() => view('components.brand'))
             ->brandLogoHeight('auto')

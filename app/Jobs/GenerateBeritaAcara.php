@@ -79,8 +79,8 @@ class GenerateBeritaAcara implements ShouldQueue
                 'tanggalUji' => $tanggalUji,
                 'jumlahSiswaKompeten' => $jumlahSiswaKompeten,
                 'jumlahSiswaBelumKompeten' => $jumlahSiswaBelumKompeten,
-                'headerBa' => $this->prepareImageDataUri('kelengkapan-ba/header.png'),
-                'footerBa' => $this->prepareImageDataUri('kelengkapan-ba/footer.png'),
+                'headerBa' => $this->prepareImageDataUri('kelengkapan-ba/header-ba.png'),
+                'footerBa' => $this->prepareImageDataUri('kelengkapan-ba/footer-ba.png'),
                 'capPerusahaan' => $this->prepareImageDataUri('kelengkapan-ba/cap-stg.png'),
                 'ttdJafar' => $this->prepareImageDataUri('kelengkapan-ba/ttd-jafar.png'),
             ]);

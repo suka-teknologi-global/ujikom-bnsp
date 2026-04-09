@@ -9,6 +9,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Hash;
@@ -41,6 +42,16 @@ class UserTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
+                Filter::make('duplicate_name')
+                    ->label('Nama Sama')
+                    ->query(function ($query) {
+                        $query->whereIn('name', function ($subQuery) {
+                            $subQuery->select('name')
+                                ->from('users')
+                                ->groupBy('name')
+                                ->havingRaw('COUNT(*) > 1');
+                        });
+                    }),
                 SelectFilter::make('roles')
                     ->label('Role')
                     ->relationship('roles', 'name')
