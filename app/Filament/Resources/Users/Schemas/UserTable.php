@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use App\Models\ListSiswaUjikom;
+use App\Models\UjiKompetensi;
 use App\Models\User;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -51,6 +53,33 @@ class UserTable
                                 ->from('users')
                                 ->groupBy('name')
                                 ->havingRaw('COUNT(*) > 1');
+                        });
+                    }),
+                SelectFilter::make('uji_kompetensi_id')
+                    ->label('Jadwal Ujikom')
+                    ->options(function () {
+                        return UjiKompetensi::with('instansi')
+                            ->orderByDesc('waktu_uji')
+                            ->get()
+                            ->mapWithKeys(function (UjiKompetensi $uji) {
+                                $instansiName = $uji->instansi->nama_instansi ?? '-';
+
+                                return [$uji->id => "{$uji->skema} - {$instansiName}"];
+                            })
+                            ->all();
+                    })
+                    ->searchable()
+                    ->query(function ($query, array $data) {
+                        $ujiKompetensiId = $data['value'] ?? null;
+
+                        if (!$ujiKompetensiId) {
+                            return $query;
+                        }
+
+                        return $query->whereIn('id', function ($subQuery) use ($ujiKompetensiId) {
+                            $subQuery->select('user_id')
+                                ->from((new ListSiswaUjikom())->getTable())
+                                ->where('uji_kompetensi_id', $ujiKompetensiId);
                         });
                     }),
                 SelectFilter::make('roles')

@@ -6,7 +6,6 @@ use App\Filament\Resources\UjiKompetensis\Schemas\FormPenilaianSiswaByAsesor;
 use App\Filament\Resources\UjiKompetensis\UjiKompetensiResource;
 use App\Jobs\UnduhSekumpulanSertifikatSiswa;
 use App\Models\ListSiswaUjikom;
-use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
@@ -15,8 +14,6 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRelatedRecords;
-use Filament\Tables\Filters\Filter;
-use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use TableNilaiSiswa;
 
@@ -48,57 +45,6 @@ class ManageNilaiSiswa extends ManageRelatedRecords
             ->recordTitleAttribute('siswa_id')
             ->recordAction(null)
             ->columns(TableNilaiSiswa::configure())
-            ->filters([
-                SelectFilter::make('nilai')
-                    ->label('Status Penilaian')
-                    ->options([
-                        'belum_dinilai' => 'Belum Dinilai',
-                        'sudah_dinilai' => 'Sudah Dinilai',
-                    ])
-                    ->query(function ($query, $value) {
-                        if ($value === 'belum_dinilai') {
-                            $query->whereNull('nilai');
-                        } elseif ($value === 'sudah_dinilai') {
-                            $query->whereNotNull('nilai');
-                        }
-                    }),
-                Filter::make('duplicate_name')
-                    ->label('Nama Siswa Sama')
-                    ->query(function ($query) {
-                        $query->whereIn('user_id', function ($subQuery) {
-                            $subQuery->select('users.id')
-                                ->from('users')
-                                ->joinSub(
-
-                                    $this->duplicateNameSubquery(),
-                                    'dup_names',
-                                    function ($join) {
-                                        $join->on('users.name', '=', 'dup_names.name');
-                                    }
-                                );
-                        });
-                    }),
-                Filter::make('duplicate_nisn')
-                    ->label('NISN Sama')
-                    ->query(function ($query) {
-                        $query->whereIn('user_id', function ($subQuery) {
-                            $subQuery->select('detail_users.user_id')
-                                ->from('detail_users')
-                                ->joinSub(
-                                    $this->duplicateNisnSubquery(),
-                                    'dup_nisn',
-                                    function ($join) {
-                                        $join->on('detail_users.nisn', '=', 'dup_nisn.nisn');
-                                    }
-                                );
-                        });
-                    }),
-            ])
-            ->filtersTriggerAction(
-                fn(Action $action) => $action
-                    ->button()
-                    ->label('Filter'),
-            )
             ->toolbarActions([
                 BulkActionGroup::make([
                     BulkAction::make('cetak_sertifikat_bulk')
