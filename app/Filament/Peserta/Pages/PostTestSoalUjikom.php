@@ -10,6 +10,7 @@ use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 
 class PostTestSoalUjikom extends Page implements HasTable
@@ -66,11 +67,18 @@ class PostTestSoalUjikom extends Page implements HasTable
                     ->sortable(),
 
                 TextColumn::make('ujiKompetensi.link_post_test')
-                    ->label('Post Test')
-                    ->formatStateUsing(fn(?string $state) => $state ? 'Buka' : '-')
-                    ->url(fn(?string $state) => $state ?: null)
-                    ->openUrlInNewTab()
-                    ->alignCenter(),
+                    ->label('Link Post Test')
+                    ->formatStateUsing(function (?string $state, ListSiswaUjikom $record): View {
+                        $waktuUji = $record->ujiKompetensi?->waktu_uji;
+                        $targetTimestamp = $waktuUji
+                            ? $waktuUji->copy()->addDay()->timestamp * 1000
+                            : null;
+
+                        return view('components.countdown', [
+                            'targetTimestamp' => $targetTimestamp,
+                            'link' => $state,
+                        ]);
+                    }),
 
                 TextColumn::make('ujiKompetensi.file_soal_uji')
                     ->label('Soal Uji Kompetensi')

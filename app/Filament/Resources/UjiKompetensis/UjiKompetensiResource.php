@@ -4,16 +4,17 @@ namespace App\Filament\Resources\UjiKompetensis;
 
 use App\Filament\Resources\UjiKompetensis\Pages\ManageNilaiSiswa;
 use App\Filament\Resources\UjiKompetensis\Pages\ManageUjiKompetensis;
+use App\Filament\Resources\UjiKompetensis\Schemas\FormPilihAssesor;
 use App\Filament\Resources\UjiKompetensis\Schemas\FormSiswaByKAsesor;
 use App\Filament\Resources\UjiKompetensis\Schemas\ShowUjiKompetensi;
 use App\Filament\Resources\UjiKompetensis\Schemas\TableUjiKompetensi;
 use App\Filament\Resources\UjiKompetensis\Schemas\UjiKompetensiForm;
 use App\Models\ListSiswaUjikom;
 use App\Models\UjiKompetensi;
+use App\Models\User;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
-use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -35,6 +36,11 @@ class UjiKompetensiResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return UjiKompetensiForm::configure($schema);
+    }
+
+    public function view(User $user, ListSiswaUjikom $model): bool
+    {
+        return false;
     }
 
     public static function table(Table $table): Table

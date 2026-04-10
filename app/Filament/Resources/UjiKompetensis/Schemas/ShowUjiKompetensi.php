@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\UjiKompetensis\Schemas;
 
-use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -49,59 +48,68 @@ class ShowUjiKompetensi
                             ->label('File Berita Acara')
                             ->hidden(fn() => auth()->user()->hasRole('peserta'))
                             ->placeholder('Belum ada file berita acara')
-                            ->url(fn(?string $state) => $state ? url($state) : "Belum ada file berita acara"),
+                            ->url(fn(?string $state) => $state ? url($state) : "Belum ada file berita acara")
+                            ->openUrlInNewTab(),
                         TextEntry::make('file_laporan_ujikom')
                             ->label('File Laporan Uji Kompetensi')
                             ->hidden(fn() => auth()->user()->hasRole('peserta'))
                             ->placeholder('Belum ada file laporan Uji Kompetensi')
-                            ->url(fn(?string $state) => $state ? url($state) : "Belum ada file laporan ujikom"),
+                            ->url(fn(?string $state) => $state ? url($state) : "Belum ada file laporan ujikom")
+                            ->openUrlInNewTab(),
                         TextEntry::make('link_post_test')
                             ->label('Link Post Test')
                             ->hidden(fn() => auth()->user()->hasRole('peserta'))
                             ->placeholder('Belum ada link post test')
-                            ->url(fn(?string $state) => $state ? $state : null),
+                            ->url(fn(?string $state) => $state ? $state : null)
+                            ->openUrlInNewTab(),
                         TextEntry::make('link_jawaban_post_test')
                             ->label('Link Jawaban Post Test')
                             ->hidden(fn() => auth()->user()->hasRole('peserta'))
                             ->placeholder('Belum ada link jawaban post test')
-                            ->url(fn(?string $state) => $state ? $state : null),
+                            ->url(fn(?string $state) => $state ? $state : null)
+                            ->openUrlInNewTab(),
                         TextEntry::make('file_soal_uji')
                             ->label('File Soal Uji Kompetensi')
                             ->hidden(fn() => auth()->user()->hasRole('peserta'))
                             ->placeholder('Belum ada file soal uji kompetensi')
-                            ->url(fn(?string $state) => $state ? url($state) : "Belum ada file soal uji kompetensi"),
+                            ->url(fn(?string $state) => $state ? url($state) : "Belum ada file soal uji kompetensi")
+                            ->openUrlInNewTab(),
                     ])->columnSpanFull(),
                 Section::make()
+                    ->label('Daftar Asesor Uji Kompetensi')
+                    ->columns([
+                        'sm' => 1,
+                        'md' => 2,
+                        'lg' => 2,
+                    ])
                     ->schema([
-                        RepeatableEntry::make('asesors')
-                            ->contained(false)
+                        TextEntry::make('asesors.user.name')
                             ->label('Daftar Asesor Uji Kompetensi')
-                            ->schema([
-                                TextEntry::make('user.name')
-                                    ->label('Nama Asesor'),
-                                TextEntry::make('user.email')
-                                    ->label('Email Asesor'),
-                            ])
-                            ->columns([
-                                'sm' => 1,
-                                'md' => 2,
-                                'lg' => 2,
-                            ]),
-                        RepeatableEntry::make('siswas')
-                            ->visible(fn() => auth()->user()->hasRole(['admin', 'super_admin', 'asesor']))
-                            ->contained(false)
+                            ->bulleted()
+                            ->placeholder('Belum ada asesor terkait'),
+                        TextEntry::make('asesors.user.email')
+                            ->label('Email Asesor Uji Kompetensi')
+                            ->bulleted()
+                            ->hidden(fn() => auth()->user()->hasRole('peserta'))
+                            ->placeholder('Belum ada asesor terkait'),
+                    ]),
+                Section::make()
+                    ->label('Daftar Peserta Uji Kompetensi')
+                    ->columns([
+                        'sm' => 1,
+                        'md' => 2,
+                        'lg' => 2,
+                    ])
+                    ->schema([
+                        TextEntry::make('siswas.user.name')
                             ->label('Daftar Peserta Uji Kompetensi')
-                            ->schema([
-                                TextEntry::make('user.name')
-                                    ->label('Nama Siswa'),
-                                TextEntry::make('user.email')
-                                    ->label('Email Siswa'),
-                            ])
-                            ->columns([
-                                'sm' => 1,
-                                'md' => 2,
-                                'lg' => 2,
-                            ]),
+                            ->bulleted()
+                            ->placeholder('Belum ada peserta terkait'),
+                        TextEntry::make('siswas.user.email')
+                            ->label('Email Peserta Uji Kompetensi')
+                            ->bulleted()
+                            ->hidden(fn() => auth()->user()->hasRole('peserta'))
+                            ->placeholder('Belum ada peserta terkait'),
                     ]),
             ]);
     }

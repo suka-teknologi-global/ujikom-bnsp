@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\UjiKompetensis\Pages;
 
 use App\Filament\Resources\UjiKompetensis\Schemas\ShowUjiKompetensi;
+use App\Filament\Resources\UjiKompetensis\Schemas\FormPilihAssesor;
 use App\Filament\Resources\UjiKompetensis\UjiKompetensiResource;
 use App\Models\ListSiswaUjikom;
 use Filament\Actions\Action;
@@ -38,6 +39,14 @@ class IkutiUjiKompetensi extends ViewRecord
     public function ujikompDitutup(): bool
     {
         return $this->record->status_uji === 'ditutup';
+    }
+
+    public function sudahPilihAsesor(): bool
+    {
+        return ListSiswaUjikom::where('uji_kompetensi_id', $this->record->id)
+            ->where('user_id', auth()->id())
+            ->whereNotNull('asesor_id')
+            ->exists();
     }
 
     protected function getHeaderActions(): array
@@ -87,6 +96,43 @@ class IkutiUjiKompetensi extends ViewRecord
                 ->icon('heroicon-o-check-badge')
                 ->disabled()
                 ->visible(fn() => $this->sudahTerdaftar()),
+
+            Action::make('pilih_asesor')
+                ->label('Pilih Asesor')
+                ->color('success')
+                ->icon('heroicon-o-user-circle')
+                ->visible(fn() => $this->sudahTerdaftar() && !$this->sudahPilihAsesor())
+                ->schema(fn(Schema $schema) => FormPilihAssesor::configure($schema, $this->record))
+                ->action(function (array $data): void {
+                    $listSiswa = ListSiswaUjikom::where('uji_kompetensi_id', $this->record->id)
+                        ->where('user_id', auth()->id())
+                        ->first();
+
+                    if (!$listSiswa) {
+                        Notification::make()
+                            ->title('Data siswa tidak ditemukan.')
+                            ->danger()
+                            ->send();
+                        return;
+                    }
+
+                    if ($listSiswa->asesor_id) {
+                        Notification::make()
+                            ->title('Asesor sudah dipilih sebelumnya.')
+                            ->warning()
+                            ->send();
+                        return;
+                    }
+
+                    $listSiswa->update([
+                        'asesor_id' => $data['asesor_id'],
+                    ]);
+
+                    Notification::make()
+                        ->title('Asesor berhasil dipilih.')
+                        ->success()
+                        ->send();
+                }),
 
             Action::make('pendaftaran_ditutup')
                 ->label('Pendaftaran Ditutup')

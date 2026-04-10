@@ -6,6 +6,7 @@ use App\Filament\Resources\UjiKompetensis\Schemas\FormPenilaianSiswaByAsesor;
 use App\Filament\Resources\UjiKompetensis\UjiKompetensiResource;
 use App\Jobs\UnduhSekumpulanSertifikatSiswa;
 use App\Models\ListSiswaUjikom;
+use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
@@ -14,6 +15,8 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRelatedRecords;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use TableNilaiSiswa;
 
@@ -27,6 +30,11 @@ class ManageNilaiSiswa extends ManageRelatedRecords
         'echo-private:admin-channel,SiswaMendaftarUjikom' => 'refreshTable',
     ];
 
+    protected function getHeaderActions(): array
+    {
+        return [];
+    }
+
     public function refreshTable()
     {
         $this->dispatch('refreshTable');
@@ -38,19 +46,59 @@ class ManageNilaiSiswa extends ManageRelatedRecords
             ->inverseRelationship('ujiKompetensi')
             ->heading('Penugasan Siswa per Asesor')
             ->recordTitleAttribute('siswa_id')
+            ->recordAction(null)
             ->columns(TableNilaiSiswa::configure())
-            ->modifyQueryUsing(function ($query) {
-                $user = auth()->user();
+            ->filters([
+                SelectFilter::make('nilai')
+                    ->label('Status Penilaian')
+                    ->options([
+                        'belum_dinilai' => 'Belum Dinilai',
+                        'sudah_dinilai' => 'Sudah Dinilai',
+                    ])
+                    ->query(function ($query, $value) {
+                        if ($value === 'belum_dinilai') {
+                            $query->whereNull('nilai');
+                        } elseif ($value === 'sudah_dinilai') {
+                            $query->whereNotNull('nilai');
+                        }
+                    }),
+                Filter::make('duplicate_name')
+                    ->label('Nama Siswa Sama')
+                    ->query(function ($query) {
+                        $query->whereIn('user_id', function ($subQuery) {
+                            $subQuery->select('users.id')
+                                ->from('users')
+                                ->joinSub(
 
-                // Jika role asesor, hanya tampilkan siswa yang ditugaskan kepadanya
-                if ($user->hasRole('asesor')) {
-                    $query->whereHas('asesors', function ($q) use ($user) {
-                        $q->where('user_id', $user->id);
-                    });
-                }
-
-                return $query;
-            })
+                                    $this->duplicateNameSubquery(),
+                                    'dup_names',
+                                    function ($join) {
+                                        $join->on('users.name', '=', 'dup_names.name');
+                                    }
+                                );
+                        });
+                    }),
+                Filter::make('duplicate_nisn')
+                    ->label('NISN Sama')
+                    ->query(function ($query) {
+                        $query->whereIn('user_id', function ($subQuery) {
+                            $subQuery->select('detail_users.user_id')
+                                ->from('detail_users')
+                                ->joinSub(
+                                    $this->duplicateNisnSubquery(),
+                                    'dup_nisn',
+                                    function ($join) {
+                                        $join->on('detail_users.nisn', '=', 'dup_nisn.nisn');
+                                    }
+                                );
+                        });
+                    }),
+            ])
+            ->filtersTriggerAction(
+                fn(Action $action) => $action
+                    ->button()
+                    ->label('Filter'),
+            )
             ->toolbarActions([
                 BulkActionGroup::make([
                     BulkAction::make('cetak_sertifikat_bulk')
@@ -192,6 +240,23 @@ class ManageNilaiSiswa extends ManageRelatedRecords
     {
         $user = auth()->user();
         return $record->asesors->user_id !== $user->id;
+    }
+
+    private function duplicateNameSubquery()
+    {
+        return \Illuminate\Support\Facades\DB::table('users')
+            ->select('name')
+            ->groupBy('name')
+            ->havingRaw('COUNT(*) > 1');
+    }
+
+    private function duplicateNisnSubquery()
+    {
+        return \Illuminate\Support\Facades\DB::table('detail_users')
+            ->select('nisn')
+            ->whereNotNull('nisn')
+            ->groupBy('nisn')
+            ->havingRaw('COUNT(*) > 1');
     }
 
     private function bulkGenerateCertifikat($records): void

@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Filament\Pages\EditProfile\Schema\EditProfileForm;
 use App\Models\User;
+use Filament\Actions\Action;
 use Filament\Auth\Pages\EditProfile as BaseEditProfile;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Schema;
@@ -37,7 +38,15 @@ class EditProfile extends BaseEditProfile
             'file_tanda_tangan'   => $detail?->file_tanda_tangan,
         ]);
     }
-
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('back')
+                ->label('Kembali')
+                ->url(url()->previous())
+                ->color('gray'),
+        ];
+    }
     public function form(Schema $schema): Schema
     {
         return EditProfileForm::configure($schema);

@@ -51,20 +51,6 @@ class EditProfileForm
         return Section::make('Ubah Password')
             ->description('Biarkan kosong jika tidak ingin mengubah password.')
             ->schema([
-                TextInput::make('current_password')
-                    ->label('Password Saat Ini')
-                    ->password()
-                    ->revealable()
-                    ->requiredWith('password')
-                    ->rules([
-                        function () {
-                            return function (string $attribute, mixed $value, \Closure $fail): void {
-                                if (!empty($value) && !Hash::check($value, Auth::user()->password)) {
-                                    $fail('Password saat ini tidak cocok.');
-                                }
-                            };
-                        },
-                    ]),
                 TextInput::make('password')
                     ->label('Password Baru')
                     ->password()
@@ -86,11 +72,22 @@ class EditProfileForm
                 TextInput::make('nisn')
                     ->label('NISN')
                     ->maxLength(20)
+                    ->rules([
+                        fn() => Rule::unique('detail_users', 'nisn')->ignore(Auth::id(), 'user_id'),
+                    ])
+                    ->regex('/^\d+$/')
+                    ->validationMessages([
+                        'unique' => 'NISN sudah digunakan.',
+                    ])
                     ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 TextInput::make('no_hp')
                     ->label('No. HP / WhatsApp')
                     ->tel()
                     ->maxLength(20)
+                    ->regex('/^08[1-9][0-9]{6,9}$/')
+                    ->validationMessages([
+                        'regex' => 'No HP harus dimulai dengan 08 dan diikuti oleh 8-12 digit angka.',
+                    ])
                     ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 TextInput::make('tempat_lahir')
                     ->label('Tempat Lahir')
@@ -104,8 +101,8 @@ class EditProfileForm
                 Select::make('jenis_kelamin')
                     ->label('Jenis Kelamin')
                     ->options([
-                        'laki-laki' => 'Laki-laki',
-                        'perempuan' => 'Perempuan',
+                        'Laki-laki' => 'Laki-laki',
+                        'Perempuan' => 'Perempuan',
                     ])
                     ->hidden(fn(User $user) => $user->hasRole(['asesor', 'admin', 'super_admin'])),
                 Select::make('agama')
