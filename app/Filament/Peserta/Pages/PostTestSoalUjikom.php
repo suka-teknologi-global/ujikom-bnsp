@@ -68,17 +68,10 @@ class PostTestSoalUjikom extends Page implements HasTable
 
                 TextColumn::make('ujiKompetensi.link_post_test')
                     ->label('Link Post Test')
-                    ->formatStateUsing(function (?string $state, ListSiswaUjikom $record): View {
-                        $waktuUji = $record->ujiKompetensi?->waktu_uji;
-                        $targetTimestamp = $waktuUji
-                            ? $waktuUji->copy()->addDay()->timestamp * 1000
-                            : null;
-
-                        return view('components.countdown', [
-                            'targetTimestamp' => $targetTimestamp,
-                            'link' => $state,
-                        ]);
-                    }),
+                    ->formatStateUsing(fn(?string $state) => $state ? 'Ikuti Post Test' : '-')
+                    ->url(fn(?string $state) => $state ? $state : null)
+                    ->openUrlInNewTab()
+                    ->alignCenter(),
 
                 TextColumn::make('ujiKompetensi.file_soal_uji')
                     ->label('Soal Uji Kompetensi')
