@@ -88,9 +88,10 @@ class GenerateDaftarHadirSiswa implements ShouldQueue
             $pdf->save($directoryPath . '/' . $fileName);
 
             $relativePath = 'storage/daftar-hadir/' . $record->kode_uji . '/' . $fileName;
+            $tagAnchor = '<a href="' . url($relativePath) . '" target="_blank">Lihat Daftar Hadir</a>';
             Notification::make()
                 ->title('Daftar hadir berhasil dihasilkan')
-                ->body('Daftar hadir untuk ' . $record->kode_uji . ' berhasil dibuat. File: ' . url($relativePath))
+                ->body('Daftar hadir untuk ' . $record->kode_uji . ' berhasil dibuat. File: ' . $tagAnchor)
                 ->success()
                 ->sendToDatabase($this->user, true);
         } catch (\Throwable $e) {

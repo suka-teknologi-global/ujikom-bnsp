@@ -105,6 +105,7 @@
 
         .signature-section {
             margin-top: 24px;
+            text-align: right;
         }
 
         .signature-label {
@@ -117,12 +118,13 @@
         }
 
         .signature-table {
-            width: 100%;
+            width: 34%;
             border-collapse: collapse;
+            margin-left: auto;
         }
 
         .signature-box {
-            width: 33.33%;
+            width: 100%;
             text-align: center;
             padding: 8px 6px 0;
             height: 120px;
@@ -131,7 +133,7 @@
 
         .signature-line {
             border-bottom: 1px solid #111;
-            margin: 46px 24px 8px;
+            margin: 46px 0px 0px 0px;
         }
 
         .signature-name {
@@ -197,36 +199,17 @@
         </table>
 
         <div class="signature-section">
-            <p class="signature-label">Mengetahui,</p>
-            <p class="signature-title">Asesor (Tanda Tangan Basah)</p>
+            <!-- Tambahkan line di sebelah mengetahui -->
+            <p class="signature-title">Mengetahui,________________________</p>
+            <p class="signature-title">Asesor</p>
 
             <table class="signature-table">
-                @php($asesorChunks = $record->asesors->chunk(3))
-                @if ($asesorChunks->isEmpty())
                 <tr>
                     <td class="signature-box">
                         <div class="signature-line"></div>
                         <div class="signature-name">-</div>
                     </td>
                 </tr>
-                @else
-                @foreach ($asesorChunks as $chunk)
-                <tr>
-                    @foreach ($chunk as $asesor)
-                    <td class="signature-box">
-                        <div class="signature-line"></div>
-                        <div class="signature-name">{{ $asesor->user?->name ?? '-' }}</div>
-                    </td>
-                    @endforeach
-                    @for ($i = $chunk->count(); $i < 3; $i++)
-                        <td class="signature-box">
-                        <div class="signature-line"></div>
-                        <div class="signature-name">&nbsp;</div>
-                        </td>
-                        @endfor
-                </tr>
-                @endforeach
-                @endif
             </table>
         </div>
     </div>
