@@ -65,10 +65,12 @@ class ListSiswaUjikom extends Model
             : 0;
 
         $newNumber = str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
-
+        $kodeUjiKom = $lastRecord && $lastRecord->ujiKompetensi
+            ? $lastRecord->ujiKompetensi->kode_uji
+            : 'UJIKOM';
         $monthInRoman = (new self())->monthInRoman[$month] ?? 'XX';
 
-        return "{$newNumber}/B-1/PT.STG/{$monthInRoman}/{$year}";
+        return "{$newNumber}/{$kodeUjiKom}/B-1/PT.STG/{$monthInRoman}/{$year}";
     }
 
     public function user()
