@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-      - name: Deploy to AWS
+      - name: Deploy to Hostinger
         uses: appleboy/ssh-action@v0.1.5
         with:
           key: ${{ secrets.KEY }}
@@ -20,6 +20,4 @@ jobs:
           username: ${{ secrets.USER }}
           port: ${{ secrets.PORT }}
           script: |
-            sudo bash -c '
-              cd /domains/pt-stg.com/public_html/sertifikasi-ukk/ujikom-bnsp/
-            '
+            bash -c 'domains/pt-stg.com/public_html/sertifikasi-ukk/ujikom-bnsp/'
