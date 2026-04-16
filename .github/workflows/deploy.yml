@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Debug SSH
+        run: |
+          echo "Testing connection..."
+          nc -zv ${{ secrets.HOSTNAME_HOSTINGER }} ${{ secrets.PORT }}
       - name: Checkout Repository
         uses: actions/checkout@v4
       - name: Deploy to Hostinger
