@@ -20,4 +20,6 @@ jobs:
           username: ${{ secrets.USER }}
           port: ${{ secrets.PORT }}
           script: |
-            bash -c 'domains/pt-stg.com/public_html/sertifikasi-ukk/ujikom-bnsp/'
+            cd /domains/pt-stg.com/public_html/sertifikasi-ukk/ujikom-bnsp/
+            git pull origin main
+            php artisan optimize:clear
