@@ -58,6 +58,7 @@ class ListSiswaUjikom extends Model
 
         $lastRecord = self::whereNotNull('nomor_sertifikat')
             ->whereYear('created_at', $year)
+            ->lockForUpdate()
             ->latest()
             ->first();
         $lastNumber = $lastRecord
