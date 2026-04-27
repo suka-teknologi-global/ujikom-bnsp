@@ -259,7 +259,7 @@
 
             {{-- Nomor Sertifikat --}}
             <p class="nomor-sertifikat">
-                Nomor: {{ $record->nomor_sertifikat ?? '-' }}
+                No: {{ $record->nomor_sertifikat ?? '-' }}
             </p>
 
             {{-- Intro --}}

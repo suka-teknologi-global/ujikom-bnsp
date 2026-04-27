@@ -71,7 +71,8 @@ class ListSiswaUjikom extends Model
             : 'UJIKOM';
         $monthInRoman = (new self())->monthInRoman[$month] ?? 'XX';
 
-        return "{$newNumber}/{$kodeUjiKom}/B-1/PT.STG/{$monthInRoman}/{$year}";
+        // return "{$newNumber}/{$kodeUjiKom}/B-1/PT.STG/{$monthInRoman}/{$year}";
+        return "{$newNumber}/B-1/PT.STG/{$monthInRoman}/{$year}";
     }
 
     public function user()
