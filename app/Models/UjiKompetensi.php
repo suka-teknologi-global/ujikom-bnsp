@@ -51,4 +51,9 @@ class UjiKompetensi extends Model
     {
         return $this->belongsTo(Instansi::class);
     }
+
+    public function getTotalSiswaAttribute()
+    {
+        return $this->siswas()->count();
+    }
 }

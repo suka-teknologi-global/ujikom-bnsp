@@ -69,7 +69,6 @@ class PendaftaranRequest extends FormRequest
             'golongan_darah.string' => 'Golongan darah harus berupa string.',
             'uji_kompetensi_id.required' => 'Uji kompetensi harus dipilih.',
             'uji_kompetensi_id.exists' => 'Uji kompetensi tidak valid.',
-
         ];
     }
 }

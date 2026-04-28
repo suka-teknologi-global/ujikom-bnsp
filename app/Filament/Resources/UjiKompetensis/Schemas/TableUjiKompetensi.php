@@ -15,6 +15,9 @@ class TableUjiKompetensi
             TextColumn::make('instansi.nama_instansi')
                 ->label('Instansi Peserta')
                 ->sortable(),
+            TextColumn::make('total_siswa')
+                ->label('Total Siswa')
+                ->getStateUsing(fn($record) => $record->total_siswa),
             TextColumn::make('skema')
                 ->searchable()
                 ->sortable(),

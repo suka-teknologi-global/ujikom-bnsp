@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\CounterNomorSertifPerInstansi;
 use App\Models\ListSiswaUjikom;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Endroid\QrCode\Builder\Builder;
@@ -151,7 +152,14 @@ class GenerateCertificateJob implements ShouldQueue
             }
 
             DB::beginTransaction();
-            $record->nomor_sertifikat = ListSiswaUjikom::generateNomorSertifikat();
+            $instansiId = $record->ujiKompetensi?->instansi_id;
+
+            if (!$instansiId) {
+                throw new \RuntimeException('Instansi untuk siswa ini tidak ditemukan.');
+            }
+
+            $nextNumber = CounterNomorSertifPerInstansi::reserveNextNumber($instansiId);
+            $record->nomor_sertifikat = ListSiswaUjikom::formatNomorSertifikat($nextNumber);
             $record->save();
             DB::commit();
         } catch (\Exception $e) {

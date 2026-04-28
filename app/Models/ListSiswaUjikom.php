@@ -65,13 +65,18 @@ class ListSiswaUjikom extends Model
             ? (int) substr($lastRecord->nomor_sertifikat, 0, 3)
             : 0;
 
-        $newNumber = str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
-        $kodeUjiKom = $lastRecord && $lastRecord->ujiKompetensi
-            ? $lastRecord->ujiKompetensi->kode_uji
-            : 'UJIKOM';
+        $newNumber = $lastNumber + 1;
+
+        return self::formatNomorSertifikat($newNumber, (int) $month, (int) $year);
+    }
+
+    public static function formatNomorSertifikat(int $number, ?int $month = null, ?int $year = null): string
+    {
+        $month = $month ?? (int) date('n');
+        $year = $year ?? (int) date('Y');
+        $newNumber = str_pad($number, 3, '0', STR_PAD_LEFT);
         $monthInRoman = (new self())->monthInRoman[$month] ?? 'XX';
 
-        // return "{$newNumber}/{$kodeUjiKom}/B-1/PT.STG/{$monthInRoman}/{$year}";
         return "{$newNumber}/B-1/PT.STG/{$monthInRoman}/{$year}";
     }
 

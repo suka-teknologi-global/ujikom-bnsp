@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Events\SiswaMendaftarUjikom;
 use App\Http\Requests\PendaftaranRequest;
-use App\Jobs\TestJob;
 use App\Models\DetailUser;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -15,10 +14,8 @@ class Pendaftaran extends Controller
 {
     public function index()
     {
-        $ujiKompetensis = \App\Models\UjiKompetensi::with('program')->get();
+        $ujiKompetensis = \App\Models\UjiKompetensi::with('program')->where('status_uji', 'dibuka')->orWhere('status_uji', 'berjalan')->get();
         $instansis = \App\Models\Instansi::all();
-        // Run TestJob
-        TestJob::dispatch();
         return view('pendaftaran.index', compact('ujiKompetensis', 'instansis'));
     }
     public function store(PendaftaranRequest $request)
@@ -67,14 +64,15 @@ class Pendaftaran extends Controller
         }
     }
 
-    private function daftarUjikompetensi($userId, $ujiKompetensiId)
+    private function daftarUjikompetensi(int $userId, int $ujiKompetensiId)
     {
         try {
-            $data = \App\Models\ListSiswaUjikom::create([
-                'user_id' => $userId,
-                'uji_kompetensi_id' => $ujiKompetensiId,
-            ]);
-            event(new SiswaMendaftarUjikom($data->toArray()));
+            event(
+                new SiswaMendaftarUjikom(
+                    userId: $userId,
+                    ujiKompetensiId: $ujiKompetensiId,
+                )
+            );
         } catch (\Exception $e) {
             throw new \Exception('Gagal mendaftarkan ujikompetensi: ' . $e->getMessage());
         }
