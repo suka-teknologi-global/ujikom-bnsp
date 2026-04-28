@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 /** @property-read \App\Models\UjiKompetensi $ujiKompetensi */
 class ListSiswaUjikom extends Model
@@ -56,22 +57,15 @@ class ListSiswaUjikom extends Model
         $month = date('n');
         $year = date('Y');
 
-        $lastRecord = self::whereNotNull('nomor_sertifikat')
+        $lastNumber = self::whereNotNull('nomor_sertifikat')
             ->whereYear('created_at', $year)
             ->lockForUpdate()
-            ->latest()
-            ->first();
-        $lastNumber = $lastRecord
-            ? (int) substr($lastRecord->nomor_sertifikat, 0, 3)
-            : 0;
+            ->select(DB::raw("MAX(CAST(SUBSTRING(nomor_sertifikat, 1, 3) AS UNSIGNED)) as max_number"))
+            ->value('max_number');
 
-        $newNumber = str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
-        $kodeUjiKom = $lastRecord && $lastRecord->ujiKompetensi
-            ? $lastRecord->ujiKompetensi->kode_uji
-            : 'UJIKOM';
+        $newNumber = str_pad((int) $lastNumber + 1, 3, '0', STR_PAD_LEFT);
         $monthInRoman = (new self())->monthInRoman[$month] ?? 'XX';
 
-        // return "{$newNumber}/{$kodeUjiKom}/B-1/PT.STG/{$monthInRoman}/{$year}";
         return "{$newNumber}/B-1/PT.STG/{$monthInRoman}/{$year}";
     }
 
