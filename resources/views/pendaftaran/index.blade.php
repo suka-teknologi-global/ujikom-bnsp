@@ -241,7 +241,7 @@
                             <div>
                                 <label for="nisn" class="block text-sm font-medium text-gray-700 mb-2">NISN <span class="text-red-500">*</span></label>
                                 <input
-                                    type="text"
+                                    type="number"
                                     name="nisn"
                                     id="nisn"
                                     value="{{ old('nisn') }}"

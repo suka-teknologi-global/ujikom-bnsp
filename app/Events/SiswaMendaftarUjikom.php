@@ -12,10 +12,10 @@ class SiswaMendaftarUjikom implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public $data;
-    public function __construct($data)
+    public function __construct(public int $userId, public int $ujiKompetensiId)
     {
-        $this->data = $data;
+        $this->ujiKompetensiId = $ujiKompetensiId;
+        $this->userId = $userId;
     }
 
     /**

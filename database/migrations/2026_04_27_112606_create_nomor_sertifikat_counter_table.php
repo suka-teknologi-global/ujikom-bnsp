@@ -9,7 +9,7 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-   public function up(): void
+    public function up(): void
     {
         Schema::create('nomor_sertifikat_counter', function (Blueprint $table) {
             $table->id(); // BIGINT AUTO INCREMENT

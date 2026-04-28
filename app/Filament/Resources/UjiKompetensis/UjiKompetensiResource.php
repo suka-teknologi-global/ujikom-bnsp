@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\UjiKompetensis;
 
 use App\Filament\Resources\UjiKompetensis\Pages\ManageNilaiSiswa;
+use App\Filament\Resources\UjiKompetensis\Pages\ManageSiswaInstansi;
 use App\Filament\Resources\UjiKompetensis\Pages\ManageUjiKompetensis;
 use App\Filament\Resources\UjiKompetensis\Schemas\FormPilihAssesor;
 use App\Filament\Resources\UjiKompetensis\Schemas\FormSiswaByKAsesor;

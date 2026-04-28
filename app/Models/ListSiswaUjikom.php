@@ -63,12 +63,9 @@ class ListSiswaUjikom extends Model
             ->first();
         $lastNumber = $lastRecord
             ? (int) substr($lastRecord->nomor_sertifikat, 0, 3)
-            : 0;
+            : 110;
 
         $newNumber = str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
-        $kodeUjiKom = $lastRecord && $lastRecord->ujiKompetensi
-            ? $lastRecord->ujiKompetensi->kode_uji
-            : 'UJIKOM';
         $monthInRoman = (new self())->monthInRoman[$month] ?? 'XX';
 
         // return "{$newNumber}/{$kodeUjiKom}/B-1/PT.STG/{$monthInRoman}/{$year}";

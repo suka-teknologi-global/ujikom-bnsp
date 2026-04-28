@@ -173,7 +173,7 @@ class ManageNilaiSiswa extends ManageRelatedRecords
         return false;
     }
 
-    private function hiddenWhereIsLoggedIsAssesor(ListSiswaUjikom $record): bool
+    private function hiddenWhereIsLoggedIsAssesor(): bool
     {
         $user = auth()->user();
         if ($user->hasRole('asesor')) {
@@ -182,33 +182,16 @@ class ManageNilaiSiswa extends ManageRelatedRecords
         return false;
     }
 
-    private function isLoggedAsesorAsigment(ListSiswaUjikom $record): bool
-    {
-        $user = auth()->user();
-        return $record->asesors->user_id !== $user->id;
-    }
-
-    private function duplicateNameSubquery()
-    {
-        return \Illuminate\Support\Facades\DB::table('users')
-            ->select('name')
-            ->groupBy('name')
-            ->havingRaw('COUNT(*) > 1');
-    }
-
-    private function duplicateNisnSubquery()
-    {
-        return \Illuminate\Support\Facades\DB::table('detail_users')
-            ->select('nisn')
-            ->whereNotNull('nisn')
-            ->groupBy('nisn')
-            ->havingRaw('COUNT(*) > 1');
-    }
-
-    private function bulkGenerateCertifikat($records): void
+    private function bulkGenerateCertifikat(ListSiswaUjikom $records): void
     {
         $recordIds = $records->pluck('id')->toArray();
         $url = route('cetak.sertifikat.bulk.get') . '?ids=' . implode(',', $recordIds);
         redirect()->to($url);
+    }
+
+    private function isLoggedAsesorAsigment(ListSiswaUjikom $record): bool
+    {
+        $user = auth()->user();
+        return $record->asesors->user_id !== $user->id;
     }
 }

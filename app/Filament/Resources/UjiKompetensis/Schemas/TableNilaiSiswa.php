@@ -7,6 +7,9 @@ class TableNilaiSiswa
     public static function configure(): array
     {
         return [
+            TextColumn::make("nomor_sertifikat")
+                ->label('Nomor Sertifikat')
+                ->searchable(),
             TextColumn::make('user.name')
                 ->label('Siswa')
                 ->searchable(),

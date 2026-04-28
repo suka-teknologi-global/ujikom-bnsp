@@ -60,6 +60,7 @@ class InstansiResource extends Resource
     {
         return [
             'index' => ManageInstansis::route('/'),
+            'list-siswa' => Pages\ManageSiswa::route('/{record}/siswa'),
         ];
     }
 }

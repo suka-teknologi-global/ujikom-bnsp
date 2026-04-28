@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Events\SiswaMendaftarUjikom;
 use App\Http\Requests\PendaftaranRequest;
-use App\Jobs\TestJob;
 use App\Models\DetailUser;
+use App\Models\UjiKompetensi;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -15,10 +15,8 @@ class Pendaftaran extends Controller
 {
     public function index()
     {
-        $ujiKompetensis = \App\Models\UjiKompetensi::with('program')->get();
+        $ujiKompetensis = \App\Models\UjiKompetensi::with('program')->where('status_uji', '!=', 'ditutup')->get();
         $instansis = \App\Models\Instansi::all();
-        // Run TestJob
-        TestJob::dispatch();
         return view('pendaftaran.index', compact('ujiKompetensis', 'instansis'));
     }
     public function store(PendaftaranRequest $request)
@@ -28,7 +26,6 @@ class Pendaftaran extends Controller
             DB::beginTransaction();
 
             $validated = $request->validated();
-
             $user = User::create([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
@@ -37,7 +34,7 @@ class Pendaftaran extends Controller
             ]);
 
             $this->createDetailUser($user->id, $validated);
-            $this->daftarUjikompetensi($user->id, $validated['uji_kompetensi_id']);
+            $this->daftarUjikompetensi($user->id, intval($validated['uji_kompetensi_id']));
             $user->assignRole(Role::findByName('peserta', 'web'));
             DB::commit();
 
@@ -61,20 +58,17 @@ class Pendaftaran extends Controller
                 'no_hp' => $validated['no_hp'] ?? null,
                 'jenis_kelamin' => $validated['jenis_kelamin'] ?? null,
                 'golongan_darah' => $validated['golongan_darah'] ?? null,
+                'instansi_id' => UjiKompetensi::find($validated['uji_kompetensi_id'])->instansi_id ?? null,
             ]);
         } catch (\Exception $e) {
             throw new \Exception('Gagal membuat detail user: ' . $e->getMessage());
         }
     }
 
-    private function daftarUjikompetensi($userId, $ujiKompetensiId)
+    private function daftarUjikompetensi(int $userId, int $ujiKompetensiId)
     {
         try {
-            $data = \App\Models\ListSiswaUjikom::create([
-                'user_id' => $userId,
-                'uji_kompetensi_id' => $ujiKompetensiId,
-            ]);
-            event(new SiswaMendaftarUjikom($data->toArray()));
+            event(new SiswaMendaftarUjikom($userId, $ujiKompetensiId));
         } catch (\Exception $e) {
             throw new \Exception('Gagal mendaftarkan ujikompetensi: ' . $e->getMessage());
         }

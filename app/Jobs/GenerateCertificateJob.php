@@ -48,10 +48,19 @@ class GenerateCertificateJob implements ShouldQueue
                     ->sendToDatabase($this->user, true);
                 return;
             }
-            if ($record->nilai < 61) {
+
+            if (!$this->cekIsAllSiswaWithSameInstansiHasNomorSertifikat($record)) {
+                return;
+            }
+
+            if (!$this->cekIsAllSiswaInDifferentInstansiHasNomorSertifikat($record)) {
+                return;
+            }
+
+            if ($record->nomor_sertifikat == null) {
                 Notification::make()
                     ->title('Gagal menghasilkan sertifikat')
-                    ->body('Nilai siswa tidak memenuhi syarat untuk mendapatkan sertifikat.')
+                    ->body('Nomor sertifikat belum dihasilkan. Pastikan nomor sertifikat sudah dibuat sebelum menghasilkan sertifikat.')
                     ->danger()
                     ->sendToDatabase($this->user, true);
                 return;
@@ -67,8 +76,6 @@ class GenerateCertificateJob implements ShouldQueue
             }
 
             $record->load(['asesors.user', 'ujiKompetensi.program', 'user.detailUser.instansi']);
-
-            $this->updateNomorSertifikat($record);
 
             $namaUjikom = $record->ujiKompetensi ? $record->ujiKompetensi->kode_uji : 'ujikom';
             $fileName = 'sertifikat_' . $record->user->name . '_' . time() . '.pdf';
@@ -118,7 +125,7 @@ class GenerateCertificateJob implements ShouldQueue
         }
     }
 
-    private function generateQrCode(ListSiswaUjikom $record, string $pdfPath): string
+    private function generateQrCode(string $pdfPath): string
     {
         $url = $pdfPath;
         // log::info('Generating QR code for URL: ' . $url);
@@ -141,24 +148,6 @@ class GenerateCertificateJob implements ShouldQueue
         $result = $builder->build();
 
         return $result->getString();
-    }
-
-    private function updateNomorSertifikat(ListSiswaUjikom $record): void
-    {
-        try {
-            if ($record->nomor_sertifikat) {
-                return;
-            }
-
-            DB::beginTransaction();
-            $record->nomor_sertifikat = ListSiswaUjikom::generateNomorSertifikat();
-            $record->save();
-            DB::commit();
-        } catch (\Exception $e) {
-            DB::rollBack();
-            Log::error('Error updating nomor sertifikat: ' . $e->getMessage());
-            throw $e;
-        }
     }
 
     private function updateLinkSertifikat(ListSiswaUjikom $record, string $link): void
@@ -201,5 +190,40 @@ class GenerateCertificateJob implements ShouldQueue
         }
 
         return null;
+    }
+
+    private function cekIsAllSiswaWithSameInstansiHasNomorSertifikat(ListSiswaUjikom $record): bool
+    {
+        $sameInstansiCount = ListSiswaUjikom::whereHas('user.detailUser', function ($query) use ($record) {
+            $query->where('instansi_id', $record->user->detailUser->instansi_id);
+        })->whereNull('nomor_sertifikat')->count();
+
+        if ($sameInstansiCount > 0) {
+            Notification::make()
+                ->title('Gagal menghasilkan sertifikat')
+                ->body("Terdapat {$sameInstansiCount} siswa dari instansi yang sama yang belum memiliki nomor sertifikat. Pastikan semua siswa dari instansi yang sama sudah memiliki nomor sertifikat sebelum menghasilkan sertifikat.")
+                ->danger()
+                ->sendToDatabase($this->user, true);
+            return false;
+        }
+        return true;
+    }
+
+    private function cekIsAllSiswaInDifferentInstansiHasNomorSertifikat(ListSiswaUjikom $record): bool
+    {
+        $differentInstansiCount = ListSiswaUjikom::whereHas('user.detailUser', function ($query) use ($record) {
+            $query->where('instansi_id', '!=', $record->user->detailUser->instansi_id);
+        })->whereNull('nomor_sertifikat')->count();
+
+        if ($differentInstansiCount > 0) {
+            Notification::make()
+                ->title('Gagal menghasilkan sertifikat')
+                ->body("Terdapat {$differentInstansiCount} siswa dari instansi lain yang belum memiliki nomor sertifikat. Pastikan semua siswa dari instansi lain sudah memiliki nomor sertifikat sebelum menghasilkan sertifikat.")
+                ->danger()
+                ->sendToDatabase($this->user, true);
+            return false;
+        }
+
+        return true;
     }
 }
