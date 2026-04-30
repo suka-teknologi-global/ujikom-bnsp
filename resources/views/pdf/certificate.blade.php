@@ -182,6 +182,18 @@
             padding-right: 8mm;
         }
 
+        .ttd-signature-cell {
+            min-height: 20mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ttd-right-col .ttd-signature-cell {
+            align-items: flex-end;
+        }
+
         .ttd-label {
             font-size: 16px;
             color: #000000;
@@ -222,17 +234,33 @@
             height: 22mm;
         }
 
+        .signature-block {
+            width: 45mm;
+            height: 5mm;
+            position: relative;
+            margin: 0 auto;
+        }
+
         .signature-image {
-            display: block;
-            margin: 0 0 2mm auto;
-            width: 38mm;
-            height: 14mm;
+            position: absolute;
+            inset: 0;
+            width: 45mm;
+            max-height: 28mm;
+            height: auto;
             object-fit: contain;
+            image-rendering: auto;
+            top: -18mm;
         }
 
         .signature-space {
-            height: 14mm;
-            margin: 0 0 2mm auto;
+            width: 45mm;
+            height: 28mm;
+            margin: 0 auto;
+        }
+
+        .qr-center-cell {
+            text-align: center;
+            padding-top: 2mm;
         }
 
         .qr-center-cell {
@@ -312,22 +340,35 @@
             <table class="ttd-table">
                 <tr>
                     <td>
-                        <p class="ttd-label">Atas nama {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
-                        <p class="ttd-label-i">On behalf of
-                            {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
+                        <div class="ttd-signature-cell">
+                            <div>
+                                <p class="ttd-label">Atas nama
+                                    {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
+                                <p class="ttd-label-i">On behalf of
+                                    {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
+                            </div>
+                            <div class="signature-block"></div>
+                        </div>
                         <p class="ttd-name">{{ $record->ujiKompetensi->instansi->pimpinan ?? '-' }}</p>
                         <p class="ttd-role">Kepala Sekolah / Pimpinan Instansi</p>
                         <p class="ttd-role-i">Head of School / Institution Leader</p>
                     </td>
 
                     <td class="ttd-right-col">
-                        <p class="ttd-label">PT Suka Teknologi Global</p>
-                        <p class="ttd-label-i" style="margin-bottom: 2mm;">&nbsp;</p>
-                        @if ($tandaTanganAssesor)
-                            <img src="{{ $tandaTanganAssesor }}" class="signature-image" alt="Tanda Tangan Assesor">
-                        @else
-                            <div class="signature-space"></div>
-                        @endif
+                        <div class="ttd-signature-cell">
+                            <div>
+                                <p class="ttd-label">PT Suka Teknologi Global</p>
+                                <p class="ttd-label-i">&nbsp;</p>
+                            </div>
+                            <div class="signature-block">
+                                @if ($tandaTanganAssesor)
+                                    <img src="{{ $tandaTanganAssesor }}" class="signature-image"
+                                        alt="Tanda Tangan Assesor">
+                                @else
+                                    <div class="signature-space"></div>
+                                @endif
+                            </div>
+                        </div>
                         <p class="ttd-name">{{ $record->asesors->user->name }}</p>
                         <p class="ttd-role">Penguji Eksternal</p>
                         <p class="ttd-role-i">External Assessor</p>
