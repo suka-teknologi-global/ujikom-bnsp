@@ -46,6 +46,11 @@ class ManageNilaiSiswa extends ManageRelatedRecords
             ->recordAction(null)
             ->columns(TableNilaiSiswa::configure())
             ->toolbarActions([
+                Action::make('export_excel')
+                    ->label('Export Excel')
+                    ->icon('heroicon-o-document-arrow-down')
+                    ->url(fn() => route('nilai-siswa.export', ['record' => $this->record->id]))
+                    ->openUrlInNewTab(),
                 BulkActionGroup::make([
                     BulkAction::make('cetak_sertifikat_bulk')
                         ->label('Cetak Sertifikat')
