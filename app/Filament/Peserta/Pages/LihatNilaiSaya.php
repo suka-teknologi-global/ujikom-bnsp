@@ -91,8 +91,8 @@ class LihatNilaiSaya extends Page implements HasTable
                     }),
                 TextColumn::make('link_sertifikat')
                     ->label('Sertifikat')
-                    ->formatStateUsing(fn(?string $state) => $state ? 'Unduh' : '-')
-                    ->url(fn($record) => $record->link_sertifikat ? asset('storage/' . $record->link_sertifikat) : null)
+                    ->formatStateUsing(fn(?string $state, $record) => $record->nilai !== null && $record->nilai >= 61 ? 'Cetak Sertifikat' : '-')
+                    ->url(fn($record) => $record->nilai !== null && $record->nilai >= 61 ? route('cetak.sertifikat', ['record' => $record->id]) : null)
                     ->openUrlInNewTab()
                     ->alignCenter(),
             ])

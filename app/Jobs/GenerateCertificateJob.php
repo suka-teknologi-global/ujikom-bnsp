@@ -3,12 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\ListSiswaUjikom;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Endroid\QrCode\Builder\Builder;
-use Endroid\QrCode\Encoding\Encoding;
-use Endroid\QrCode\ErrorCorrectionLevel;
-use Endroid\QrCode\RoundBlockSizeMode;
-use Endroid\QrCode\Writer\PngWriter;
+use App\Services\CertificatePdfService;
 use Filament\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -66,45 +61,19 @@ class GenerateCertificateJob implements ShouldQueue
                 return;
             }
 
-            $record->load(['asesors.user', 'ujiKompetensi.program', 'user.detailUser.instansi']);
-
-            $this->updateNomorSertifikat($record);
-
-            $namaUjikom = $record->ujiKompetensi ? $record->ujiKompetensi->kode_uji : 'ujikom';
-            $fileName = 'sertifikat_' . $record->user->name . '_' . time() . '.pdf';
-            $pdfPath = url('storage/sertifikat/' . $namaUjikom . '/' . $fileName);
-            $qrCode = $this->generateQrCode($record, $pdfPath);
-            $tandaTanganAssesor = $this->prepareAssesorSignatureDataUri(
-                $record->asesors->user->detailUser->file_tanda_tangan ?? null
-            );
-            $pdf = Pdf::loadView('pdf.certificate', ['record' => $record, 'qrCode' => $qrCode, 'tandaTanganAssesor' => $tandaTanganAssesor]);
-            $pdf->setPaper('A4', 'portrait');
-            $pdf->setOption([
-                'isHtml5ParserEnabled' => true,
-                'isRemoteEnabled' => true,
-                'isFontSubsettingEnabled' => true,
-                'defaultFont' => 'times new roman',
-                'dpi' => 150,
-            ]);
-
-            $pdfPath = storage_path('app/public/sertifikat/' . $namaUjikom);
-            if (!file_exists($pdfPath)) {
-                mkdir($pdfPath, 0755, true);
-            }
-
-            $this->updateLinkSertifikat($record, 'sertifikat/' . $namaUjikom . '/' . $fileName);
-            $pdf->save($pdfPath . '/' . $fileName);
+            app(CertificatePdfService::class)->make($record);
+            $this->updateLinkSertifikat($record, route('cetak.sertifikat', ['record' => $record->id]));
 
             Notification::make()
                 ->title('Sertifikat berhasil dihasilkan')
-                ->body('Sertifikat untuk ' . $record->user->name . ' berhasil dibuat. Nomor: ' . $record->nomor_sertifikat)
+                ->body('Sertifikat untuk ' . $record->user->name . ' siap dicetak. Nomor: ' . $record->nomor_sertifikat)
                 ->success()
                 ->sendToDatabase($this->user, true);
 
             // Notifikasi ke siswa
             Notification::make()
                 ->title('Sertifikat Anda sudah siap')
-                ->body('Sertifikat untuk ujikom ' . $record->ujiKompetensi->kode_uji . ' sudah bisa diunduh. Nomor: ' . $record->nomor_sertifikat)
+                ->body('Sertifikat untuk ujikom ' . $record->ujiKompetensi->kode_uji . ' siap dicetak. Nomor: ' . $record->nomor_sertifikat)
                 ->success()
                 ->sendToDatabase($this->siswa, true);
         } catch (\Exception $e) {

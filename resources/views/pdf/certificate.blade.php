@@ -11,14 +11,27 @@
             padding: 0;
             box-sizing: border-box;
         }
-
+        
+        
+        /* ada blanko*/
+        /*body {*/
+        /*    font-family: 'DejaVu Sans', sans-serif;*/
+        /*    font-size: 20px;*/
+        /*    color: #000000;*/
+        /*    width: 210mm;*/
+        /*    height: 297mm;*/
+        /*}*/
+        
+        
+         /*tidak ada blanko */
         body {
-            font-family: 'DejaVu Sans', sans-serif;
-            font-size: 20px;
-            color: #000000;
-            width: 210mm;
-            height: 297mm;
-        }
+    font-family: 'DejaVu Sans', sans-serif;
+    font-size: 20px;
+    color: #000000;
+    width: 210mm;
+    height: 297mm;
+    background-color: #ffffff; 
+}
 
         .page-wrapper {
             position: relative;
@@ -39,6 +52,7 @@
         .content {
             position: relative;
             z-index: 1;
+            top: 13.5em;
             padding: 18mm 12mm;
             text-align: center;
         }
@@ -75,7 +89,7 @@
         .nomor-sertifikat {
             font-size: 20px;
             color: #000000;
-            margin-bottom: 6mm;
+            margin-bottom: 2mm;
         }
 
         .intro-text {
@@ -181,6 +195,18 @@
             padding-right: 8mm;
         }
 
+        .ttd-signature-cell {
+            min-height: 20mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ttd-right-col .ttd-signature-cell {
+            align-items: flex-end;
+        }
+
         .ttd-label {
             font-size: 16px;
             color: #000000;
@@ -221,17 +247,33 @@
             height: 22mm;
         }
 
+        .signature-block {
+            width: 45mm;
+            height: 5mm;
+            position: relative;
+            margin: 0 auto;
+        }
+
         .signature-image {
-            display: block;
-            margin: 0 0 2mm auto;
-            width: 38mm;
-            height: 14mm;
+            position: absolute;
+            inset: 0;
+            width: 45mm;
+            max-height: 28mm;
+            height: auto;
             object-fit: contain;
+            image-rendering: auto;
+            top: -18mm;
         }
 
         .signature-space {
-            height: 14mm;
-            margin: 0 0 2mm auto;
+            width: 45mm;
+            height: 28mm;
+            margin: 0 auto;
+        }
+
+        .qr-center-cell {
+            text-align: center;
+            padding-top: 2mm;
         }
 
         .qr-center-cell {
@@ -244,26 +286,20 @@
 <body>
     <div class="page-wrapper">
         {{-- Border / Bingkai latar --}}
-        <img
-            src="{{ public_path('bingkai-sertificate/cover-sertif-2-removebg-preview.png') }}"
-            class="border-bg"
-            alt="">
-
+        <!--<img src="{{ public_path('bingkai-sertificate/cover-sertif-2-removebg-preview.png') }}" class="border-bg"-->
+        <!--    alt="">-->
         <div class="content">
 
             {{-- Logo --}}
-            <img
-                src="{{ public_path('assets/logo-stg.png') }}"
-                class="logo"
-                alt="Logo STG">
+            {{-- <img src="{{ public_path('assets/logo-stg.png') }}" class="logo" alt="Logo STG"> --}}
 
             {{-- Judul --}}
-            <p class="title-main">SERTIFIKAT UJI KOMPETENSI</p>
-            <p class="title-sub">CERTIFICATE OF COMPETENCY ASSESSMENT</p>
+            {{-- <p class="title-main">SERTIFIKAT UJI KOMPETENSI</p>
+            <p class="title-sub">CERTIFICATE OF COMPETENCY ASSESSMENT</p> --}}
 
             {{-- Nomor Sertifikat --}}
             <p class="nomor-sertifikat">
-                Nomor: {{ $record->nomor_sertifikat ?? '-' }}
+                No: {{ $record->nomor_sertifikat ?? '-' }}
             </p>
 
             {{-- Intro --}}
@@ -271,7 +307,7 @@
             <p class="intro-text-i">This is to certify that</p>
 
             {{-- Nama Peserta --}}
-            <p class="peserta-name">{{ strtoupper($record->user->name)  }}</p>
+            <p class="peserta-name">{{ strtoupper($record->user->name) }}</p>
             <p class="peserta-nisn">NISN : {{ $record->user->detailUser->nisn ?? '-' }}</p>
 
             {{-- Telah mengikuti --}}
@@ -300,14 +336,15 @@
             <p class="predikat-label">Dengan Predikat</p>
             <p class="predikat-label-i">with achievement level</p>
             <p class="predikat-value">{{ Str::upper($record->keterangan) ?? '-' }}</p>
+            <!--<p class="predikat-value">BELUM KOMPETETEN</p>-->
 
             {{-- Tanggal --}}
             @php
-            \Carbon\Carbon::setLocale('id');
-            $tanggalUji = $record->ujiKompetensi->waktu_uji ?? $record->created_at;
-            $tanggalFormatted = $tanggalUji
-            ? $tanggalUji->translatedFormat('d F Y')
-            : $record->created_at->translatedFormat('d F Y');
+                \Carbon\Carbon::setLocale('id');
+                $tanggalUji = $record->ujiKompetensi->waktu_uji ?? $record->created_at;
+                $tanggalFormatted = $tanggalUji
+                    ? $tanggalUji->translatedFormat('d F Y')
+                    : $record->created_at->translatedFormat('d F Y');
             @endphp
             <p class="tanggal-text">
                 Sukabumi, {{ $tanggalFormatted }}
@@ -316,24 +353,35 @@
             <table class="ttd-table">
                 <tr>
                     <td>
-                        <p class="ttd-label">Atas nama {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
-                        <p class="ttd-label-i">On behalf of {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
+                        <div class="ttd-signature-cell">
+                            <div>
+                                <p class="ttd-label">Atas nama
+                                    {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
+                                <p class="ttd-label-i">On behalf of
+                                    {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
+                            </div>
+                            <div class="signature-block"></div>
+                        </div>
                         <p class="ttd-name">{{ $record->ujiKompetensi->instansi->pimpinan ?? '-' }}</p>
                         <p class="ttd-role">Kepala Sekolah / Pimpinan Instansi</p>
                         <p class="ttd-role-i">Head of School / Institution Leader</p>
                     </td>
 
                     <td class="ttd-right-col">
-                        <p class="ttd-label">PT Suka Teknologi Global</p>
-                        <p class="ttd-label-i" style="margin-bottom: 2mm;">&nbsp;</p>
-                        @if($tandaTanganAssesor)
-                        <img
-                            src="{{ $tandaTanganAssesor }}"
-                            class="signature-image"
-                            alt="Tanda Tangan Assesor">
-                        @else
-                        <div class="signature-space"></div>
-                        @endif
+                        <div class="ttd-signature-cell">
+                            <div>
+                                <p class="ttd-label">PT Suka Teknologi Global</p>
+                                <p class="ttd-label-i">&nbsp;</p>
+                            </div>
+                            <div class="signature-block">
+                                @if ($tandaTanganAssesor)
+                                    <img src="{{ $tandaTanganAssesor }}" class="signature-image"
+                                        alt="Tanda Tangan Assesor">
+                                @else
+                                    <div class="signature-space"></div>
+                                @endif
+                            </div>
+                        </div>
                         <p class="ttd-name">{{ $record->asesors->user->name }}</p>
                         <p class="ttd-role">Penguji Eksternal</p>
                         <p class="ttd-role-i">External Assessor</p>
@@ -341,9 +389,7 @@
                 </tr>
                 <tr>
                     <td colspan="2" class="qr-center-cell">
-                        <img
-                            src="data:image/png;base64,{{ base64_encode($qrCode) }}"
-                            class="qr-code"
+                        <img src="data:image/png;base64,{{ base64_encode($qrCode) }}" class="qr-code"
                             alt="QR Sertifikat">
                     </td>
                 </tr>

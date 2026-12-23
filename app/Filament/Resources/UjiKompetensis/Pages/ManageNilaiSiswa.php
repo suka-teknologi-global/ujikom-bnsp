@@ -4,7 +4,6 @@ namespace App\Filament\Resources\UjiKompetensis\Pages;
 
 use App\Filament\Resources\UjiKompetensis\Schemas\FormPenilaianSiswaByAsesor;
 use App\Filament\Resources\UjiKompetensis\UjiKompetensiResource;
-use App\Jobs\UnduhSekumpulanSertifikatSiswa;
 use App\Models\ListSiswaUjikom;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -46,6 +45,11 @@ class ManageNilaiSiswa extends ManageRelatedRecords
             ->recordAction(null)
             ->columns(TableNilaiSiswa::configure())
             ->toolbarActions([
+                Action::make('export_excel')
+                    ->label('Export Excel')
+                    ->icon('heroicon-o-document-arrow-down')
+                    ->url(fn() => route('nilai-siswa.export', ['record' => $this->record->id]))
+                    ->openUrlInNewTab(),
                 BulkActionGroup::make([
                     BulkAction::make('cetak_sertifikat_bulk')
                         ->label('Cetak Sertifikat')
@@ -59,18 +63,12 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                             $this->bulkGenerateCertifikat($records);
                         }),
                     BulkAction::make('unduh_sertifikat_bulk')
-                        ->label('Unduh Sertifikat (.ZIP)')
+                        ->label('Cetak Sertifikat (.ZIP)')
                         ->icon('heroicon-o-arrow-down-tray')
                         ->color('success')
                         ->action(function ($records) {
                             $recordIds = $records->pluck('id')->toArray();
-                            UnduhSekumpulanSertifikatSiswa::dispatch($recordIds, auth()->id());
-
-                            Notification::make()
-                                ->title('Proses unduh dimulai')
-                                ->body('Arsip sertifikat sedang diproses. Notifikasi akan dikirim saat siap.')
-                                ->success()
-                                ->send();
+                            return redirect()->to(route('cetak.sertifikat.bulk.get') . '?ids=' . implode(',', $recordIds));
                         }),
                     DeleteBulkAction::make(),
                 ]),

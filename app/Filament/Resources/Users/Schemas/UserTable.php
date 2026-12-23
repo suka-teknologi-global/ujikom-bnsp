@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use App\Models\DetailUser;
 use App\Models\ListSiswaUjikom;
 use App\Models\UjiKompetensi;
 use App\Models\User;
@@ -32,6 +33,11 @@ class UserTable
                 TextColumn::make('roles.name')
                     ->label('Role')
                     ->sortable(),
+                TextColumn::make('detailUser.nisn')
+                    ->label('NISN')
+                    ->sortable()
+                    ->searchable()
+                    ->default('-'),
                 TextColumn::make('email_verified_at')
                     ->dateTime()
                     ->sortable(),
@@ -92,7 +98,6 @@ class UserTable
                     ->schema(fn(Schema $schema) => UserEditForm::configure($schema))
                     ->mutateDataUsing(function (User $record, array $data) {
                         $record->has_email_authentication = true;
-                        // set password dengan password sebelumnya jika password tidak diubah
                         if (empty($data['password'])) {
                             $data['password'] = $record->password;
                         } else {
@@ -100,6 +105,12 @@ class UserTable
                         }
                         $record->save();
                         return $data;
+                    })
+                    ->after(function (User $record, array $data = []) {
+                        DetailUser::updateOrCreate(
+                            ['user_id' => $record->id],
+                            ['nisn' => $data['nisn'] ?? $record->detailUser?->nisn],
+                        );
                     }),
                 DeleteAction::make(),
             ])

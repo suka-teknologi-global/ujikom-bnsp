@@ -2,36 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Jobs\GenerateCertificateJob;
 use App\Models\ListSiswaUjikom;
-use Filament\Notifications\Notification;
+use App\Services\CertificatePdfService;
+use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 
 class CetaSertifikat extends Controller
 {
-    /**
-     * Handle the incoming request.
-     */
-    public function __invoke(ListSiswaUjikom $record)
+    public function __invoke(ListSiswaUjikom $record, CertificatePdfService $certificates): Response
     {
-        return $this->generateSertifikat($record);
-    }
+        $pdf = $certificates->make($record);
+        $filename = 'sertifikat-' . Str::slug($record->user?->name ?? 'peserta') . '.pdf';
 
-    /**
-     * Dispatch certificate generation job
-     */
-    public function generateSertifikat(ListSiswaUjikom $record)
-    {
-        $receipent = auth()->user();
-        $siswa = $record->user;
-        // Send notification
-        Notification::make()
-            ->title('Proses pembuatan sertifikat dimulai')
-            ->body('Sertifikat untuk ' . $record->user->name . ' sedang diproses. Harap tunggu...')
-            ->info()
-            ->send();
-        GenerateCertificateJob::dispatch($record->id, $receipent, $siswa);
-
-        return redirect()->back();
+        return response($pdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="' . $filename . '"',
+            'Cache-Control' => 'private, no-store, max-age=0',
+        ]);
     }
 }

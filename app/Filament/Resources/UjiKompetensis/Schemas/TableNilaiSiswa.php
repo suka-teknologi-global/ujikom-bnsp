@@ -24,9 +24,9 @@ class TableNilaiSiswa
             TextColumn::make('keterangan')
                 ->label('Keterangan'),
             TextColumn::make('link_sertifikat')
-                ->label('Link Sertifikat')
-                ->formatStateUsing(fn($state) => $state ? 'Tersedia' : 'Belum Tersedia')
-                ->url(fn($record) => $record->link_sertifikat ? asset('storage/' . $record->link_sertifikat) : null)
+                ->label('Sertifikat')
+                ->formatStateUsing(fn($state, $record) => $record->nilai !== null && $record->nilai >= 61 ? 'Cetak Sertifikat' : 'Belum Tersedia')
+                ->url(fn($record) => $record->nilai !== null && $record->nilai >= 61 ? route('cetak.sertifikat', ['record' => $record->id]) : null)
                 ->openUrlInNewTab(),
         ];
     }
