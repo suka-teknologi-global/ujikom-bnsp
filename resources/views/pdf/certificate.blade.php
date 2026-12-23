@@ -11,8 +11,8 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
-        
+
+
         /* ada blanko*/
         /*body {*/
         /*    font-family: 'DejaVu Sans', sans-serif;*/
@@ -21,8 +21,8 @@
         /*    width: 210mm;*/
         /*    height: 297mm;*/
         /*}*/
-        
-        
+
+
          /*tidak ada blanko */
         body {
     font-family: 'DejaVu Sans', sans-serif;
@@ -30,7 +30,7 @@
     color: #000000;
     width: 210mm;
     height: 297mm;
-    background-color: #ffffff; 
+    background-color: #ffffff;
 }
 
         .page-wrapper {
@@ -286,8 +286,9 @@
 <body>
     <div class="page-wrapper">
         {{-- Border / Bingkai latar --}}
-        <!--<img src="{{ public_path('bingkai-sertificate/cover-sertif-2-removebg-preview.png') }}" class="border-bg"-->
-        <!--    alt="">-->
+        <img src="{{ public_path('bingkai-sertificate/cover-sertif-2-removebg-preview.png') }}" class="border-bg"
+            alt="">
+
         <div class="content">
 
             {{-- Logo --}}
@@ -353,35 +354,22 @@
             <table class="ttd-table">
                 <tr>
                     <td>
-                        <div class="ttd-signature-cell">
-                            <div>
-                                <p class="ttd-label">Atas nama
-                                    {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
-                                <p class="ttd-label-i">On behalf of
-                                    {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
-                            </div>
-                            <div class="signature-block"></div>
-                        </div>
+                        <p class="ttd-label">Atas nama {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
+                        <p class="ttd-label-i">On behalf of
+                            {{ $record->ujiKompetensi->instansi->nama_instansi ?? '-' }}</p>
                         <p class="ttd-name">{{ $record->ujiKompetensi->instansi->pimpinan ?? '-' }}</p>
                         <p class="ttd-role">Kepala Sekolah / Pimpinan Instansi</p>
                         <p class="ttd-role-i">Head of School / Institution Leader</p>
                     </td>
 
                     <td class="ttd-right-col">
-                        <div class="ttd-signature-cell">
-                            <div>
-                                <p class="ttd-label">PT Suka Teknologi Global</p>
-                                <p class="ttd-label-i">&nbsp;</p>
-                            </div>
-                            <div class="signature-block">
-                                @if ($tandaTanganAssesor)
-                                    <img src="{{ $tandaTanganAssesor }}" class="signature-image"
-                                        alt="Tanda Tangan Assesor">
-                                @else
-                                    <div class="signature-space"></div>
-                                @endif
-                            </div>
-                        </div>
+                        <p class="ttd-label">PT Suka Teknologi Global</p>
+                        <p class="ttd-label-i" style="margin-bottom: 2mm;">&nbsp;</p>
+                        @if ($tandaTanganAssesor)
+                            <img src="{{ $tandaTanganAssesor }}" class="signature-image" alt="Tanda Tangan Assesor">
+                        @else
+                            <div class="signature-space"></div>
+                        @endif
                         <p class="ttd-name">{{ $record->asesors->user->name }}</p>
                         <p class="ttd-role">Penguji Eksternal</p>
                         <p class="ttd-role-i">External Assessor</p>

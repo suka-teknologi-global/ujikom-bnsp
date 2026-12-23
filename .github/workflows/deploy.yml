@@ -1,0 +1,29 @@
+name: Deploy Project To Hostinger Hosting
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Debug SSH
+        run: |
+          echo "Testing connection..."
+          nc -zv ${{ secrets.HOSTNAME_HOSTINGER }} ${{ secrets.PORT }}
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Deploy to Hostinger
+        uses: appleboy/ssh-action@v0.1.5
+        with:
+          key: ${{ secrets.KEY }}
+          host: ${{ secrets.HOSTNAME_HOSTINGER }}
+          username: ${{ secrets.USER }}
+          port: ${{ secrets.PORT }}
+          script: |
+            cd domains/pt-stg.com/public_html/sertifikasi-ukk/ujikom-bnsp/
+            git pull origin main
+            php artisan optimize:clear

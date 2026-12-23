@@ -60,6 +60,12 @@ class ListSiswaUjikom extends Model
         $lastNumber = self::whereNotNull('nomor_sertifikat')
             ->whereYear('created_at', $year)
             ->lockForUpdate()
+            ->latest()
+            ->first();
+        $lastNumber = $lastRecord
+            ? (int) substr($lastRecord->nomor_sertifikat, 0, 3)
+            : 0;
+            ->lockForUpdate()
             ->select(DB::raw("MAX(CAST(SUBSTRING(nomor_sertifikat, 1, 3) AS UNSIGNED)) as max_number"))
             ->value('max_number');
 
