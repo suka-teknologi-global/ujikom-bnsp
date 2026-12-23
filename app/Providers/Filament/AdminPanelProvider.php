@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\Pages\EditProfile;
 use App\Filament\Pages\Auth\CustomLogin;
 use App\Filament\Widgets\PesertaJoinedChart;
+use App\Http\Middleware\EnsureEmailIsVerifiedExceptPeserta;
 use App\Livewire\StatsOverview;
 use Filament\Http\Middleware\Authenticate;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
@@ -35,6 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->login(CustomLogin::class)
             ->databaseNotifications(position: DatabaseNotificationsPosition::Topbar)
             ->emailVerification()
+            ->emailVerifiedMiddlewareName(EnsureEmailIsVerifiedExceptPeserta::class)
             ->passwordReset()
             ->authGuard('web')
             ->colors([

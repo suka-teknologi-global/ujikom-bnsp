@@ -88,7 +88,7 @@
                                     <span class="text-red-500">*</span></label>
                                 <div class="relative">
                                     <input type="password" name="password" id="password"
-                                        placeholder="Minimal 8 karakter"
+                                        placeholder="Minimal 3 karakter"
                                         class="w-full px-4 py-3 pr-12 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                                         required>
                                     <button type="button" data-toggle-password data-target="password"

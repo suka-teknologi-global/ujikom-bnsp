@@ -7,6 +7,7 @@ use App\Http\Requests\PendaftaranRequest;
 use App\Jobs\TestJob;
 use App\Models\DetailUser;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
@@ -41,11 +42,15 @@ class Pendaftaran extends Controller
             $user->assignRole(Role::findByName('peserta', 'web'));
             DB::commit();
 
-            return redirect('dashboard-ujikom/login')->with('success', 'Pendaftaran berhasil! Silakan login dengan akun Anda.');
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withInput()->with('error', 'Pendaftaran gagal: ' . $e->getMessage());
         }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect('/dashboard-ujikom')->with('success', 'Pendaftaran berhasil!');
     }
 
     private function createDetailUser($userId, $validated)
