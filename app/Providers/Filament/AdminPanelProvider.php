@@ -35,6 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('dashboard-ujikom')
             ->login(CustomLogin::class)
             ->databaseNotifications(position: DatabaseNotificationsPosition::Topbar)
+            ->databaseNotificationsPolling(null)
             ->emailVerification()
             ->emailVerifiedMiddlewareName(EnsureEmailIsVerifiedExceptPeserta::class)
             ->passwordReset()
@@ -48,6 +49,8 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
                 \App\Filament\Peserta\Pages\LihatNilaiSaya::class,
                 \App\Filament\Peserta\Pages\PostTestSoalUjikom::class,
+                \App\Filament\Peserta\Pages\PresensiSoalPeserta::class,
+                \App\Filament\Peserta\Pages\KerjakanPresensiSoal::class,
             ])
             ->widgets([
                 AccountWidget::class,

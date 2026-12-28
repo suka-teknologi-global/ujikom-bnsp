@@ -40,6 +40,8 @@ class ManageNilaiSiswa extends ManageRelatedRecords
     {
         return $table
             ->inverseRelationship('ujiKompetensi')
+            ->defaultSort('created_at', 'desc')
+            ->modifyQueryUsing(fn ($query) => $query->with(['presensiAttempts.jawabans']))
             ->heading('Penugasan Siswa per Asesor')
             ->recordTitleAttribute('siswa_id')
             ->recordAction(null)
@@ -77,7 +79,7 @@ class ManageNilaiSiswa extends ManageRelatedRecords
                 ActionGroup::make([
                     Action::make('edit')
                         ->hidden(fn(ListSiswaUjikom $record) => $this->hiddenWhereIsLogggedNotAdminOrAsesor($record))
-                        ->disabled(fn(ListSiswaUjikom $record) => !$this->asesorIsAssigned($record))
+                        ->disabled(fn(ListSiswaUjikom $record) => auth()->user()->hasRole('asesor') && !$this->asesorIsAssigned($record))
                         ->label('Nilai Siswa')
                         ->icon('heroicon-o-pencil')
                         ->color('primary')

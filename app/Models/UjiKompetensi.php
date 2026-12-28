@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class UjiKompetensi extends Model
 {
@@ -10,6 +11,7 @@ class UjiKompetensi extends Model
 
     protected $fillable = [
         'program_id',
+        'presensi_id',
         'skema',
         'skema_in_en',
         'kode_uji',
@@ -25,6 +27,7 @@ class UjiKompetensi extends Model
 
     protected $casts = [
         'program_id' => 'integer',
+        'presensi_id' => 'integer',
         'skema' => 'string',
         'kode_uji' => 'string',
         'waktu_uji' => 'datetime',
@@ -50,5 +53,15 @@ class UjiKompetensi extends Model
     public function instansi()
     {
         return $this->belongsTo(Instansi::class);
+    }
+
+    public function presensi(): BelongsTo
+    {
+        return $this->belongsTo(Presensi::class);
+    }
+
+    public function presensiSoals()
+    {
+        return $this->hasMany(PresensiSoal::class);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 class PendaftaranRequest extends FormRequest
 {
@@ -21,23 +22,27 @@ class PendaftaranRequest extends FormRequest
      */
     public function rules(): array
     {
+        if (Auth::check()) {
+            return [
+                'uji_kompetensi_id' => ['required', 'exists:uji_kompetensis,id'],
+            ];
+        }
+
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:3', 'confirmed'],
-            // NISN harus berupa nomor dan unik di tabel detail_users
-            'nisn' => ['required', 'string', 'max:255', 'unique:detail_users,nisn', "regex:/^\d+$/"],
+            'nisn' => ['required', 'string', 'max:255', 'unique:detail_users,nisn', 'regex:/^\d+$/'],
             'tempat_lahir' => ['required', 'string', 'max:255'],
             'tanggal_lahir' => ['required', 'date'],
             'agama' => ['required', 'string', 'max:255'],
             'alamat' => ['nullable', 'string', 'max:255'],
-            'no_hp' => ['required', 'string', 'max:255', "regex:/^08[1-9][0-9]{6,9}$/"],
+            'no_hp' => ['required', 'string', 'max:255', 'regex:/^08[1-9][0-9]{6,9}$/'],
             'jenis_kelamin' => ['required', 'string', 'max:255'],
             'golongan_darah' => ['nullable', 'string', 'max:255'],
             'uji_kompetensi_id' => ['required', 'exists:uji_kompetensis,id'],
         ];
     }
-
     public function messages(): array
     {
         return [

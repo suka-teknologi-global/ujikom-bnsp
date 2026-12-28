@@ -3,6 +3,7 @@
 namespace App\Filament\Peserta\Pages;
 
 use App\Models\ListSiswaUjikom;
+use App\Filament\Peserta\Pages\KerjakanPresensiSoal;
 use BackedEnum;
 use Filament\Pages\Page;
 use Filament\Tables\Columns\TextColumn;
@@ -43,10 +44,10 @@ class PostTestSoalUjikom extends Page implements HasTable
             ->query(
                 ListSiswaUjikom::query()
                     ->where('user_id', Auth::id())
-                    ->with(['ujiKompetensi.program'])
+                    ->with(['ujiKompetensi.program', 'ujiKompetensi.presensi'])
             )
-            ->heading('Daftar Post Test dan Soal Uji Kompetensi')
-            ->description('Berikut adalah daftar Uji Kompetensi yang Anda ikuti beserta link post test dan file soal Uji Kompetensi.')
+            ->heading('Daftar Presensi Uji Kompetensi')
+            ->description('Buka Presensi untuk mengerjakan soal Uji Kompetensi yang tersedia.')
             ->emptyStateHeading('Belum ada Uji Kompetensi')
             ->emptyStateDescription('Anda belum terdaftar pada Uji Kompetensi manapun.')
             ->emptyStateIcon('heroicon-o-clipboard-document-list')
@@ -66,11 +67,12 @@ class PostTestSoalUjikom extends Page implements HasTable
                     ->date('d F Y')
                     ->sortable(),
 
-                TextColumn::make('ujiKompetensi.link_post_test')
-                    ->label('Link Post Test')
-                    ->formatStateUsing(fn(?string $state) => $state ? 'Ikuti Post Test' : '-')
-                    ->url(fn(?string $state) => $state ? $state : null)
-                    ->openUrlInNewTab()
+                TextColumn::make('ujiKompetensi.presensi.nama_presensi')
+                    ->label('Presensi')
+                    ->formatStateUsing(fn (?string $state) => $state ? 'Buka Presensi' : '-')
+                    ->url(fn (ListSiswaUjikom $record) => $record->ujiKompetensi?->presensi
+                        ? KerjakanPresensiSoal::getUrl(['record' => $record->uji_kompetensi_id])
+                        : null)
                     ->alignCenter(),
 
                 TextColumn::make('ujiKompetensi.file_soal_uji')

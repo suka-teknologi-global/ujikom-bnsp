@@ -53,6 +53,11 @@
 
                 <form method="POST" action="{{ route('pendaftaran.store') }}" class="p-8 space-y-6">
                     @csrf
+                    @auth
+                        <div class="rounded-xl bg-blue-50 p-4 text-sm text-blue-800">Anda login sebagai <strong>{{ auth()->user()->name }}</strong>. Lengkapi pilihan Uji Kompetensi untuk mendaftar dengan akun ini.</div>
+                    @endauth
+
+                    @guest
                     <!-- Section 1: Data Pribadi -->
                     <div>
                         <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
@@ -277,6 +282,8 @@
                     <!-- Divider -->
                     <div class="border-t border-gray-200"></div>
 
+                    @endguest
+
                     <!-- Section 4: Ujikompetensi dan Instansi -->
                     <div>
                         <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
@@ -329,10 +336,11 @@
                         </div>
                 </form>
                 <!-- Footer Info -->
-                <div class="text-center mt-8 text-gray-600">
-                    <p>Sudah memiliki akun? <a href="{{ url('dashboard-ujikom/login') }}"
-                            class="text-blue-600 font-semibold hover:underline">Login di sini</a></p>
-                </div>
+                @guest
+                    <div class="text-center mt-8 text-gray-600">
+                        <p>Sudah memiliki akun? <a href="{{ url('dashboard-ujikom/login') }}" class="text-blue-600 font-semibold hover:underline">Login di sini</a></p>
+                    </div>
+                @endguest
             </div>
 
 

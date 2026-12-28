@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-BZ1DVwbb.css",
+    "file": "assets/app-BJFKKLot.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -9,7 +9,7 @@
     ]
   },
   "resources/css/filament/dashboard-ujikom/theme.css": {
-    "file": "assets/theme-4MLu8N5q.css",
+    "file": "assets/theme-B4pFK-oK.css",
     "src": "resources/css/filament/dashboard-ujikom/theme.css",
     "isEntry": true,
     "name": "theme",
@@ -18,7 +18,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DRVoIg3g.js",
+    "file": "assets/app-Bj6ukbgx.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

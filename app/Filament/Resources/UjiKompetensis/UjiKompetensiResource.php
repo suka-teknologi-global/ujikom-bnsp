@@ -23,6 +23,7 @@ use Filament\Actions\ViewAction;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class UjiKompetensiResource extends Resource
@@ -47,6 +48,7 @@ class UjiKompetensiResource extends Resource
     {
         return $table
             ->recordTitleAttribute('Uji Kompetensi')
+            ->defaultSort('waktu_uji', 'desc')
             ->modifyQueryUsing(function ($query) {
                 $user = auth()->user();
                 // Jika role asesor, hanya tampilkan ujikom yang ditugaskan kepadanya
@@ -60,7 +62,18 @@ class UjiKompetensiResource extends Resource
             })
             ->columns(TableUjiKompetensi::configure())
             ->filters([
-                //
+                SelectFilter::make('tahun')
+                    ->label('Tahun')
+                    ->options(fn (): array => UjiKompetensi::query()
+                        ->whereNotNull('waktu_uji')
+                        ->selectRaw('YEAR(waktu_uji) as tahun')
+                        ->distinct()
+                        ->orderByDesc('tahun')
+                        ->pluck('tahun', 'tahun')
+                        ->all())
+                    ->query(fn ($query, array $data) => filled($data['value'] ?? null)
+                        ? $query->whereYear('waktu_uji', $data['value'])
+                        : $query),
             ])
             ->recordActions([
                 ActionGroup::make([
@@ -72,7 +85,7 @@ class UjiKompetensiResource extends Resource
                         ->color('primary')
                         ->url(fn(UjiKompetensi $record) => UjiKompetensiResource::getUrl('ikuti-uji-kompetensi', ['record' => $record])),
                     Action::make('nilai-siswa')
-                        ->label('Nilai Siswa')
+                        ->label('Presensi & Nilai Siswa')
                         ->hidden(fn() => !auth()->user()->hasRole(['admin', 'super_admin', 'asesor']))
                         ->icon(Heroicon::AcademicCap)
                         ->color('primary')

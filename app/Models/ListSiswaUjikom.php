@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** @property-read \App\Models\UjiKompetensi $ujiKompetensi */
 class ListSiswaUjikom extends Model
@@ -81,6 +82,11 @@ class ListSiswaUjikom extends Model
     public function ujiKompetensi()
     {
         return $this->belongsTo(UjiKompetensi::class, 'uji_kompetensi_id');
+    }
+
+    public function presensiAttempts(): HasMany
+    {
+        return $this->hasMany(PresensiAttempt::class, 'uji_kompetensi_id', 'uji_kompetensi_id');
     }
 
     public function scopeSiswaKompeten(Builder $query): Builder

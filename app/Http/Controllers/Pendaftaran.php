@@ -6,6 +6,7 @@ use App\Events\SiswaMendaftarUjikom;
 use App\Http\Requests\PendaftaranRequest;
 use App\Jobs\TestJob;
 use App\Models\DetailUser;
+use App\Models\ListSiswaUjikom;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -16,7 +17,9 @@ class Pendaftaran extends Controller
 {
     public function index()
     {
-        $ujiKompetensis = \App\Models\UjiKompetensi::with('program')->get();
+        $ujiKompetensis = \App\Models\UjiKompetensi::with(['program', 'instansi'])
+            ->orderByDesc('waktu_uji')
+            ->get();
         $instansis = \App\Models\Instansi::all();
         // Run TestJob
         TestJob::dispatch();
@@ -24,6 +27,23 @@ class Pendaftaran extends Controller
     }
     public function store(PendaftaranRequest $request)
     {
+        if (Auth::check()) {
+            abort_unless(Auth::user()->hasRole('peserta'), 403);
+
+            $validated = $request->validated();
+            $alreadyRegistered = ListSiswaUjikom::query()
+                ->where('user_id', Auth::id())
+                ->where('uji_kompetensi_id', $validated['uji_kompetensi_id'])
+                ->exists();
+
+            if ($alreadyRegistered) {
+                return back()->withInput()->with('error', 'Anda sudah terdaftar pada Uji Kompetensi ini.');
+            }
+
+            $this->daftarUjikompetensi(Auth::id(), $validated['uji_kompetensi_id']);
+
+            return redirect('/dashboard-ujikom')->with('success', 'Pendaftaran Uji Kompetensi berhasil!');
+        }
 
         try {
             DB::beginTransaction();

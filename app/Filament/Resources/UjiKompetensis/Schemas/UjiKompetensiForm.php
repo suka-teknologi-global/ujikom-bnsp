@@ -10,6 +10,9 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Illuminate\Database\Eloquent\Builder;
 
 class UjiKompetensiForm
 {
@@ -17,10 +20,22 @@ class UjiKompetensiForm
     {
         return $schema
             ->components([
-                Select::make('programs.nama_program')
+                Select::make('program_id')
                     ->label('Program')
                     ->relationship('program', 'nama_program')
+                    ->live()
+                    ->afterStateUpdated(fn (Set $set) => $set('presensi_id', null))
                     ->required(),
+                Select::make('presensi_id')
+                    ->label('Bank Presensi Soal')
+                    ->relationship(
+                        'presensi',
+                        'nama_presensi',
+                        modifyQueryUsing: fn (Builder $query, Get $get) => $query->where('program_id', $get('program_id')),
+                    )
+                    ->searchable()
+                    ->preload()
+                    ->helperText('Bank presensi dapat digunakan kembali pada ujikom lain dengan program yang sama.'),
                 TextInput::make('skema')
                     ->label('Skema Uji Kompetensi')
                     ->required(),
