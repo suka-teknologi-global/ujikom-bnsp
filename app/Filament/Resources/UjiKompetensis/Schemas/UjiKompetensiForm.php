@@ -14,6 +14,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Illuminate\Database\Eloquent\Builder;
 
+
 class UjiKompetensiForm
 {
     public static function configure(Schema $schema): Schema
@@ -62,12 +63,10 @@ class UjiKompetensiForm
                     ->required(),
                 TextInput::make('link_post_test')
                     ->label('Link Post Test')
-                    ->url()
-                    ->required(),
+                    ->url(),
                 TextInput::make('link_jawaban_post_test')
                     ->label('Link Jawaban Post Test')
-                    ->url()
-                    ->required(),
+                    ->url(),
                 FileUpload::make('file_soal_uji')
                     ->label('File Soal Uji Kompetensi')
                     ->disk('public')

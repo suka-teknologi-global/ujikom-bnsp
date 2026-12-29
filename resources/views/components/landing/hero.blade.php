@@ -7,10 +7,8 @@
     <div
         class="absolute bottom-0 left-0 w-72 h-72 bg-indigo-100 rounded-full translate-y-1/3 -translate-x-1/3 opacity-40 blur-3xl pointer-events-none">
     </div>
-
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
             <!-- Left Column – Image -->
             <div class="flex justify-center order-2 lg:order-1">
                 <div class="relative">
@@ -19,7 +17,6 @@
                         class="relative rounded-3xl shadow-2xl w-full max-w-md object-cover">
                 </div>
             </div>
-
             <!-- Right Column – Headline + CTA -->
             <div class="order-1 lg:order-2" x-data="heroHeadline()">
                 <div
